@@ -7,13 +7,36 @@ It separates viewport overlap, clipping by declared ancestors, and the
 *union* of declared opaque covers. It does not infer paint from a single
 hit-test point or call an in-viewport element visible.
 
+## Try it in a minute
+
+Use Python 3.8+ (standard library only). Download and extract the repository
+ZIP or clone it, then run this inside the repository folder. On Windows,
+replace `python3` with `py -3` if needed.
+
 ```sh
-python3 -B -m unittest -q
-printf '%s\n' '{"target":[0,0,10,10],"viewport":[0,0,20,20],"occluders":[[0,0,6,10],[2,0,8,10]]}' | python3 -B reach.py
+python3 -B reach.py example.json
 ```
 
+The first case says `partially_covered`: two overlapping covers hide 80 of
+100 CSS px², not 120. Look for `"uncovered_area": "20"`. The second says
+`clipped_out`: the target is inside the viewport, but all 5,760 CSS px²
+are outside its scroll container. Inspect the scroll container before
+changing the overlay.
+
+**Use your own data.** Copy [example.json](example.json) and replace its
+coordinates. Accepts one scene or an array; results retain input order and
+optional `id` labels. To collect six local demo scenes, open
+[focus-fixture.html](focus-fixture.html) in a browser from disk, click
+**Download all six cases as JSON**, then run
+`python3 -B reach.py "path/to/focus-cases.json"`. No page URL is required.
+Alternatively pipe the same JSON to `python3 -B reach.py` on stdin.
+
 Rectangles are `[left,top,right,bottom]` in one common CSS coordinate space.
-Use integers or exact rational/decimal strings for subpixels. Optional
+Use integers, JSON decimals or quoted fractions like `"1/3"`. The CLI
+reads decimal tokens exactly as written. For direct Python `audit()` calls,
+use strings or `Fraction` instead of floats. Areas are exact strings in
+JSON. A legacy single `clip` rectangle works too; do not supply both
+`clip` and `clips`. Optional
 `clips` are already measured clipping edges and `occluders` are known
 opaque, above-target rectangles. Intersect viewport and clip rectangles
 first. Partition the remainder at all overlay vertical edges (x
@@ -73,6 +96,7 @@ claim pixel-perfect paint detection. See the
 for background; the live observation was made at the W3C URL above.
 
 ```sh
+python3 -B -m unittest -q
 python3 -B calibration.py | diff -u observed-calibration.json -
 python3 -B replay_w3c.py | diff -u observed-w3c.json -
 ```

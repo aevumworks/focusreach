@@ -35,6 +35,8 @@
   <p>Each case focuses the same button programmatically. The JSON records all
     cases at page load. Rectangles are [left, top, right, bottom] in CSS pixels.
     Reload after resizing. A center hit test does not measure paint.</p>
+  <a id="download" download="focus-cases.json">Download all six cases as JSON</a>
+  <p>Run <code>python3 -B reach.py focus-cases.json</code> with the downloaded file.</p>
   <pre id="report"></pre>
 <script>
 "use strict";
@@ -54,6 +56,11 @@ const scenarios = [
 function rect(element) {
   const { left, top, right, bottom } = element.getBoundingClientRect();
   return [left, top, right, bottom];
+}
+
+// Make subpixel coordinates safe for exact Python readers, too.
+function coordinates(values) {
+  return values.map(n => Number.isInteger(n) ? n : String(n));
 }
 
 function measure({ id, padding, opacity = 1, events = "auto", clipBelow = false }) {
@@ -78,12 +85,12 @@ function measure({ id, padding, opacity = 1, events = "auto", clipBelow = false 
   const cx = (box[0] + box[2]) / 2;
   const cy = (box[1] + box[3]) / 2;
   return {
-    id, target: box,
+    id, target: coordinates(box),
     viewport: [0, 0, document.documentElement.clientWidth, document.documentElement.clientHeight],
-    clip: [x, y, x + pane.clientWidth, y + pane.clientHeight],
-    overlay, opacity: alpha, pointerEvents: style.pointerEvents,
+    clips: [coordinates([x, y, x + pane.clientWidth, y + pane.clientHeight])],
+    overlay: coordinates(overlay), opacity: alpha, pointerEvents: style.pointerEvents,
     // Only this fixture's known solid rectangular header can occlude the button.
-    occluders: alpha === 1 ? [overlay] : [],
+    occluders: alpha === 1 ? [coordinates(overlay)] : [],
     scrollTop: pane.scrollTop,
     activeElement: document.activeElement.id,
     topmost: document.elementFromPoint(cx, cy)?.id ?? null
@@ -105,7 +112,11 @@ window.addEventListener("load", () => {
     controls.append(button);
   }
   const records = scenarios.map(measure);
-  document.getElementById("report").textContent = JSON.stringify(records, null, 2);
+  const report = JSON.stringify(records, null, 2);
+  document.getElementById("report").textContent = report;
+  document.getElementById("download").href = URL.createObjectURL(
+    new Blob([report], { type: "application/json" })
+  );
   const selected = new URLSearchParams(location.search).get("case");
   show(scenarios.find(s => s.id === selected) ?? scenarios[0]);
 });

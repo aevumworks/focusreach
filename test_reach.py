@@ -3,6 +3,7 @@ import json
 import random
 import subprocess
 import sys
+import tempfile
 import unittest
 from fractions import Fraction
 from pathlib import Path
@@ -140,6 +141,52 @@ class ReachTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-B", str(Path(__file__).with_name("reach.py"))],
                                 input=json.dumps(doc), text=True, capture_output=True, check=True)
         self.assertEqual(Fraction(json.loads(result.stdout)["uncovered_area"]), Fraction(3, 100))
+
+
+class FixtureInputTests(unittest.TestCase):
+    def cli(self, *args, data=None):
+        return subprocess.run(
+            [sys.executable, "-B", str(Path(__file__).with_name("reach.py")), *args],
+            input=data, text=True, capture_output=True,
+        )
+
+    def test_original_fixture_clip_must_not_disappear(self):
+        old = dict(target=[32, 228, 176, 268], viewport=[0, 0, 1280, 720],
+                   clip=[16, 16, 416, 208], occluders=[[16, 16, 416, 80]])
+        result = audit(old)
+        self.assertEqual(result["classification"], "clipped_out")
+        self.assertEqual(result["uncovered_area"], 0)
+        self.assertEqual(result["clip_loss_area"], 5760)
+        with self.assertRaisesRegex(ValueError, "either clip or clips"):
+            audit(dict(old, clips=[]))
+
+    def test_quickstart_file_is_a_named_batch(self):
+        result = self.cli(str(Path(__file__).with_name("example.json")))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual([(row["id"], row["classification"], row["uncovered_area"])
+                          for row in json.loads(result.stdout)], [
+                              ("overlapping-covers", "partially_covered", "20"),
+                              ("below-scrollport", "clipped_out", "0")])
+
+    def test_fractional_json_keeps_original_decimal_token(self):
+        # This decimal is indistinguishable from 1 as a binary float.
+        text = '{"target":[0,0,1.000000000000000001,1],"viewport":[0,0,2,2],"clips":[[1,0,2,2]]}'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "my export.json"
+            path.write_text(text, encoding="utf-8-sig")
+            by_file = self.cli(str(path))
+        by_pipe = self.cli(data=text)
+        self.assertEqual(by_file.returncode, 0, by_file.stderr)
+        self.assertEqual(by_file.stdout, by_pipe.stdout)
+        self.assertEqual(json.loads(by_file.stdout)["uncovered_area"], "1/1000000000000000000")
+
+    def test_bad_batch_names_record_and_prints_no_partial_result(self):
+        square = [0, 0, 1, 1]
+        valid = dict(target=square, viewport=square)
+        result = self.cli(data=json.dumps([valid, dict(valid, clips=[None])]))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("record 2:", result.stderr)
+        self.assertEqual(result.stdout, "")
 
 
 if __name__ == "__main__":

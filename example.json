@@ -1,0 +1,14 @@
+[
+  {
+    "id": "overlapping-covers",
+    "target": [0, 0, 10, 10],
+    "viewport": [0, 0, 20, 20],
+    "occluders": [[0, 0, 6, 10], [2, 0, 8, 10]]
+  },
+  {
+    "id": "below-scrollport",
+    "target": [32, 228, 176, 268],
+    "viewport": [0, 0, 1280, 720],
+    "clips": [[16, 16, 416, 208]]
+  }
+]

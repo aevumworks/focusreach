@@ -48,7 +48,15 @@ def audit(document):
         if not isinstance(rows,(list,tuple)) or len(rows)>256:
             raise ValueError(f"{key} must be an array of at most 256 rectangles")
         return tuple(rect(row) for row in rows)
-    clips,occluders=read("clips"),read("occluders")
+    # The original HTML fixture emitted one "clip". Never silently
+    # discard it or guess which field takes precedence.
+    if "clip" in document:
+        if "clips" in document:
+            raise ValueError("supply either clip or clips, not both")
+        clips = (rect(document["clip"]),)
+    else:
+        clips = read("clips")
+    occluders = read("occluders")
     in_view=intersection(t,v)
     clipped=in_view
     for box in clips:
@@ -70,15 +78,43 @@ def audit(document):
                 clipped_area=area(clipped),clip_loss_area=area(in_view)-area(clipped),
                 occluded_area=covered,uncovered_area=remaining)
 
-def main():
-    import argparse,json,sys
-    p=argparse.ArgumentParser(description=__doc__)
-    p.parse_args()
-    try:
-        result=audit(json.load(sys.stdin))
-    except (ValueError,KeyError,TypeError,ZeroDivisionError) as e:
-        p.error(str(e))
-    print(json.dumps(result,default=str,sort_keys=True,indent=2))
+def audit_input(data):
+    """Keep fixture labels and ordering, without mixing metadata into audit()."""
+    def one(scene):
+        result = audit(scene)
+        if "id" in scene:
+            result["id"] = scene["id"]
+        return result
 
-if __name__=="__main__":
+    if not isinstance(data, list):
+        return one(data)
+    results = []
+    for index, scene in enumerate(data, start=1):
+        try:
+            results.append(one(scene))
+        except (ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
+            raise ValueError(f"record {index}: {exc}") from exc
+    return results
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+    import sys
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", nargs="?", default="-",
+                        help="JSON object or array of scenes (default: stdin)")
+    args = parser.parse_args()
+    try:
+        text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8-sig")
+        # Parse the decimal token itself, not its inexact binary float.
+        result = audit_input(json.loads(text, parse_float=str))
+    except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
+        parser.error(str(exc))
+    print(json.dumps(result, default=str, sort_keys=True, indent=2))
+
+
+if __name__ == "__main__":
     main()
