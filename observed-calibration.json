@@ -1,0 +1,351 @@
+{
+  "case_count": 8,
+  "cases": [
+    {
+      "case": "overlap_strip",
+      "center_exposed": false,
+      "naive_uncovered_area": "0",
+      "result": {
+        "classification": "partially_covered",
+        "clip_loss_area": "0",
+        "clipped_area": "100",
+        "occluded_area": "80",
+        "target_area": "100",
+        "uncovered_area": "20",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [],
+        "occluders": [
+          [
+            0,
+            0,
+            6,
+            10
+          ],
+          [
+            2,
+            0,
+            8,
+            10
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "overlap_full",
+      "center_exposed": false,
+      "naive_uncovered_area": "0",
+      "result": {
+        "classification": "fully_covered",
+        "clip_loss_area": "0",
+        "clipped_area": "100",
+        "occluded_area": "100",
+        "target_area": "100",
+        "uncovered_area": "0",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [],
+        "occluders": [
+          [
+            0,
+            0,
+            6,
+            10
+          ],
+          [
+            4,
+            0,
+            10,
+            10
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "center_window",
+      "center_exposed": true,
+      "naive_uncovered_area": "4",
+      "result": {
+        "classification": "partially_covered",
+        "clip_loss_area": "0",
+        "clipped_area": "100",
+        "occluded_area": "96",
+        "target_area": "100",
+        "uncovered_area": "4",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [],
+        "occluders": [
+          [
+            0,
+            0,
+            10,
+            4
+          ],
+          [
+            0,
+            6,
+            10,
+            10
+          ],
+          [
+            0,
+            4,
+            4,
+            6
+          ],
+          [
+            6,
+            4,
+            10,
+            6
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "nested_clips",
+      "center_exposed": true,
+      "naive_uncovered_area": "30",
+      "result": {
+        "classification": "partially_covered",
+        "clip_loss_area": "52",
+        "clipped_area": "48",
+        "occluded_area": "18",
+        "target_area": "100",
+        "uncovered_area": "30",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [
+          [
+            1,
+            0,
+            9,
+            10
+          ],
+          [
+            0,
+            2,
+            10,
+            8
+          ]
+        ],
+        "occluders": [
+          [
+            -1,
+            -1,
+            4,
+            12
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "subpixel_gap",
+      "center_exposed": false,
+      "naive_uncovered_area": "1/10",
+      "result": {
+        "classification": "partially_covered",
+        "clip_loss_area": "0",
+        "clipped_area": "100",
+        "occluded_area": "999/10",
+        "target_area": "100",
+        "uncovered_area": "1/10",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [],
+        "occluders": [
+          [
+            0,
+            0,
+            "9.99",
+            10
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "edge_touch",
+      "center_exposed": true,
+      "naive_uncovered_area": "100",
+      "result": {
+        "classification": "geometrically_clear",
+        "clip_loss_area": "0",
+        "clipped_area": "100",
+        "occluded_area": "0",
+        "target_area": "100",
+        "uncovered_area": "100",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [],
+        "occluders": [
+          [
+            10,
+            0,
+            15,
+            10
+          ]
+        ],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "clipped_out",
+      "center_exposed": false,
+      "naive_uncovered_area": "0",
+      "result": {
+        "classification": "clipped_out",
+        "clip_loss_area": "100",
+        "clipped_area": "0",
+        "occluded_area": "0",
+        "target_area": "100",
+        "uncovered_area": "0",
+        "viewport_overlap_area": "100"
+      },
+      "scene": {
+        "clips": [
+          [
+            0,
+            0,
+            4,
+            10
+          ],
+          [
+            4,
+            0,
+            10,
+            10
+          ]
+        ],
+        "occluders": [],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    {
+      "case": "outside_viewport",
+      "center_exposed": false,
+      "naive_uncovered_area": "0",
+      "result": {
+        "classification": "outside_viewport",
+        "clip_loss_area": "0",
+        "clipped_area": "0",
+        "occluded_area": "0",
+        "target_area": "100",
+        "uncovered_area": "0",
+        "viewport_overlap_area": "0"
+      },
+      "scene": {
+        "clips": [],
+        "occluders": [],
+        "target": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "viewport": [
+          10,
+          0,
+          20,
+          10
+        ]
+      }
+    }
+  ],
+  "center_misses_nonempty": [
+    "overlap_strip",
+    "subpixel_gap"
+  ],
+  "naive_area_mismatches": [
+    "overlap_strip"
+  ],
+  "scope": "Hand-built geometric witnesses, not browser results or prevalence estimates."
+}

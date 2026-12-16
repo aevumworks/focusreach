@@ -1,0 +1,24 @@
+[
+  {
+    "center_hit": "header",
+    "classification": "fully_covered",
+    "clip_loss_area": "0",
+    "clipped_area": "13689/4",
+    "occluded_area": "13689/4",
+    "state": "backward-tab",
+    "target_area": "13689/4",
+    "uncovered_area": "0",
+    "viewport_overlap_area": "13689/4"
+  },
+  {
+    "center_hit": "target",
+    "classification": "geometrically_clear",
+    "clip_loss_area": "0",
+    "clipped_area": "13689/4",
+    "occluded_area": "0",
+    "state": "same-focus-scroll-control",
+    "target_area": "13689/4",
+    "uncovered_area": "13689/4",
+    "viewport_overlap_area": "13689/4"
+  }
+]

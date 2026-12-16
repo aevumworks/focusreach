@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus reach · sticky header controls</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 16px; font: 16px/1.4 system-ui; color: #203449 }
+  #pane {
+    width: min(400px, 100%); height: 192px; overflow: auto;
+    overflow-anchor: none; background: #ebf2fa; outline: 1px solid #abc;
+  }
+  #header {
+    position: sticky; top: 0; z-index: 1; height: 64px; padding: 16px;
+    background: #203449; color: white;
+  }
+  #target {
+    display: block; width: 144px; height: 40px; margin: 0 0 0 16px;
+    border: 0; background: #117361; color: white; font: inherit;
+  }
+  #target:focus { outline: 3px solid #bb3232; outline-offset: 1px }
+  #controls { margin: 40px 0 12px; display: flex; gap: 8px; flex-wrap: wrap }
+  #controls button { padding: 5px 10px }
+  #controls [aria-pressed=true] { background: #203449; color: white }
+  #report { overflow: auto; max-height: 42vh; background: #f4f6fa; padding: 12px }
+</style>
+<body id="outside">
+  <section id="pane" aria-label="Scrollable test area">
+    <header id="header">Sticky header</header>
+    <div style="height:192px"></div>
+    <button id="target" type="button">Save changes</button>
+    <div style="height:320px"></div>
+  </section>
+  <nav id="controls" aria-label="Show a measured case"></nav>
+  <p>Each case focuses the same button programmatically. The JSON records all
+    cases at page load. Rectangles are [left, top, right, bottom] in CSS pixels.
+    Reload after resizing. A center hit test does not measure paint.</p>
+  <pre id="report"></pre>
+<script>
+"use strict";
+const pane = document.getElementById("pane");
+const header = document.getElementById("header");
+const target = document.getElementById("target");
+const controls = document.getElementById("controls");
+const scenarios = [
+  { id: "covered", padding: 12 },
+  { id: "clear", padding: 76 },
+  { id: "partial", padding: 40 },
+  { id: "transparent", padding: 12, opacity: 0 },
+  { id: "pointer_passthrough", padding: 12, events: "none" },
+  { id: "clipped", padding: 12, clipBelow: true }
+];
+
+function rect(element) {
+  const { left, top, right, bottom } = element.getBoundingClientRect();
+  return [left, top, right, bottom];
+}
+
+function measure({ id, padding, opacity = 1, events = "auto", clipBelow = false }) {
+  target.blur();
+  pane.scrollTop = 0;
+  pane.style.scrollPaddingTop = padding + "px";
+  header.style.opacity = opacity;
+  header.style.pointerEvents = events;
+  // The initial spacer keeps the button outside the scrollport, so scrolling
+  // to its block-start tests CSS scroll padding, not native Tab heuristics.
+  target.focus({ preventScroll: true });
+  if (clipBelow) {
+    pane.scrollTop = 44; // target top: 64 + 192 - 44 = 212, below the 192px pane
+  } else {
+    target.scrollIntoView({ block: "start", inline: "nearest", behavior: "instant" });
+  }
+  const box = rect(target);
+  const overlay = rect(header);
+  const [x, y] = rect(pane);
+  const style = getComputedStyle(header);
+  const alpha = Number(style.opacity);
+  const cx = (box[0] + box[2]) / 2;
+  const cy = (box[1] + box[3]) / 2;
+  return {
+    id, target: box,
+    viewport: [0, 0, document.documentElement.clientWidth, document.documentElement.clientHeight],
+    clip: [x, y, x + pane.clientWidth, y + pane.clientHeight],
+    overlay, opacity: alpha, pointerEvents: style.pointerEvents,
+    // Only this fixture's known solid rectangular header can occlude the button.
+    occluders: alpha === 1 ? [overlay] : [],
+    scrollTop: pane.scrollTop,
+    activeElement: document.activeElement.id,
+    topmost: document.elementFromPoint(cx, cy)?.id ?? null
+  };
+}
+
+function show(scenario) {
+  for (const button of controls.children) {
+    button.setAttribute("aria-pressed", String(button.textContent === scenario.id));
+  }
+  measure(scenario);
+}
+
+window.addEventListener("load", () => {
+  for (const scenario of scenarios) {
+    const button = document.createElement("button");
+    button.textContent = scenario.id;
+    button.addEventListener("click", () => show(scenario));
+    controls.append(button);
+  }
+  const records = scenarios.map(measure);
+  document.getElementById("report").textContent = JSON.stringify(records, null, 2);
+  const selected = new URLSearchParams(location.search).get("case");
+  show(scenarios.find(s => s.id === selected) ?? scenarios[0]);
+});
+</script>
+</body>
+</html>

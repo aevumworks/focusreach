@@ -1,0 +1,12 @@
+{
+  "source": "https://www.w3.org/WAI/WCAG22/working-examples/sticky-elements-hiding-focused-elements/sticky-header.html",
+  "engine": "Chrome (cloud session)",
+  "viewport_css_px": [0, 0, 1348, 936],
+  "link": "Example 17",
+  "header": [0, 0, 1348, 216],
+  "header_style": {"backgroundColor": "rgb(238, 238, 238)", "opacity": "1", "position": "fixed"},
+  "observations": [
+    {"state": "backward-tab", "scroll_y": 4514, "target": [136, 166, "262.75", 193], "center_hit": "header"},
+    {"state": "same-focus-scroll-control", "scroll_y": 4274, "target": [136, 406, "262.75", 433], "center_hit": "target"}
+  ]
+}
