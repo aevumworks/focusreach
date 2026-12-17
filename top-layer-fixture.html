@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusReach: top-layer clipping control</title>
+<style>
+  #outer { position: absolute; inset: 0 auto auto 0; width: 80px; height: 80px;
+    overflow: hidden; background: #c6d3df; }
+  #panel { position: absolute; inset: 90px auto auto 20px; width: 60px; height: 40px;
+    margin: 0; border: 0; padding: 0; overflow: visible; background: #f8e9b5; }
+  #panel.inner { overflow: hidden; height: 20px; }
+  #target { position: absolute; left: 4px; top: 10px; width: 40px; height: 20px;
+    margin: 0; padding: 0; border: 0; }
+  main { margin: 145px 12px 0; }
+</style>
+<div id="outer"><div id="panel"><button id="target">Focus</button></div></div>
+<main>
+  <h1>Top-layer clipping control</h1>
+  <p>The same button is held at the same coordinates. See which clipping
+    rectangles still apply after its panel enters the native popover top layer.</p>
+  <button id="download" disabled>Download three scenes</button>
+  <pre id="report">Not run.</pre>
+</main>
+<script>
+  const outer=document.querySelector('#outer');
+  const panel=document.querySelector('#panel');
+  const target=document.querySelector('#target');
+  const report=document.querySelector('#report');
+  const download=document.querySelector('#download');
+  const rect=element=>{
+    const r=element.getBoundingClientRect();
+    return [r.left,r.top,r.right,r.bottom];
+  };
+  const box=(actual,expected)=>actual.every((x,i)=>x===expected[i]);
+  if (typeof panel.showPopover !== 'function') {
+    report.textContent='Native popovers are unavailable; no observations recorded.';
+  } else {
+    const outerBox=rect(outer);
+    const viewport=[0,0,document.documentElement.clientWidth,document.documentElement.clientHeight];
+    const positions=[[44,105],[44,115]];
+    const rows=[];
+    function capture(id, clips, topLayer, expectedHits) {
+      target.focus({preventScroll:true});
+      const targetBox=rect(target), panelBox=rect(panel);
+      const points=positions.map(p=>({point:p, target:document.elementFromPoint(...p)===target}));
+      const focused=document.activeElement===target;
+      const popoverOpen=panel.matches(':popover-open');
+      const ok=viewport[2]>=80 && viewport[3]>=121 && box(outerBox,[0,0,80,80]) &&
+        box(targetBox,[24,100,64,120]) &&
+        box(panelBox,[20,90,80,id==='popover-inner-clip'?110:130]) &&
+        focused && topLayer===popoverOpen &&
+        points.every((sample,i)=>sample.target===expectedHits[i]);
+      rows.push({scene:{id,viewport,target:targetBox,clips},panelBox,focused,popoverOpen,points,ok});
+    }
+    capture('ordinary-outer-clip',[outerBox],false,[false,false]);
+    panel.setAttribute('popover','manual');
+    panel.showPopover();
+    capture('popover-no-clip',[],true,[true,true]);
+    panel.classList.add('inner');
+    capture('popover-inner-clip',[rect(panel)],true,[true,false]);
+    panel.hidePopover();
+    panel.removeAttribute('popover');
+    panel.classList.remove('inner');
+    const valid=rows.every(row=>row.ok);
+    report.textContent=JSON.stringify({valid,outerBox,rows},null,2);
+    if (valid) {
+      download.disabled=false;
+      download.addEventListener('click',()=>{
+        const url=URL.createObjectURL(new Blob([JSON.stringify(rows.map(row=>row.scene),null,2)+'\n'],
+          {type:'application/json'}));
+        const a=document.createElement('a');
+        a.href=url;
+        a.download='focus-top-layer-cases.json';
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      });
+    }
+  }
+</script>

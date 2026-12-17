@@ -59,6 +59,23 @@ part that was outside it.
   through, while a fully transparent overlay can intercept hits without
   hiding pixels. Geometry and hit sample are separate evidence.
 
+### When DOM ancestry is not the clip chain
+
+Open [top-layer-fixture.html](top-layer-fixture.html) from disk and use
+**Download three scenes**, then run `python3 -B reach.py focus-top-layer-cases.json`.
+All three scenes keep the same focused 40 × 20 CSS-pixel button in the same
+position. The ordinary panel is clipped by its outer ancestor (0 CSS px²
+uncovered). The native open popover escapes that outer clip (800). A clip
+inside the popover still applies (400). DOM ancestry alone would call all
+three clipped out; discarding all clips on the popover would miss the last
+case. See [CSS Positioned Layout §3.1](https://drafts.csswg.org/css-position-4/#top-layer-styling).
+
+Verified end to end in headless Chromium 158 at a 900 × 700 viewport:
+point hits were neither, both, and upper only, respectively. The fixture
+records rectangles, active element, popover state and the two hits. It exports only if those controls agree. The hit samples are
+not a paint measurement, and the clip selection is specific to these
+authored scenes; it is not a general DOM collector or a WCAG verdict.
+
 ## Interpretation and limits
 
 Use this as a comparison of *known* axis-aligned rectangles, never as an
