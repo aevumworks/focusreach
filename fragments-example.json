@@ -1,0 +1,20 @@
+[
+  {
+    "id": "bounding-box-only",
+    "target": [0, 0, 60, 60],
+    "viewport": [0, 0, 100, 100],
+    "occluders": [[0, 0, 100, 20], [0, 40, 100, 60]]
+  },
+  {
+    "id": "two-covered-fragments",
+    "fragments": [[0, 0, 60, 20], [0, 40, 60, 60]],
+    "viewport": [0, 0, 100, 100],
+    "occluders": [[0, 0, 100, 20], [0, 40, 100, 60]]
+  },
+  {
+    "id": "same-bounds-exposed-third-fragment",
+    "fragments": [[0, 0, 60, 20], [0, 20, 40, 30], [0, 40, 60, 60]],
+    "viewport": [0, 0, 100, 100],
+    "occluders": [[0, 0, 100, 20], [0, 40, 100, 60]]
+  }
+]

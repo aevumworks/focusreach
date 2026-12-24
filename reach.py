@@ -42,12 +42,20 @@ def union_area(rectangles):
 def audit(document):
     if not isinstance(document,dict):
         raise ValueError("expected a JSON object")
-    t,v=rect(document["target"]),rect(document["viewport"])
+    v=rect(document["viewport"])
     def read(key):
         rows=document.get(key,[])
         if not isinstance(rows,(list,tuple)) or len(rows)>256:
             raise ValueError(f"{key} must be an array of at most 256 rectangles")
         return tuple(rect(row) for row in rows)
+    if "fragments" in document:
+        if "target" in document:
+            raise ValueError("supply either target or fragments, not both")
+        targets=read("fragments")
+        if not targets:
+            raise ValueError("fragments must contain at least one rectangle")
+    else:
+        targets=(rect(document["target"]),)
     # The original HTML fixture emitted one "clip". Never silently
     # discard it or guess which field takes precedence.
     if "clip" in document:
@@ -57,16 +65,28 @@ def audit(document):
     else:
         clips = read("clips")
     occluders = read("occluders")
-    in_view=intersection(t,v)
-    clipped=in_view
+    in_view=tuple(intersection(t,v) for t in targets)
+    clip_region=v
     for box in clips:
-        clipped=intersection(clipped,box)
-    covers=[r for box in occluders if area(r:=intersection(clipped,box))]
-    covered=union_area(covers)
-    remaining=area(clipped)-covered
-    if not area(in_view):
+        clip_region=intersection(clip_region,box)
+    clipped=tuple(intersection(t,clip_region) for t in targets)
+    target_area=union_area(targets)
+    viewport_overlap=union_area(in_view)
+    clipped_area=union_area(clipped)
+    # |T \ O| = |T union O| - |O|. No pairwise intersection expansion
+    # or double-counting overlapping target fragments is needed.
+    if len(clipped)==1:
+        # Preserve the inexpensive original single-target calculation.
+        covers=[r for box in occluders if area(r:=intersection(clipped[0],box))]
+        covered=union_area(covers)
+        remaining=clipped_area-covered
+    else:
+        covers=tuple(r for box in occluders if area(r:=intersection(clip_region,box)))
+        remaining=union_area(clipped+covers)-union_area(covers)
+        covered=clipped_area-remaining
+    if not viewport_overlap:
         label="outside_viewport"
-    elif not area(clipped):
+    elif not clipped_area:
         label="clipped_out"
     elif not remaining:
         label="fully_covered"
@@ -74,8 +94,8 @@ def audit(document):
         label="partially_covered"
     else:
         label="geometrically_clear"
-    return dict(classification=label,target_area=area(t),viewport_overlap_area=area(in_view),
-                clipped_area=area(clipped),clip_loss_area=area(in_view)-area(clipped),
+    return dict(classification=label,target_area=target_area,viewport_overlap_area=viewport_overlap,
+                clipped_area=clipped_area,clip_loss_area=viewport_overlap-clipped_area,
                 occluded_area=covered,uncovered_area=remaining)
 
 def audit_input(data):

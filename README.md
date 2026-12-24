@@ -124,3 +124,38 @@ programmatic focus, not real Tab events. Its script was checked, but
 these extra DOM control outcomes were not measured in the cloud browser.
 See [CSSOM View hit-testing notes](https://drafts.csswg.org/cssom-view/#dom-document-elementfrompoint)
 for why hit testing and drawing should not be treated as the same thing.
+
+## Fragmented target geometry: the empty bounding-box gap is not the target
+
+An inline control or link can occupy several rectangles, for example
+after wrapping across lines. The [CSSOM View getClientRects()
+definition](https://drafts.csswg.org/cssom-view/#dom-element-getclientrects)
+distinguishes that list from its bounding rectangle. Supply the measured
+rectangles as `fragments` (one to 256), **instead of** `target`. They
+must share the same coordinate space and the declared clip chain.
+Overlapping fragments are unioned, not added. Viewport, clip and
+occluder semantics are unchanged.
+
+```sh
+python3 -B reach.py fragments-example.json
+```
+
+These are three synthetic geometry controls with identical bounding
+rectangle and identical two opaque covers:
+
+| Known target geometry | Uncovered CSS px² | Classification |
+| --- | ---: | --- |
+| Entire bounding rectangle | 1,200 | partially covered |
+| Two actual fragments | 0 | fully covered |
+| Two fragments plus third exposed fragment | 400 | partially covered |
+
+The geometry is deliberately authored, not measured from a live browser.
+The area calculation uses the union of clipped fragments minus the
+opaque-cover union, via |T ∪ O| − |O|. It does not count empty gaps
+inside a bounding box as visible content. It cannot identify the correct
+fragments, per-fragment clipping/paint order, actual pixel visibility,
+or whether an accessibility requirement is violated; those require
+additional evidence. The test suite checks 512 seeded cases with
+overlaps, degenerate rectangles and half-pixel coordinates against an
+independent cell-set oracle. The earlier single-rectangle calibration
+and measured W3C replay outputs remain byte-identical.
