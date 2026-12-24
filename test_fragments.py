@@ -39,6 +39,55 @@ class FragmentTests(unittest.TestCase):
         self.assertEqual(result["uncovered_area"], 1534)
         self.assertEqual(result["classification"], "partially_covered")
 
+    def test_dense_fractional_scenes_against_independent_bitset_oracle(self):
+        # Every integer grid cell is one bit; coordinates are subsequently
+        # scaled by a non-dyadic rational. This does not use a geometric sweep.
+        width = 192
+        height = 192
+        def mask(boxes):
+            rows = [0] * height
+            for left, top, right, bottom in boxes:
+                bits = ((1 << (right-left)) - 1) << left
+                for y in range(top, bottom):
+                    rows[y] |= bits
+            return rows
+        def count(rows):
+            # bin/count is available on Python 3.8 as well.
+            return sum(bin(r).count('1') for r in rows)
+        rng = random.Random(77828)
+        for n in (32, 64, 128, 256):
+            for denominator in (3, 7):
+                def make_box():
+                    l, r = sorted(rng.choices(range(width), k=2))
+                    t, b = sorted(rng.choices(range(height), k=2))
+                    return [l, t, r, b]
+                targets = [make_box() for _ in range(n)]
+                covers = [make_box() for _ in range(n)]
+                viewport = [5, 7, 185, 181]
+                clips = [[9, 3, 190, 180], [0, 13, 183, 187]]
+                target, view, cover = mask(targets), mask([viewport]), mask(covers)
+                overlap = [a & b for a, b in zip(target, view)]
+                clipped = overlap[:]
+                for clip in clips:
+                    clipped = [a & b for a, b in zip(clipped, mask([clip]))]
+                uncovered = [a & ~b for a, b in zip(clipped, cover)]
+                unit = Fraction(1, denominator * denominator)
+                scale = lambda box: [Fraction(v-32, denominator) for v in box]
+                result = audit({"fragments": list(map(scale, targets)),
+                                "viewport": scale(viewport), "clips": list(map(scale, clips)),
+                                "occluders": list(map(scale, covers))})
+                expected = {"target_area": count(target), "viewport_overlap_area": count(overlap),
+                            "clipped_area": count(clipped), "clip_loss_area": count(overlap)-count(clipped),
+                            "occluded_area": count(clipped)-count(uncovered), "uncovered_area": count(uncovered)}
+                with self.subTest(n=n, denominator=denominator):
+                    for key, value in expected.items():
+                        self.assertEqual(result[key], value * unit)
+                    label = ("outside_viewport" if not expected["viewport_overlap_area"] else
+                             "clipped_out" if not expected["clipped_area"] else
+                             "fully_covered" if not expected["uncovered_area"] else
+                             "partially_covered" if expected["occluded_area"] else "geometrically_clear")
+                    self.assertEqual(result["classification"], label)
+
     def test_randomized_exact_half_grid_oracle(self):
         rng = random.Random(517)
         def box():

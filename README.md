@@ -168,16 +168,24 @@ rescanned every rectangle at every x edge. Both operate on the same
 `Fraction` coordinates and return the same rectangle-area contract;
 this is an implementation improvement, not a new union algorithm.
 
-In one local Python 3.12.16 synthetic run (seed 42, overlapping rectangles
-with distinct x edges, up to 256 fragments and 256 covers), the old and
-new implementations returned the same uncovered areas at four sizes:
+In a local Python 3.12.16 synthetic comparison (seed 42, overlapping
+rectangles with distinct x edges, up to 256 fragments and 256 covers),
+we alternated the old pinned implementation and the new sweep in the
+same Python process, three times each per size. Every audit field,
+including classification and all six areas, matched exactly in all 12
+paired runs. Wall-clock medians:
 
 | Fragments and covers each | Uncovered CSS px² | Old seconds | New seconds |
 | --- | ---: | ---: | ---: |
-| 32 | 4,604 | 0.708 | 0.093 |
-| 64 | 1,916 | 1.568 | 0.115 |
-| 128 | 2,595 | 8.839 | 0.222 |
-| 256 | 2,667 | 44.823 | 0.484 |
+| 32 | 4,604 | 0.135 | 0.026 |
+| 64 | 1,916 | 0.372 | 0.045 |
+| 128 | 2,595 | 1.292 | 0.055 |
+| 256 | 2,667 | 10.359 | 0.202 |
+
+The old 256-case trials ranged from 9.257 to 10.793 seconds; the new
+from 0.150 to 0.232. This supersedes the initial single non-isolated
+measurement. Old code is pinned at
+[e302950](https://github.com/aevumworks/focusreach/tree/e3029500940aea25c86a3f045439e3587209788e).
 
 Replay either revision with this bounded scene generator:
 
@@ -196,9 +204,11 @@ for n in (32, 64, 128, 256):
     print(n, result["uncovered_area"], time.perf_counter()-start)
 ```
 
-These are single, non-isolated wall-clock observations, not a guaranteed
-speedup or browser-frame measurement. Exact synthetic half-grid oracle
-checks and the analytic 256-fragment/256-cover overlap control pass, and
-prior calibration/W3C observations are unchanged. The attempted live
-fragment browser test could not run in this environment, so there is no
-new browser or accessibility-conformance claim.
+These are local wall-clock observations, not a guaranteed speedup or
+browser-frame measurement. Exact synthetic half-grid oracle checks and
+the analytic 256-fragment/256-cover overlap control pass. Eight additional
+dense scenes, from 32 to 256 fragments and covers on grids scaled by 1/3
+or 1/7, match an independent integer bitset oracle on every field; that
+oracle never uses the sweep. Prior calibration/W3C observations are
+unchanged. The attempted live fragment browser test could not run in this
+environment, so there is no new browser or accessibility-conformance claim.
