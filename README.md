@@ -159,3 +159,46 @@ additional evidence. The test suite checks 512 seeded cases with
 overlaps, degenerate rectangles and half-pixel coordinates against an
 independent cell-set oracle. The earlier single-rectangle calibration
 and measured W3C replay outputs remain byte-identical.
+
+### Scaling the rectangle union
+
+The source now uses a standard x-event sweep and coordinate-compressed
+segment tree for the exact y-union length. The previous slab implementation
+rescanned every rectangle at every x edge. Both operate on the same
+`Fraction` coordinates and return the same rectangle-area contract;
+this is an implementation improvement, not a new union algorithm.
+
+In one local Python 3.12.16 synthetic run (seed 42, overlapping rectangles
+with distinct x edges, up to 256 fragments and 256 covers), the old and
+new implementations returned the same uncovered areas at four sizes:
+
+| Fragments and covers each | Uncovered CSS px² | Old seconds | New seconds |
+| --- | ---: | ---: | ---: |
+| 32 | 4,604 | 0.708 | 0.093 |
+| 64 | 1,916 | 1.568 | 0.115 |
+| 128 | 2,595 | 8.839 | 0.222 |
+| 256 | 2,667 | 44.823 | 0.484 |
+
+Replay either revision with this bounded scene generator:
+
+```python
+import random, time
+from reach import audit
+for n in (32, 64, 128, 256):
+    rng = random.Random(42)
+    def boxes(offset):
+        return [[2*i+offset, rng.randrange(100), 1024+2*i+offset,
+                 1000+rng.randrange(100)] for i in range(n)]
+    scene = {"viewport": [0, 0, 2048, 2048],
+             "fragments": boxes(0), "occluders": boxes(1)}
+    start = time.perf_counter()
+    result = audit(scene)
+    print(n, result["uncovered_area"], time.perf_counter()-start)
+```
+
+These are single, non-isolated wall-clock observations, not a guaranteed
+speedup or browser-frame measurement. Exact synthetic half-grid oracle
+checks and the analytic 256-fragment/256-cover overlap control pass, and
+prior calibration/W3C observations are unchanged. The attempted live
+fragment browser test could not run in this environment, so there is no
+new browser or accessibility-conformance claim.

@@ -29,6 +29,16 @@ class FragmentTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit({**scene, "viewport": [0, 0, 2, 2]})
 
+    def test_maximum_fragment_and_cover_counts_with_known_union(self):
+        fragments = [[i, 0, i+512, 10] for i in range(256)]
+        covers = [[i, 1, i+512, 9] for i in reversed(range(256))]
+        result = audit({"fragments": fragments, "viewport": [0, 0, 767, 10],
+                        "occluders": covers})
+        self.assertEqual(result["target_area"], 7670)
+        self.assertEqual(result["occluded_area"], 6136)
+        self.assertEqual(result["uncovered_area"], 1534)
+        self.assertEqual(result["classification"], "partially_covered")
+
     def test_randomized_exact_half_grid_oracle(self):
         rng = random.Random(517)
         def box():

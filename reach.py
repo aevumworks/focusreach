@@ -21,22 +21,41 @@ def intersection(a,b):
     return (l,t,r,bot) if l<r and t<bot else EMPTY
 
 def union_area(rectangles):
-    # Partition on x edges. Within each slab union y spans before multiplying.
-    xs=sorted({x for r in rectangles for x in r[::2]})
-    total=Fraction(0)
-    for x,z in zip(xs,xs[1:]):
-        bands=sorted((t,b) for l,t,r,b in rectangles if l<=x<r)
-        if not bands:
-            continue
-        covered=Fraction(0)
-        start,end=bands[0]
-        for lo,hi in bands[1:]:
-            if lo<=end:
-                end=max(end,hi)
-            else:
-                covered+=end-start
-                start,end=lo,hi
-        total+=(z-x)*(covered+end-start)
+    # Sweep x events over coordinate-compressed y intervals. The covered
+    # length at each node is exact; multiplicity prevents double counting.
+    boxes = [r for r in rectangles if r[0] < r[2] and r[1] < r[3]]
+    if not boxes:
+        return Fraction(0)
+    ys = sorted({y for r in boxes for y in (r[1], r[3])})
+    index = {y: i for i, y in enumerate(ys)}
+    events = sorted((x, sign, index[t], index[b])
+                    for l, t, r, b in boxes for x, sign in ((l, 1), (r, -1)))
+    n = len(ys) - 1
+    counts = [0] * (4 * n)
+    lengths = [Fraction(0)] * (4 * n)
+
+    def update(node, lo, hi, start, stop, sign):
+        if start <= lo and hi <= stop:
+            counts[node] += sign
+        else:
+            mid = (lo + hi) // 2
+            if start < mid:
+                update(node * 2, lo, mid, start, stop, sign)
+            if mid < stop:
+                update(node * 2 + 1, mid, hi, start, stop, sign)
+        if counts[node]:
+            lengths[node] = ys[hi] - ys[lo]
+        elif hi - lo == 1:
+            lengths[node] = Fraction(0)
+        else:
+            lengths[node] = lengths[node * 2] + lengths[node * 2 + 1]
+
+    total = Fraction(0)
+    previous = events[0][0]
+    for x, sign, start, stop in events:
+        total += (x - previous) * lengths[1]
+        update(1, 0, n, start, stop, sign)
+        previous = x
     return total
 
 def audit(document):
