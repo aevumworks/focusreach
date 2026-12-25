@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install screenshot sample decoder
-        run: python3 -m pip install Pillow==13.0.0
+        run: python3 -m pip install Pillow==13.0.0 selenium==4.37.0
       - name: Install SVG rasterizer for required replay
         run: |
           if ! command -v inkscape >/dev/null; then
@@ -34,3 +34,7 @@ jobs:
         run: python3 -B replay_clip_path.py
       - name: Measure independent focus state and paint
         run: python3 -B replay_focus_state.py
+      - name: Observe actual keyboard Tab order
+        run: |
+          chromedriver --version
+          python3 -B replay_tab_order.py

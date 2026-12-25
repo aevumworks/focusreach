@@ -317,3 +317,30 @@ measures requested programmatic focus, not sequential Tab navigation,
 activation, human perception, accessibility-tree exposure or WCAG
 conformance. It does not change the exact rectangle engine's narrow
 coverage contract.
+
+### Visual order is not a sequential keyboard-focus receipt
+
+`tab-order-fixture.html` defines seven equal-size controls in a flex
+row reordered with CSS `order`: the actual visual geometry and focus
+sequence are checked independently. The test also distinguishes
+negative tabindex (programmatic focus allowed but skipped in sequential
+navigation), disabled controls, and an opacity-zero control.
+
+`replay_tab_order.py` uses a local Chrome/ChromeDriver pair through
+Selenium WebDriver, pressing actual Tab and Shift+Tab keys after
+focusing the designated start control. It requires the documented
+fixture order and does not synthesize DOM keyboard events. Run:
+
+```sh
+python -m pip install selenium==4.37.0
+python replay_tab_order.py --browser google-chrome --driver chromedriver
+```
+
+The expected observation is visual order
+start → last → negative → transparent → disabled → first → end,
+while forward keyboard traversal is start → first → transparent →
+last → end. All seven boxes are 90×65 CSS pixels. The workflow
+runs the actual browser experiment; the small offline unit test
+checks its observation verifier only. This is a bounded fixture,
+not an accessibility certification, an arbitrary page checker,
+or evidence of focus-ring visibility.

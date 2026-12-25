@@ -1,0 +1,19 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Visual order and keyboard sequence controls</title>
+<style>
+body{margin:20px;background:white}
+#row{display:flex;gap:10px}
+button{appearance:none;width:90px;height:65px;background:#008000;border:0;flex:none}
+#start{order:0} #last{order:1} #negative{order:2} #transparent{order:3;opacity:0}
+#disabled{order:4} #first{order:5} #end{order:6}
+</style>
+<div id="row">
+<button id="start" aria-label="Start"></button>
+<button id="first" aria-label="First"></button>
+<button id="negative" tabindex="-1" aria-label="Negative"></button>
+<button id="transparent" aria-label="Transparent"></button>
+<button id="disabled" disabled aria-label="Disabled"></button>
+<button id="last" aria-label="Last"></button>
+<button id="end" aria-label="End"></button>
+</div>
