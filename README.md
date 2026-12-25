@@ -241,3 +241,11 @@ arithmetic on the disjoint rectangles. Font metrics, viewport and
 browser version can change the values. This controlled geometry/hit
 test does not measure painted pixels, a visible focus ring, keyboard
 navigation, or accessibility conformance.
+
+### Pixel witnesses for paint order
+
+[The layer-order replay](LAYER-ORDER-REPLAY.md) renders original SVG
+controls with Inkscape and shows why equal changed-pixel counts and
+color histograms are insufficient. Explicit regional pixel constraints
+distinguish a reversed overlap, a missing effect, and unrelated changes.
+This is a separate raster QA helper, not a geometric accessibility verdict.
