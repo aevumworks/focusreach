@@ -30,3 +30,5 @@ jobs:
         run: python3 -B replay_paint_hit.py
       - name: Compare actual raster layer-order controls
         run: python3 -B layer_order_replay.py
+      - name: Measure clipped boxes and independent paint samples
+        run: python3 -B replay_clip_path.py

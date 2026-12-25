@@ -249,3 +249,27 @@ controls with Inkscape and shows why equal changed-pixel counts and
 color histograms are insufficient. Explicit regional pixel constraints
 distinguish a reversed overlap, a missing effect, and unrelated changes.
 This is a separate raster QA helper, not a geometric accessibility verdict.
+
+### Clipping shapes can leave the same layout rectangles
+
+[CSS Masking section 5](https://www.w3.org/TR/css-masking-1/#clipping)
+distinguishes intrinsic geometry from clipped drawing. The new
+[local authored fixture](clip-path-fixture.html) compares three
+120 × 80 CSS-pixel controls: clear, triangular clip, and fully clipped.
+A layout-box-only calculation returns 9,600 CSS px² for all three.
+The replay is designed to independently check programmatic focus,
+two interior hit samples and corresponding screenshot pixels, with
+coordinate calibration markers.
+
+```sh
+python3 -B replay_clip_path.py --browser google-chrome
+```
+
+The three expected sample patterns are both green/hit, first only,
+and neither. The exact area engine does not model general CSS
+clip-paths, so a box-only result here is deliberately unqualified
+input, not the true clipped output area. The replay avoids using
+sampled pixels as a claim about all pixels, focus indicator contrast
+or accessibility conformance. Local observation logic has a synthetic
+positive and negative control; the hosted browser replay records the
+actual observations separately.

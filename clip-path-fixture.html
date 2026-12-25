@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Clipped shape and unchanged layout rectangles</title>
+<style>
+body {margin:0;background:#fff}
+.scene {position:absolute;top:40px;width:120px;height:80px}
+.scene button {position:absolute;inset:0;appearance:none;background:#008000;border:0;border-radius:0;padding:0;outline:none}
+#partial {clip-path:polygon(0 0,100% 0,0 100%)}
+#clipped {clip-path:inset(100% 0 0 0)}
+#result {position:absolute;top:150px;left:0;font:12px monospace}
+</style>
+<div class="scene" id="clear-scene" style="left:40px"><button id="clear" aria-label="Clear target"></button></div>
+<div class="scene" id="partial-scene" style="left:200px"><button id="partial" aria-label="Triangular clip target"></button></div>
+<div class="scene" id="clipped-scene" style="left:360px"><button id="clipped" aria-label="Fully clipped target"></button></div>
+<div style="position:absolute;left:0;top:0;width:9px;height:9px;background:#ff00ff"></div>
+<div style="position:absolute;left:695px;top:115px;width:9px;height:9px;background:#00ffff"></div>
+<pre id="result"></pre>
+<script>
+const cases = Array.from(document.querySelectorAll(".scene")).map(scene => {
+  const target = scene.querySelector("button");
+  target.focus({preventScroll:true});
+  const r = target.getBoundingClientRect();
+  const samples = [[r.left+20,r.top+15],[r.right-20,r.bottom-15]].map(([x,y]) => ({
+    x, y, hit: document.elementFromPoint(x,y).id
+  }));
+  return {id:target.id, active:document.activeElement.id,
+          rect:[r.left,r.top,r.right,r.bottom], samples};
+});
+document.getElementById("result").textContent =
+  JSON.stringify({viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,cases});
+</script>
