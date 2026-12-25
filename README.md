@@ -295,8 +295,23 @@ python3 -B replay_focus_state.py --browser google-chrome
 ```
 
 The geometry unit test checks the observation validator using invented
-pixels; it is not a browser measurement. The hosted browser workflow
-also runs this authored fixture and checks actual browser observations.
+pixels; it is not a browser measurement. The independent actual
+[Chrome 159.0.8154.58 hosted replay](https://github.com/aevumworks/focusreach/actions/runs/51848120200)
+confirmed the following observations (calibrated center pixels):
+
+| Control state | Box-only area (CSS px²) | Requested focus reached | Center hit target | Center RGB |
+| --- | ---: | --- | --- | --- |
+| Ordinary | 9,600 | yes | yes | 0,128,0 |
+| Disabled | 9,600 | no | yes | 0,128,0 |
+| Inert ancestor | 9,600 | no | no | 0,128,0 |
+| tabindex -1 | 9,600 | yes | yes | 0,128,0 |
+| opacity 0 | 9,600 | yes | yes | 255,255,255 |
+
+All 26 geometry/observation tests and the actual browser step passed.
+In this fixture, a disabled target still occupies painted and hit-test
+space but refuses focus; a transparent target is still focusable and
+hit-testable even though the sampled backing pixel is white. Keeping
+each observation separate is necessary.
 The experiment has no network interaction or click side effects. It
 measures requested programmatic focus, not sequential Tab navigation,
 activation, human perception, accessibility-tree exposure or WCAG
