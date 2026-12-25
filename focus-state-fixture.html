@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Layout paint and programmatic focus controls</title>
+<style>
+body { margin:0; background:#fff; }
+.scene { position:absolute; top:40px; width:120px; height:80px; }
+.scene button { position:absolute; inset:0; appearance:none; background:#008000; border:0; border-radius:0; padding:0; outline:none; opacity:1; }
+#transparent { opacity:0; }
+#result { position:absolute; top:150px; left:0; font:12px monospace; }
+</style>
+<div class="scene" style="left:30px"><button id="clear" aria-label="Clear"></button></div>
+<div class="scene" style="left:185px"><button id="disabled" disabled aria-label="Disabled"></button></div>
+<div class="scene" inert style="left:340px"><button id="inert-target" aria-label="Inert"></button></div>
+<div class="scene" style="left:495px"><button id="negative" tabindex="-1" aria-label="Negative tabindex"></button></div>
+<div class="scene" style="left:650px"><button id="transparent" aria-label="Transparent"></button></div>
+<div style="position:absolute;left:0;top:0;width:9px;height:9px;background:#ff00ff"></div>
+<div style="position:absolute;left:795px;top:115px;width:9px;height:9px;background:#00ffff"></div>
+<pre id="result"></pre>
+<script>
+const cases = Array.from(document.querySelectorAll('.scene')).map(scene => {
+  const target=scene.querySelector('button');
+  document.activeElement?.blur();
+  target.focus({preventScroll:true});
+  const r=target.getBoundingClientRect();
+  const x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
+  return {id:target.id,rect:[r.left,r.top,r.right,r.bottom],x,y,
+          hit:document.elementFromPoint(x,y)?.id??null,active:document.activeElement?.id??null,
+          tabIndex:target.tabIndex};
+});
+document.getElementById('result').textContent=JSON.stringify({viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,cases});
+</script>

@@ -280,3 +280,25 @@ The exact area engine does not model general CSS clip-paths, so a
 box-only result here is deliberately unqualified input, not the true
 clipped output area. The replay avoids using sampled pixels as a claim
 about all pixels, focus indicator contrast or accessibility conformance.
+
+### Programmatic focus, layout, pointer hit, and visible paint are different observations
+
+The authored [focus-state fixture](focus-state-fixture.html) keeps five
+button layout rectangles the same and changes only control state: ordinary,
+disabled, an inert ancestor, negative tabindex, and transparent paint.
+The local verifier has independent expected values for requested
+programmatic focus, center hit testing and calibrated screenshot color.
+Run it with an installed Chrome and Pillow:
+
+```sh
+python3 -B replay_focus_state.py --browser google-chrome
+```
+
+The geometry unit test checks the observation validator using invented
+pixels; it is not a browser measurement. The hosted browser workflow
+also runs this authored fixture and checks actual browser observations.
+The experiment has no network interaction or click side effects. It
+measures requested programmatic focus, not sequential Tab navigation,
+activation, human perception, accessibility-tree exposure or WCAG
+conformance. It does not change the exact rectangle engine's narrow
+coverage contract.
