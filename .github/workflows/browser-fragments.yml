@@ -11,9 +11,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install screenshot sample decoder
+        run: python3 -m pip install Pillow==13.0.0
       - name: Exact geometry regressions
         run: python3 -B -m unittest -v
       - name: Measure real browser fragments
         run: |
           google-chrome --version
           python3 -B replay_browser_fragments.py
+      - name: Compare actual screenshot and pointer hit
+        run: python3 -B replay_paint_hit.py

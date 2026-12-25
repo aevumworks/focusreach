@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Paint and pointer hit comparison</title>
+<style>
+body { margin:0; background:#fff; }
+.scene { position:absolute; top:40px; width:120px; height:80px; }
+.scene button { position:absolute; inset:0; appearance:none; background:#008000; border:0; border-radius:0; padding:0; }
+.scene .cover { position:absolute; inset:0; z-index:1; }
+#result { position:absolute; top:150px; left:0; font:12px monospace; }
+</style>
+<div class="scene" style="left:40px"><button id="clear" aria-label="Clear target"></button></div>
+<div class="scene" style="left:200px"><button id="opaque-through" aria-label="Opaque cover target"></button><div class="cover" id="opaque-none" style="background:#000;pointer-events:none"></div></div>
+<div class="scene" style="left:360px"><button id="transparent-block" aria-label="Transparent cover target"></button><div class="cover" id="transparent-auto" style="background:transparent"></div></div>
+<div class="scene" style="left:520px"><button id="opaque-block" aria-label="Opaque blocked target"></button><div class="cover" id="opaque-auto" style="background:#000"></div></div>
+<div style="position:absolute;left:0;top:0;width:9px;height:9px;background:#ff00ff"></div>
+<div style="position:absolute;left:695px;top:115px;width:9px;height:9px;background:#00ffff"></div>
+<pre id="result"></pre>
+<script>
+const cases = Array.from(document.querySelectorAll(".scene")).map(scene => {
+    const target = scene.querySelector("button");
+    const rect = target.getBoundingClientRect();
+    const x = (rect.left + rect.right) / 2;
+    const y = (rect.top + rect.bottom) / 2;
+    return {id: target.id, x, y, hit: document.elementFromPoint(x,y).id};
+});
+document.getElementById("result").textContent = JSON.stringify({
+    viewport:[innerWidth,innerHeight], dpr:devicePixelRatio, cases
+});
+</script>
