@@ -210,5 +210,34 @@ the analytic 256-fragment/256-cover overlap control pass. Eight additional
 dense scenes, from 32 to 256 fragments and covers on grids scaled by 1/3
 or 1/7, match an independent integer bitset oracle on every field; that
 oracle never uses the sweep. Prior calibration/W3C observations are
-unchanged. The attempted live fragment browser test could not run in this
-environment, so there is no new browser or accessibility-conformance claim.
+unchanged. The original local browser attempt lacked a runnable executable. The
+separate hosted replay below now measures the fragment case.
+
+### Measured wrapped-link controls in Chrome
+
+Run `python3 -B replay_browser_fragments.py --browser google-chrome`
+with a locally installed Chrome, or open [the authored fixture](fragment-browser-fixture.html)
+from disk and inspect its JSON output. This is programmatic focus on one
+wrapping inline link, not a general page crawler.
+
+[GitHub Actions run 51709019039](https://github.com/aevumworks/focusreach/actions/runs/51709019039)
+measured Chrome 159.0.8154.58 with a 900 × 613 CSS-pixel viewport.
+The two measured inline rectangles occupy 867 and 2,023.125 CSS px²;
+their bounding rectangle occupies 8,743 CSS px². Covering both leaves
+a 5,852.875 CSS px² gap **inside the bounding box but outside the link**.
+
+| Measured geometry and cover control | Uncovered CSS px² |
+| --- | ---: |
+| Bounding rectangle, both fragments covered | 5,852.875 |
+| Actual fragments, both covered | 0 |
+| Actual fragments, first covered | 2,023.125 |
+| Actual fragments, neither covered | 2,890.125 |
+
+The actual active element remains the link. The two fragment-center
+hit samples are neither, second only, then both. All 20 existing
+geometry tests and the browser replay passed. The measured coordinates
+and hit results are in the job log; exact areas also agree with direct
+arithmetic on the disjoint rectangles. Font metrics, viewport and
+browser version can change the values. This controlled geometry/hit
+test does not measure painted pixels, a visible focus ring, keyboard
+navigation, or accessibility conformance.
