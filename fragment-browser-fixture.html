@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><title>Fragmented focused link with opaque controls</title>
+<style>body{margin:0;background:#fff;font:20px/32px monospace}#line{position:absolute;left:40px;top:40px;width:200px}#link{color:#000;background:#c9e5ff;text-decoration:none;outline:none} .cover{position:fixed;background:#000;z-index:10}</style>
+<div id=line><span style="display:inline-block;width:120px"></span><a id=link href="#target">AAA BBBBBBB</a></div>
+<pre id=result></pre>
+<script>
+function run(){
+ const link=document.getElementById('link'); link.focus({preventScroll:true});
+ const rect=r=>[r.left,r.top,r.right,r.bottom];
+ const fragments=Array.from(link.getClientRects()).filter(r=>r.width>0&&r.height>0).map(rect);
+ if(fragments.length!==2)throw new Error('Expected two real inline fragments: '+JSON.stringify(fragments));
+ const target=rect(link.getBoundingClientRect()),viewport=[0,0,innerWidth,innerHeight];
+ const covers=fragments.map(([l,t,r,b])=>{const d=document.createElement('div'); d.className='cover'; Object.assign(d.style,{left:l+'px',top:t+'px',width:(r-l)+'px',height:(b-t)+'px'});document.body.append(d);return d;});
+ const sample=()=>fragments.map(([l,t,r,b])=>document.elementFromPoint((l+r)/2,(t+b)/2)===link);
+ const full=covers.map(x=>rect(x.getBoundingClientRect())),hitsFull=sample();
+ covers[1].remove(); const hitsPartial=sample();
+ if(hitsFull.some(Boolean)||hitsPartial[0]||!hitsPartial[1]||document.activeElement!==link)throw new Error('Unexpected hit or focus controls');
+ covers[0].remove();const hitsClear=sample();
+ if(!hitsClear.every(Boolean))throw new Error('Clear control failed');
+ const scenes=[
+ {id:'bounding-both-covered',viewport,target,occluders:full},
+ {id:'fragments-both-covered',viewport,fragments,occluders:full},
+ {id:'fragments-one-covered',viewport,fragments,occluders:[full[0]]},
+ {id:'fragments-none-covered',viewport,fragments,occluders:[]}];
+ document.getElementById('result').textContent=JSON.stringify({ua:navigator.userAgent,active:document.activeElement.id,fragments,target,hitsFull,hitsPartial,hitsClear,scenes});
+}
+addEventListener('load',()=>{try{run()}catch(e){document.getElementById('result').textContent=JSON.stringify({error:String(e)})}});
+</script>
