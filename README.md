@@ -336,11 +336,11 @@ python -m pip install selenium==4.37.0
 python replay_tab_order.py --browser google-chrome --driver chromedriver
 ```
 
-The expected observation is visual order
+The [actual hosted replay](https://github.com/aevumworks/focusreach/actions/runs/51859608768/job/160331256138) used Chrome 159.0.8154.58 with ChromeDriver 159.0.8154.59 and verified visual order
 start → last → negative → transparent → disabled → first → end,
 while forward keyboard traversal is start → first → transparent →
 last → end. All seven boxes are 90×65 CSS pixels. The workflow
-runs the actual browser experiment; the small offline unit test
+also verified reverse traversal last → transparent → first → start and\nnegative programmatic focus. The small offline unit test
 checks its observation verifier only. This is a bounded fixture,
 not an accessibility certification, an arbitrary page checker,
 or evidence of focus-ring visibility.
