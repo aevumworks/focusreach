@@ -344,3 +344,27 @@ also verified reverse traversal last → transparent → first → start and\nne
 checks its observation verifier only. This is a bounded fixture,
 not an accessibility certification, an arbitrary page checker,
 or evidence of focus-ring visibility.
+
+
+### Initial accessibility-tree exposure is not a keyboard-focus receipt
+
+The local [AX fixture](ax-focus-fixture.html) contains four 120 × 80 CSS
+pixel controls, including an aria-hidden ancestor and an inert ancestor.
+The [Chrome replay](replay_ax_focus.py) separately captures equal box
+sizes, initial AX exposure via the browser's DevTools Accessibility
+domain, actual Tab traversal, and exposure of the aria-hidden control
+while focused. It deliberately records (rather than assumes) whether
+Chrome exposes the aria-hidden descendant after focus changes.
+
+```sh
+python replay_ax_focus.py --browser google-chrome --driver chromedriver
+```
+
+Requires the documented local Selenium, Chrome and matching ChromeDriver.
+The verifier expects initial exposure to differ from keyboard
+reachability on these authored controls; it does not treat ARIA DOM
+attributes as a proxy for the actual accessibility tree. No general
+WCAG verdict, screen-reader behavior, or arbitrary-page diagnosis is
+inferred. The unit test checks the two possible focused observations
+and rejects a mismatched traversal. The hosted workflow is configured
+to execute the native replay; check its actual log for browser evidence.

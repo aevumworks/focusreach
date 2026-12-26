@@ -38,3 +38,5 @@ jobs:
         run: |
           chromedriver --version
           python3 -B replay_tab_order.py
+      - name: Observe native accessibility tree and Tab navigation
+        run: python3 -B replay_ax_focus.py

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Accessibility tree and keyboard focus controls</title>
+<style>
+body { font: 18px sans-serif; margin: 24px; }
+main { display: flex; gap: 12px; }
+button { width: 120px; height: 80px; background: #087833; color: white; border: 0; }
+button:focus { outline: 4px solid #3636bf; }
+</style>
+<main>
+ <button id="start">Start control</button>
+ <div aria-hidden="true"><button id="hidden">Hidden control</button></div>
+ <div inert><button id="inert">Inert control</button></div>
+ <button id="end">End control</button>
+</main>
+</html>
