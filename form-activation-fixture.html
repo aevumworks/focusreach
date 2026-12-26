@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Native form activation fixture</title>
+<style>
+body { margin:24px; font:16px sans-serif; }
+form { display:flex; gap:16px; align-items:center; height:70px; }
+button { box-sizing:border-box; width:160px; height:48px; font:inherit; background:#e5e9ef; border:1px solid #8b95a2; }
+input { width:140px; }
+span { width:160px; }
+</style>
+<form id="valid"><span>Valid</span><button id="valid-button" type="submit">Submit</button><input required value="ready"></form>
+<form id="invalid"><span>Required empty</span><button id="invalid-button" type="submit">Submit</button><input required></form>
+<form id="authored"><span>Authored no validation</span><button id="authored-button" type="submit" formnovalidate>Submit</button><input required></form>
+<form id="non_submit"><span>Non-submit button</span><button id="non_submit-button" type="button">Submit</button><input required value="ready"></form>
+<form id="cancelled"><span>Cancelled default</span><button id="cancelled-button" type="submit">Submit</button><input required value="ready"></form>
+<script>
+const names=["valid","invalid","authored","non_submit","cancelled"];
+const counters=Object.fromEntries(names.map(n=>[n,{clicks:0,invalid:0,submits:0,submitter:null}]));
+for(const n of names){
+ const form=document.getElementById(n), button=document.getElementById(n+"-button");
+ button.addEventListener("click",e=>{
+  counters[n].clicks++;
+  if(n==="cancelled")e.preventDefault();
+ });
+ form.addEventListener("invalid",e=>{counters[n].invalid++;e.preventDefault();},true);
+ form.addEventListener("submit",e=>{
+  counters[n].submits++;
+  counters[n].submitter=e.submitter?.id??null;
+  // Always prevent navigation in this closed local experiment.
+  e.preventDefault();
+ });
+}
+window.observeForm=name=>{
+ const form=document.getElementById(name),button=document.getElementById(name+"-button");
+ const r=button.getBoundingClientRect(),center=[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)];
+ return {name,center,size:[r.width,r.height],hit:document.elementFromPoint(...center)?.id,
+         inputValid:form.querySelector("input").validity.valid,buttonType:button.type,
+         authoredNoValidate:button.formNoValidate,...counters[name]};
+};
+</script>

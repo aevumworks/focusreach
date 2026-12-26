@@ -497,3 +497,26 @@ before/after states. Association, pointer hit and actual control state
 transition are different measurements; use the state transition when
 checking whether an intended action succeeded. This is an authored fixture, not an assertion that
 arbitrary website actions or disabled controls can be bypassed.
+
+### A direct native button click is not a form-submission receipt
+
+The [closed local form fixture](form-activation-fixture.html) defines five
+same-size buttons with identical text. A native W3C pointer click is
+measured separately from a required-field constraint event and a form
+submit event. Every submit handler prevents navigation, so this does not
+send any request or alter external state.
+
+```sh
+python -B replay_form_activation.py
+python -B -m unittest test_form_activation -v
+```
+
+The predeclared oracle expects each actual button click to be delivered;
+a valid normal submit and an explicitly authored no-validation control
+dispatch submit, the empty required normal form emits invalid, and a
+non-submit button or cancelled click does not dispatch submit. A
+submitter identity is required if the event occurs. This fixture
+investigates authored controls; it is not authorization to bypass
+validation or a demonstration that any remote form submission succeeded.
+Native browser evidence is collected by the CI replay; the local Python
+test only validates the oracle.
