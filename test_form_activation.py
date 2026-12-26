@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from replay_form_activation import EXPECTED,verify
 
@@ -16,6 +18,10 @@ class FormActivationTest(unittest.TestCase):
         r=verify(self.rows())
         self.assertTrue(all(x["direct_button_click"] for x in r))
         self.assertEqual([x["submit_event"] for x in r],[True,False,True,False,False])
+    def test_archived_native_observations(self):
+        data=json.loads(Path(__file__).with_name("observed-form-activation.json").read_text(encoding="utf-8"))
+        self.assertEqual(verify(data["observed"]),data["verified"])
+
     def test_reject_wrong_submitter_or_preexisting_events(self):
         for idx,phase,key,value in [(1,"after","submits",1),(0,"after","submitter","other"),
                 (4,"after","clicks",0),(2,"before","submits",1),(3,"before","hit","other")]:

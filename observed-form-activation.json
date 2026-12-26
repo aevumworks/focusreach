@@ -1,0 +1,237 @@
+{
+  "chrome": "159.0.8154.58",
+  "observed": [
+    {
+      "before": {
+        "authoredNoValidate": false,
+        "buttonType": "submit",
+        "center": [
+          280,
+          59
+        ],
+        "clicks": 0,
+        "hit": "valid-button",
+        "inputValid": true,
+        "invalid": 0,
+        "name": "valid",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      },
+      "after": {
+        "authoredNoValidate": false,
+        "buttonType": "submit",
+        "center": [
+          280,
+          59
+        ],
+        "clicks": 1,
+        "hit": "valid-button",
+        "inputValid": true,
+        "invalid": 0,
+        "name": "valid",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 1,
+        "submitter": "valid-button"
+      }
+    },
+    {
+      "before": {
+        "authoredNoValidate": false,
+        "buttonType": "submit",
+        "center": [
+          280,
+          129
+        ],
+        "clicks": 0,
+        "hit": "invalid-button",
+        "inputValid": false,
+        "invalid": 0,
+        "name": "invalid",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      },
+      "after": {
+        "authoredNoValidate": false,
+        "buttonType": "submit",
+        "center": [
+          280,
+          129
+        ],
+        "clicks": 1,
+        "hit": "invalid-button",
+        "inputValid": false,
+        "invalid": 1,
+        "name": "invalid",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      }
+    },
+    {
+      "before": {
+        "authoredNoValidate": true,
+        "buttonType": "submit",
+        "center": [
+          280,
+          199
+        ],
+        "clicks": 0,
+        "hit": "authored-button",
+        "inputValid": false,
+        "invalid": 0,
+        "name": "authored",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      },
+      "after": {
+        "authoredNoValidate": true,
+        "buttonType": "submit",
+        "center": [
+          280,
+          199
+        ],
+        "clicks": 1,
+        "hit": "authored-button",
+        "inputValid": false,
+        "invalid": 0,
+        "name": "authored",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 1,
+        "submitter": "authored-button"
+      }
+    },
+    {
+      "before": {
+        "authoredNoValidate": false,
+        "buttonType": "button",
+        "center": [
+          280,
+          269
+        ],
+        "clicks": 0,
+        "hit": "non_submit-button",
+        "inputValid": true,
+        "invalid": 0,
+        "name": "non_submit",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      },
+      "after": {
+        "authoredNoValidate": false,
+        "buttonType": "button",
+        "center": [
+          280,
+          269
+        ],
+        "clicks": 1,
+        "hit": "non_submit-button",
+        "inputValid": true,
+        "invalid": 0,
+        "name": "non_submit",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      }
+    },
+    {
+      "before": {
+        "authoredNoValidate": false,
+        "buttonType": "submit",
+        "center": [
+          280,
+          339
+        ],
+        "clicks": 0,
+        "hit": "cancelled-button",
+        "inputValid": true,
+        "invalid": 0,
+        "name": "cancelled",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      },
+      "after": {
+        "authoredNoValidate": false,
+        "buttonType": "submit",
+        "center": [
+          280,
+          339
+        ],
+        "clicks": 1,
+        "hit": "cancelled-button",
+        "inputValid": true,
+        "invalid": 0,
+        "name": "cancelled",
+        "size": [
+          160,
+          48
+        ],
+        "submits": 0,
+        "submitter": null
+      }
+    }
+  ],
+  "verified": [
+    {
+      "name": "valid",
+      "direct_button_click": true,
+      "invalid_event": false,
+      "submit_event": true
+    },
+    {
+      "name": "invalid",
+      "direct_button_click": true,
+      "invalid_event": true,
+      "submit_event": false
+    },
+    {
+      "name": "authored",
+      "direct_button_click": true,
+      "invalid_event": false,
+      "submit_event": true
+    },
+    {
+      "name": "non_submit",
+      "direct_button_click": true,
+      "invalid_event": false,
+      "submit_event": false
+    },
+    {
+      "name": "cancelled",
+      "direct_button_click": true,
+      "invalid_event": false,
+      "submit_event": false
+    }
+  ]
+}

@@ -520,3 +520,21 @@ investigates authored controls; it is not authorization to bypass
 validation or a demonstration that any remote form submission succeeded.
 Native browser evidence is collected by the CI replay; the local Python
 test only validates the oracle.
+
+The [actual hosted Chrome 159.0.8154.58 run](https://github.com/aevumworks/focusreach/actions/runs/52002948039/job/160787230168)
+confirmed all five local 160 × 48 CSS-pixel button hits:
+
+| Authored control | Click events | Invalid events | Submit events | Submitter |
+| --- | ---: | ---: | ---: | --- |
+| valid | 1 | 0 | 1 | valid-button |
+| invalid | 1 | 1 | 0 | — |
+| authored | 1 | 0 | 1 | authored-button |
+| non_submit | 1 | 0 | 0 | — |
+| cancelled | 1 | 0 | 0 | — |
+
+All five clicks reached their intended target, but only two dispatched a
+submit event. The [recorded native observations](observed-form-activation.json)
+retain the before/after event counters and are rechecked by the offline
+unit test. All 36 original unit tests and the required native step passed.
+The authored fixture cancels every submit event to keep this experiment
+local; even a submit event is not a receipt for delivery to a server.
