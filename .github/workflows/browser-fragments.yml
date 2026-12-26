@@ -42,3 +42,5 @@ jobs:
         run: python3 -B replay_ax_focus.py
       - name: Recheck actual focus-induced nested scroll geometry
         run: python3 -B replay_scroll_focus.py
+      - name: Observe native open and closed shadow focus and pointer delivery
+        run: python3 -B replay_shadow_focus.py

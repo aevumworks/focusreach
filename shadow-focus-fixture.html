@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Shadow root hit and focus receipts</title>
+<style>
+html,body{margin:0}
+.control{position:absolute;display:block;top:40px;width:120px;height:60px;border:0;padding:0}
+#plain{left:30px}
+#outer{left:200px}
+#closed-host{left:370px}
+</style>
+<button class="control" id="plain">Light DOM</button>
+<div class="control" id="outer"></div>
+<div class="control" id="closed-host"></div>
+<script>
+(() => {
+  const size='display:block;width:120px;height:60px;border:0;padding:0';
+  const outer=document.getElementById('outer');
+  const open=outer.attachShadow({mode:'open'});
+  const inner=document.createElement('div');
+  inner.id='inner';inner.style.cssText=size;open.append(inner);
+  const nested=inner.attachShadow({mode:'open'});
+  const closedHost=document.getElementById('closed-host');
+  const closed=closedHost.attachShadow({mode:'closed'});
+  function button(root,id,label) {
+    const b=document.createElement('button');b.id=id;b.textContent=label;
+    b.style.cssText=size;root.append(b);return b;
+  }
+  const controls={plain:document.getElementById('plain'),
+    open:button(nested,'open-target','Nested open'),
+    closed:button(closed,'closed-target','Closed root')};
+  const clicks={plain:0,open:0,closed:0};
+  for(const [name,element] of Object.entries(controls))
+    element.addEventListener('click',()=>clicks[name]++);
+  function chain(root, query) {
+    const ids=[];
+    for(let i=0;i<16;i++){
+      const element=query(root);
+      if(!element) break;
+      ids.push(element.id);
+      if(!element.shadowRoot) break;
+      root=element.shadowRoot;
+    }
+    return ids;
+  }
+  function observe(name) {
+    const target=controls[name],r=target.getBoundingClientRect();
+    const x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
+    const root=target.getRootNode();
+    return {name,center:[x,y],size:[r.width,r.height],
+      documentHit:document.elementFromPoint(x,y)?.id,
+      publicHitChain:chain(document,r=>r.elementFromPoint(x,y)),
+      publicFocusChain:chain(document,r=>r.activeElement),
+      fixtureLocalHit:root.elementFromPoint(x,y)===target,
+      fixtureLocalFocus:root.activeElement===target,
+      clicks:{...clicks}};
+  }
+  // These fixture-only methods operate only on authored synthetic controls.
+  // The public chain never accesses a closed ShadowRoot.
+  window.shadowFixture={focus(name){controls[name].focus();return observe(name);},observe};
+})();
+</script></html>

@@ -425,3 +425,32 @@ All 29 unit tests and the required native browser step passed.
 [Recorded observations](observed-scroll-focus.json) are rechecked by
 the offline verifier. This is one observed renderer and fixture, not a
 claim about exact offsets in every browser or interaction.
+
+### Shadow DOM: document hit and focus do not always name the inner target
+
+The authored [shadow fixture](shadow-focus-fixture.html) has three same-size
+buttons: a light DOM button, one inside two open shadow roots, and one
+inside a closed shadow root. A native Chrome/ChromeDriver replay checks
+document-level hit testing, recursive public open-root hit/focus chains,
+a fixture-local observation of the actual target, and real WebDriver
+coordinate-click delivery to each authored control.
+
+```sh
+python -m pip install selenium==4.37.0
+python -B replay_shadow_focus.py
+```
+
+Predeclared fixture contract (the actual browser execution is separate):
+
+| Control | Public hit and focus chain | Fixture-local target | Pointer event delivered |
+| --- | --- | --- | --- |
+| Light DOM | plain | yes | yes |
+| Nested open | outer → inner → open-target | yes | yes |
+| Closed root | closed-host | yes | yes |
+
+A host-only document result is not proof of a blocked pointer, nor is
+it proof that an arbitrary inner target was hit. Public recursion stops
+at a closed root; only this authored test fixture reports its own
+internal state. Do not infer or bypass unknown closed-root internals.
+The offline contract test uses synthetic observations; browser results
+are checked separately by the required native replay.
