@@ -465,3 +465,25 @@ named the nested button. [Recorded native observations](observed-shadow-focus.js
 are replayed by the offline validation. This is evidence for these
 authored, visible, unobscured fixture controls in one Chrome version,
 not a promise of successful automation or closed-root target inspection.
+
+### Associated label hit is not a receipt for control activation
+
+An HTML label's associated control can differ from the actual pointer target.
+The authored [fixture](label-activation-fixture.html) compares four
+same-size clickable label areas: an ordinary checkbox label, a disabled
+checkbox label, a label containing its own interactive link, and one
+whose click default is cancelled.
+
+```sh
+python -B replay_label_activation.py
+```
+
+The native Chrome/ChromeDriver experiment records the hit element, actual
+`label.control` association, checkbox checked state, click/change events,
+and the child link's click count before and after a coordinate click.
+The predeclared fixture oracle requires activation only for the ordinary
+label, despite no direct hit on its checkbox. It treats association,
+pointer hit and state transition as separate measurements. Local oracle
+tests do not substitute for actual browser playback; the native step is
+required in hosted CI. This is an authored fixture, not an assertion that
+arbitrary website actions or disabled controls can be bypassed.

@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Native control activation fixture</title>
+<style>
+body { margin: 24px; font: 16px sans-serif; }
+.row { display: flex; align-items: center; gap: 28px; height: 76px; }
+label { display: inline-flex; width: 160px; height: 48px; background: #e5e9ef;
+        align-items: center; justify-content: center; }
+a { display:inline-flex; width:140px; height:40px; align-items:center; justify-content:center; }
+input { width: 24px; height: 24px; }
+</style>
+<div class="row"><label id="ordinary-label" for="ordinary">Ordinary label</label><input type="checkbox" id="ordinary"></div>
+<div class="row"><label id="disabled-label" for="disabled">Disabled target</label><input type="checkbox" id="disabled" disabled></div>
+<div class="row"><label id="nested-label" for="nested"><a id="child" href="#destination">Other action</a></label><input type="checkbox" id="nested"></div>
+<div class="row"><label id="cancelled-label" for="cancelled">Cancelled label</label><input type="checkbox" id="cancelled"></div>
+<span id="destination"></span>
+<script>
+const names = ["ordinary","disabled","nested","cancelled"];
+const counters = Object.fromEntries(names.map(n=>[n,{click:0,change:0}]));
+let childClicks=0;
+for (const name of names) {
+  const input=document.getElementById(name);
+  input.addEventListener("click",()=>counters[name].click++);
+  input.addEventListener("change",()=>counters[name].change++);
+}
+document.getElementById("child").addEventListener("click",()=>childClicks++);
+document.getElementById("cancelled-label").addEventListener("click",e=>e.preventDefault());
+window.observeLabel = name => {
+  const label=document.getElementById(name+"-label"), control=label.control;
+  const r=label.getBoundingClientRect();
+  const center=[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)];
+  return {name,center,size:[r.width,r.height],hit:document.elementFromPoint(...center)?.id,
+          control:control?.id,disabled:control.disabled,checked:control.checked,
+          click:counters[name].click,change:counters[name].change,childClicks};
+};
+</script>

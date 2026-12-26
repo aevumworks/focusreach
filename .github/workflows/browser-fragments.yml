@@ -44,3 +44,5 @@ jobs:
         run: python3 -B replay_scroll_focus.py
       - name: Observe native open and closed shadow focus and pointer delivery
         run: python3 -B replay_shadow_focus.py
+      - name: Observe actual label activation vs direct control hit
+        run: python3 -B replay_label_activation.py
