@@ -366,5 +366,14 @@ reachability on these authored controls; it does not treat ARIA DOM
 attributes as a proxy for the actual accessibility tree. No general
 WCAG verdict, screen-reader behavior, or arbitrary-page diagnosis is
 inferred. The unit test checks the two possible focused observations
-and rejects a mismatched traversal. The hosted workflow is configured
-to execute the native replay; check its actual log for browser evidence.
+and rejects a mismatched traversal. The [native hosted replay](https://github.com/aevumworks/focusreach/actions/runs/51871319365/job/160368956667)
+ran Chrome 159.0.8154.58 and passed the actual browser step. All four
+boxes measured 9,600 CSS px². With the start control focused,
+the AX tree exposed start/end but ignored both aria-hidden and inert
+descendants. Actual Tab traversal was start → hidden → end (inert
+skipped). On reaching the hidden button, Chrome exposed it in the AX
+tree despite its ancestor's aria-hidden attribute still reading true.
+This is a time-specific browser observation: a pre-focus AX snapshot
+does not prove exposure while focused, and an aria-hidden attribute
+is not a guarantee that keyboard users cannot reach its descendants.
+All 28 unit tests also passed.
