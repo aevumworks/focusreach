@@ -406,8 +406,22 @@ The verifier checks actual Chrome readings against this contract and
 reports observed scroll offsets rather than assuming exact values.
 The offline test checks invented observations, **not** native browser
 behavior. This fixture has no click, upload, page network request or
-user data. It checks a simple rectangular scrollport whose horizontal
-scrollbar exclusion cannot intersect the target; it does not model
+user data. It checks a simple rectangular scrollport whose scrollbar
+space lies outside the target horizontal span; it does not model
 all CSS overflow, paint, keyboard navigation, focus indicators or
 accessibility conformance. Recheck live geometry before interacting
 rather than using pre-focus coordinates as proof of pointer reachability.
+
+
+The [actual hosted Chrome 159.0.8154.58 run](https://github.com/aevumworks/focusreach/actions/runs/51940019230/job/160588221687)
+confirmed all five predeclared stages at an outer viewport of 900×507
+CSS px. The nested scroll offsets were 0, 0, 265, 0 and 265 CSS px.
+The target rectangle moved from (44,324,164,384) to (44,59,164,119);
+the scrollport remained (24,24,284,154), and outer page scroll remained 0.
+Both focus with preventScroll and default focus reached the target,
+but only default focus exposed the button immediately in this fixture.
+The explicit scroll while focused also made the center hit target.
+All 29 unit tests and the required native browser step passed.
+[Recorded observations](observed-scroll-focus.json) are rechecked by
+the offline verifier. This is one observed renderer and fixture, not a
+claim about exact offsets in every browser or interaction.

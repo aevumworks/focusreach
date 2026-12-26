@@ -1,0 +1,173 @@
+{
+  "source": "https://github.com/aevumworks/focusreach/actions/runs/51940019230/job/160588221687",
+  "chrome": "159.0.8154.58",
+  "observed": [
+    {
+      "name": "initial",
+      "active": false,
+      "scrollTop": 0,
+      "pageScrollY": 0,
+      "targetRect": [
+        44,
+        324,
+        164,
+        384
+      ],
+      "clipRect": [
+        24,
+        24,
+        284,
+        154
+      ],
+      "viewport": [
+        0,
+        0,
+        900,
+        507
+      ],
+      "centerHit": false
+    },
+    {
+      "name": "focus_prevent_scroll",
+      "active": true,
+      "scrollTop": 0,
+      "pageScrollY": 0,
+      "targetRect": [
+        44,
+        324,
+        164,
+        384
+      ],
+      "clipRect": [
+        24,
+        24,
+        284,
+        154
+      ],
+      "viewport": [
+        0,
+        0,
+        900,
+        507
+      ],
+      "centerHit": false
+    },
+    {
+      "name": "explicit_scroll_while_focused",
+      "active": true,
+      "scrollTop": 265,
+      "pageScrollY": 0,
+      "targetRect": [
+        44,
+        59,
+        164,
+        119
+      ],
+      "clipRect": [
+        24,
+        24,
+        284,
+        154
+      ],
+      "viewport": [
+        0,
+        0,
+        900,
+        507
+      ],
+      "centerHit": true
+    },
+    {
+      "name": "reset",
+      "active": false,
+      "scrollTop": 0,
+      "pageScrollY": 0,
+      "targetRect": [
+        44,
+        324,
+        164,
+        384
+      ],
+      "clipRect": [
+        24,
+        24,
+        284,
+        154
+      ],
+      "viewport": [
+        0,
+        0,
+        900,
+        507
+      ],
+      "centerHit": false
+    },
+    {
+      "name": "default_focus",
+      "active": true,
+      "scrollTop": 265,
+      "pageScrollY": 0,
+      "targetRect": [
+        44,
+        59,
+        164,
+        119
+      ],
+      "clipRect": [
+        24,
+        24,
+        284,
+        154
+      ],
+      "viewport": [
+        0,
+        0,
+        900,
+        507
+      ],
+      "centerHit": true
+    }
+  ],
+  "verified": [
+    {
+      "name": "initial",
+      "active": false,
+      "scrollTop": 0,
+      "viewport_only_area": 7200,
+      "scrollport_rect_intersection": 0,
+      "centerHit": false
+    },
+    {
+      "name": "focus_prevent_scroll",
+      "active": true,
+      "scrollTop": 0,
+      "viewport_only_area": 7200,
+      "scrollport_rect_intersection": 0,
+      "centerHit": false
+    },
+    {
+      "name": "explicit_scroll_while_focused",
+      "active": true,
+      "scrollTop": 265,
+      "viewport_only_area": 7200,
+      "scrollport_rect_intersection": 7200,
+      "centerHit": true
+    },
+    {
+      "name": "reset",
+      "active": false,
+      "scrollTop": 0,
+      "viewport_only_area": 7200,
+      "scrollport_rect_intersection": 0,
+      "centerHit": false
+    },
+    {
+      "name": "default_focus",
+      "active": true,
+      "scrollTop": 265,
+      "viewport_only_area": 7200,
+      "scrollport_rect_intersection": 7200,
+      "centerHit": true
+    }
+  ]
+}

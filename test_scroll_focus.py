@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from replay_scroll_focus import verify
 
@@ -20,3 +22,10 @@ class ScrollFocusTests(unittest.TestCase):
         with self.assertRaises(ValueError):verify(modified)
         modified=copy.deepcopy(rows);modified[4]["scrollTop"]=0
         with self.assertRaises(ValueError):verify(modified)
+
+    def test_recorded_hosted_chrome_observations(self):
+        recorded=json.loads(Path(__file__).with_name("observed-scroll-focus.json").read_bytes())
+        self.assertEqual(recorded["chrome"],"159.0.8154.58")
+        result=verify(recorded["observed"])
+        self.assertEqual(result,recorded["verified"])
+        self.assertEqual([r["scrollTop"] for r in result],[0,0,265,0,265])
