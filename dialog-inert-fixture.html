@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Native dialog inertness fixture</title>
+<style>
+body { margin:0; font:16px sans-serif; }
+button { box-sizing:border-box; width:160px; height:48px; font:inherit; }
+#outside { position:fixed; left:40px; top:60px; }
+dialog { position:fixed; left:320px; top:48px; width:240px; height:140px;
+         box-sizing:border-box; padding:0; margin:0; border:0; outline:0; background:#edf0f4; }
+#inside { position:absolute; left:12px; top:12px; }
+dialog::backdrop { background:transparent; }
+</style>
+<button id="outside" type="button">Outside</button>
+<div id="wrapper"><dialog id="panel"><button id="inside" type="button">Inside</button></dialog></div>
+<script>
+const panel=document.getElementById("panel"), wrapper=document.getElementById("wrapper");
+const controls=["inside","outside"];
+const clicks=Object.fromEntries(controls.map(id=>[id,0]));
+const trusted=Object.fromEntries(controls.map(id=>[id,0]));
+for(const id of controls) document.getElementById(id).addEventListener("click",event=>{
+  clicks[id]++; if(event.isTrusted)trusted[id]++;
+});
+window.setupDialog=mode=>{
+  if(mode==="nonmodal-wrapper"||mode==="modal-wrapper")wrapper.inert=true;
+  if(mode==="modal-self")panel.inert=true;
+  if(mode.startsWith("nonmodal"))panel.show(); else panel.showModal();
+};
+window.observeDialog=id=>{
+  const target=document.getElementById(id), r=target.getBoundingClientRect();
+  const center=[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)];
+  return {id,rect:[r.x,r.y,r.width,r.height],center,hit:document.elementFromPoint(...center)?.id??null,
+    opened:panel.open,modal:panel.matches(":modal"),wrapperInert:wrapper.inert,
+    dialogInert:panel.inert,targetOwnInert:target.inert,active:document.activeElement?.id??null,
+    clicks:clicks[id],trusted:trusted[id]};
+};
+window.tryDialogFocus=id=>{
+  document.activeElement?.blur();
+  const before=window.observeDialog(id);
+  document.getElementById(id).focus();
+  return {before,after:window.observeDialog(id)};
+};
+</script>

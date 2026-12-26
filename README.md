@@ -538,3 +538,34 @@ retain the before/after event counters and are rechecked by the offline
 unit test. All 36 original unit tests and the required native step passed.
 The authored fixture cancels every submit event to keep this experiment
 local; even a submit event is not a receipt for delivery to a server.
+
+### Native dialog and inertness qualification
+
+The [HTML modal-dialog rules](https://html.spec.whatwg.org/multipage/interaction.html#modal-dialogs-and-inert-subtrees)
+distinguish native modal interaction blocking from an ordinary open
+dialog. The [fixed-rectangle local fixture](dialog-inert-fixture.html)
+predeclares the following five expectations before browser measurement:
+
+| Case | Inside reachable | Outside reachable |
+| --- | --- | --- |
+| Nonmodal | yes | yes |
+| Nonmodal, inert wrapper | no | yes |
+| Modal | yes | no |
+| Modal, inert wrapper | yes | no |
+| Modal, inert dialog itself | no | no |
+
+Run the local fixture with matching native Chrome/ChromeDriver and
+Selenium 4.37.0:
+
+```sh
+python -B replay_dialog_inert.py
+```
+
+Each focus and pointer observation starts from a fresh local document.
+The verifier checks unchanged/nonoverlapping target rectangles,
+explicit focus attempts after blur, point hits, and separately counted
+trusted W3C coordinate clicks. The table is the specification-derived
+oracle; the native JSON printed by the replay is the evidence.
+The last intentionally flawed modal is confined to the closed local
+fixture and torn down between observations. This is not a general
+accessibility audit or a claim that pixels remain identical.
