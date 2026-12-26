@@ -481,9 +481,19 @@ python -B replay_label_activation.py
 The native Chrome/ChromeDriver experiment records the hit element, actual
 `label.control` association, checkbox checked state, click/change events,
 and the child link's click count before and after a coordinate click.
-The predeclared fixture oracle requires activation only for the ordinary
-label, despite no direct hit on its checkbox. It treats association,
-pointer hit and state transition as separate measurements. Local oracle
-tests do not substitute for actual browser playback; the native step is
-required in hosted CI. This is an authored fixture, not an assertion that
+In the [actual hosted Chrome 159.0.8154.58 replay](https://github.com/aevumworks/focusreach/actions/runs/51972312921/job/160689777423),
+all four label areas measured 160 × 48 CSS pixels. None had a direct
+hit on the associated checkbox. The native pointer results were:
+
+| Clicked area | Checkbox click/change | Checked after click | Link clicks |
+| --- | --- | --- | ---: |
+| Ordinary label | 1 / 1 | yes | 0 |
+| Label for disabled control | 0 / 0 | no | 0 |
+| Interactive link inside label | 0 / 0 | no | 1 |
+| Label with cancelled default | 0 / 0 | no | 0 |
+
+[Recorded native observations](observed-label-activation.json) retain the
+before/after states. Association, pointer hit and actual control state
+transition are different measurements; use the state transition when
+checking whether an intended action succeeded. This is an authored fixture, not an assertion that
 arbitrary website actions or disabled controls can be bypassed.

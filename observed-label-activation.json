@@ -1,0 +1,187 @@
+{
+  "chrome": "159.0.8154.58",
+  "observed": [
+    {
+      "before": {
+        "center": [
+          104,
+          62
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 0,
+        "click": 0,
+        "control": "ordinary",
+        "disabled": false,
+        "hit": "ordinary-label",
+        "name": "ordinary",
+        "size": [
+          160,
+          48
+        ]
+      },
+      "after": {
+        "center": [
+          104,
+          62
+        ],
+        "change": 1,
+        "checked": true,
+        "childClicks": 0,
+        "click": 1,
+        "control": "ordinary",
+        "disabled": false,
+        "hit": "ordinary-label",
+        "name": "ordinary",
+        "size": [
+          160,
+          48
+        ]
+      }
+    },
+    {
+      "before": {
+        "center": [
+          104,
+          138
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 0,
+        "click": 0,
+        "control": "disabled",
+        "disabled": true,
+        "hit": "disabled-label",
+        "name": "disabled",
+        "size": [
+          160,
+          48
+        ]
+      },
+      "after": {
+        "center": [
+          104,
+          138
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 0,
+        "click": 0,
+        "control": "disabled",
+        "disabled": true,
+        "hit": "disabled-label",
+        "name": "disabled",
+        "size": [
+          160,
+          48
+        ]
+      }
+    },
+    {
+      "before": {
+        "center": [
+          104,
+          214
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 0,
+        "click": 0,
+        "control": "nested",
+        "disabled": false,
+        "hit": "child",
+        "name": "nested",
+        "size": [
+          160,
+          48
+        ]
+      },
+      "after": {
+        "center": [
+          104,
+          214
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 1,
+        "click": 0,
+        "control": "nested",
+        "disabled": false,
+        "hit": "child",
+        "name": "nested",
+        "size": [
+          160,
+          48
+        ]
+      }
+    },
+    {
+      "before": {
+        "center": [
+          104,
+          290
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 1,
+        "click": 0,
+        "control": "cancelled",
+        "disabled": false,
+        "hit": "cancelled-label",
+        "name": "cancelled",
+        "size": [
+          160,
+          48
+        ]
+      },
+      "after": {
+        "center": [
+          104,
+          290
+        ],
+        "change": 0,
+        "checked": false,
+        "childClicks": 1,
+        "click": 0,
+        "control": "cancelled",
+        "disabled": false,
+        "hit": "cancelled-label",
+        "name": "cancelled",
+        "size": [
+          160,
+          48
+        ]
+      }
+    }
+  ],
+  "verified": [
+    {
+      "name": "ordinary",
+      "direct_hit_on_control": false,
+      "associated_control": "ordinary",
+      "control_activated": true,
+      "other_link_clicked": false
+    },
+    {
+      "name": "disabled",
+      "direct_hit_on_control": false,
+      "associated_control": "disabled",
+      "control_activated": false,
+      "other_link_clicked": false
+    },
+    {
+      "name": "nested",
+      "direct_hit_on_control": false,
+      "associated_control": "nested",
+      "control_activated": false,
+      "other_link_clicked": true
+    },
+    {
+      "name": "cancelled",
+      "direct_hit_on_control": false,
+      "associated_control": "cancelled",
+      "control_activated": false,
+      "other_link_clicked": false
+    }
+  ]
+}
