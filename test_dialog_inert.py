@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from replay_dialog_inert import EXPECTED,TARGETS,verify
 
@@ -28,3 +30,7 @@ class DialogInertTest(unittest.TestCase):
             rows=copy.deepcopy(self.rows())
             rows[i]["targets"][target][kind][phase][key]=value
             with self.assertRaises(ValueError):verify(rows)
+
+    def test_archived_native_observations(self):
+        data=json.loads(Path(__file__).with_name("observed-dialog-inert.json").read_text(encoding="utf-8"))
+        self.assertEqual(verify(data["observed"]),data["verified"])

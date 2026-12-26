@@ -1,0 +1,1047 @@
+{
+  "chrome": "159.0.8154.58",
+  "observed": [
+    {
+      "name": "nonmodal",
+      "targets": {
+        "inside": {
+          "focus": {
+            "after": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          },
+          "click": {
+            "before": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "after": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 1,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 1,
+              "wrapperInert": false
+            }
+          }
+        },
+        "outside": {
+          "focus": {
+            "after": {
+              "active": "outside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          },
+          "click": {
+            "before": {
+              "active": "inside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "after": {
+              "active": "outside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 1,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 1,
+              "wrapperInert": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nonmodal-wrapper",
+      "targets": {
+        "inside": {
+          "focus": {
+            "after": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            }
+          },
+          "click": {
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "after": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "",
+              "id": "inside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            }
+          }
+        },
+        "outside": {
+          "focus": {
+            "after": {
+              "active": "outside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            }
+          },
+          "click": {
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "after": {
+              "active": "outside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 1,
+              "dialogInert": false,
+              "hit": "outside",
+              "id": "outside",
+              "modal": false,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 1,
+              "wrapperInert": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "modal",
+      "targets": {
+        "inside": {
+          "focus": {
+            "after": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          },
+          "click": {
+            "before": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "after": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 1,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 1,
+              "wrapperInert": false
+            }
+          }
+        },
+        "outside": {
+          "focus": {
+            "after": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          },
+          "click": {
+            "before": {
+              "active": "inside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "after": {
+              "active": "panel",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "modal-wrapper",
+      "targets": {
+        "inside": {
+          "focus": {
+            "after": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            }
+          },
+          "click": {
+            "before": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "after": {
+              "active": "inside",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 1,
+              "dialogInert": false,
+              "hit": "inside",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 1,
+              "wrapperInert": true
+            }
+          }
+        },
+        "outside": {
+          "focus": {
+            "after": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            }
+          },
+          "click": {
+            "before": {
+              "active": "inside",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            },
+            "after": {
+              "active": "panel",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": false,
+              "hit": "panel",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "modal-self",
+      "targets": {
+        "inside": {
+          "focus": {
+            "after": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          },
+          "click": {
+            "before": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "after": {
+              "active": "",
+              "center": [
+                412,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "inside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                332,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          }
+        },
+        "outside": {
+          "focus": {
+            "after": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          },
+          "click": {
+            "before": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            },
+            "after": {
+              "active": "",
+              "center": [
+                120,
+                84
+              ],
+              "clicks": 0,
+              "dialogInert": true,
+              "hit": "",
+              "id": "outside",
+              "modal": true,
+              "opened": true,
+              "rect": [
+                40,
+                60,
+                160,
+                48
+              ],
+              "targetOwnInert": false,
+              "trusted": 0,
+              "wrapperInert": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verified": [
+    {
+      "name": "nonmodal",
+      "targets": {
+        "inside": {
+          "focus": true,
+          "direct_hit": true,
+          "trusted_click": true
+        },
+        "outside": {
+          "focus": true,
+          "direct_hit": true,
+          "trusted_click": true
+        }
+      }
+    },
+    {
+      "name": "nonmodal-wrapper",
+      "targets": {
+        "inside": {
+          "focus": false,
+          "direct_hit": false,
+          "trusted_click": false
+        },
+        "outside": {
+          "focus": true,
+          "direct_hit": true,
+          "trusted_click": true
+        }
+      }
+    },
+    {
+      "name": "modal",
+      "targets": {
+        "inside": {
+          "focus": true,
+          "direct_hit": true,
+          "trusted_click": true
+        },
+        "outside": {
+          "focus": false,
+          "direct_hit": false,
+          "trusted_click": false
+        }
+      }
+    },
+    {
+      "name": "modal-wrapper",
+      "targets": {
+        "inside": {
+          "focus": true,
+          "direct_hit": true,
+          "trusted_click": true
+        },
+        "outside": {
+          "focus": false,
+          "direct_hit": false,
+          "trusted_click": false
+        }
+      }
+    },
+    {
+      "name": "modal-self",
+      "targets": {
+        "inside": {
+          "focus": false,
+          "direct_hit": false,
+          "trusted_click": false
+        },
+        "outside": {
+          "focus": false,
+          "direct_hit": false,
+          "trusted_click": false
+        }
+      }
+    }
+  ]
+}

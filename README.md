@@ -569,3 +569,15 @@ oracle; the native JSON printed by the replay is the evidence.
 The last intentionally flawed modal is confined to the closed local
 fixture and torn down between observations. This is not a general
 accessibility audit or a claim that pixels remain identical.
+
+**Measured result:** The [hosted Chrome run](https://github.com/aevumworks/focusreach/actions/runs/52027159497)
+executed the fixture with native Chrome 159.0.8154.58. All five cases
+matched the predeclared focus, direct hit and trusted click expectations.
+The actual inside rectangle was `[332,60,160,48]`, outside
+`[40,60,160,48]` in all observations. The modal blocked outside
+clicks while the inside button remained reachable despite an inert
+ancestor; making the dialog itself inert blocked both. Across ten
+target/case combinations, five received a trusted click and five did
+not. An ordinary open dialog did not block the outside button.
+See the [recorded native JSON](observed-dialog-inert.json), not just
+the expectation table. No pixel-equality comparison was performed.
