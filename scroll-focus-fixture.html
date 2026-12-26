@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Scroll container and focus controls</title>
+<style>
+html,body { margin:0; background:#fff; }
+#scroller { position:absolute; left:24px; top:24px; width:260px; height:130px;
+  overflow:auto; background:#eee; scroll-behavior:auto; }
+#content { position:relative; height:500px; width:220px; }
+#target { position:absolute; top:300px; left:20px; width:120px; height:60px;
+  border:0; background:#087833; color:white; }
+</style>
+<div id="scroller"><div id="content"><button id="target">Focus target</button></div></div>
+<script>
+(() => {
+  const box=document.getElementById('scroller'),target=document.getElementById('target');
+  const rect=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]};
+  const observations=[];
+  function observe(name) {
+    const targetRect=rect(target),clipRect=rect(box);
+    // The target center stays within the page viewport even when clipped.
+    const x=(targetRect[0]+targetRect[2])/2,y=(targetRect[1]+targetRect[3])/2;
+    observations.push({name,active:document.activeElement===target,scrollTop:box.scrollTop,
+      pageScrollY:window.scrollY,targetRect,clipRect,viewport:[0,0,innerWidth,innerHeight],
+      centerHit:document.elementFromPoint(x,y)===target});
+  }
+  observe('initial');
+  target.focus({preventScroll:true});observe('focus_prevent_scroll');
+  target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+  observe('explicit_scroll_while_focused');
+  target.blur();box.scrollTop=0;observe('reset');
+  target.focus();observe('default_focus');
+  const output=document.createElement('pre');output.id='result';output.hidden=true;
+  output.textContent=JSON.stringify(observations);document.body.append(output);
+})();
+</script></html>

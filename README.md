@@ -377,3 +377,37 @@ This is a time-specific browser observation: a pre-focus AX snapshot
 does not prove exposure while focused, and an aria-hidden attribute
 is not a guarantee that keyboard users cannot reach its descendants.
 All 28 unit tests also passed.
+
+### Recheck reachability after focus changes the scroll position
+
+The authored [scroll-container fixture](scroll-focus-fixture.html)
+keeps one 120×60 control initially below a 130-pixel nested scrollport.
+Its entire layout box is within the outer page viewport, yet clipped
+by the nested overflow container. The replay separates active element,
+outer-viewport box overlap, scrollport rectangle overlap, scroll offset
+and center hit testing.
+
+```sh
+python -m pip install selenium==4.37.0
+python -B replay_scroll_focus.py --browser google-chrome --driver chromedriver
+```
+
+The predeclared five-stage fixture contract is:
+
+| Stage | Active target | Outer viewport area | Scrollport intersection | Center target hit |
+| --- | --- | ---: | ---: | --- |
+| Initial | no | 7,200 | 0 | no |
+| focus({preventScroll:true}) | yes | 7,200 | 0 | no |
+| Explicit scroll while focused | yes | 7,200 | 7,200 | yes |
+| Reset | no | 7,200 | 0 | no |
+| Default focus() | yes | 7,200 | 7,200 | yes |
+
+The verifier checks actual Chrome readings against this contract and
+reports observed scroll offsets rather than assuming exact values.
+The offline test checks invented observations, **not** native browser
+behavior. This fixture has no click, upload, page network request or
+user data. It checks a simple rectangular scrollport whose horizontal
+scrollbar exclusion cannot intersect the target; it does not model
+all CSS overflow, paint, keyboard navigation, focus indicators or
+accessibility conformance. Recheck live geometry before interacting
+rather than using pre-focus coordinates as proof of pointer reachability.
