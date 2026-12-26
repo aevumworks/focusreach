@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from replay_shadow_focus import verify
 
@@ -25,3 +27,9 @@ class ShadowFocusTests(unittest.TestCase):
             modified[1]["after"][key]=value
             with self.assertRaises(ValueError):
                 verify(modified)
+
+    def test_recorded_hosted_chrome_observation(self):
+        record=json.loads(Path(__file__).with_name("observed-shadow-focus.json").read_bytes())
+        self.assertEqual(record["chrome"],"159.0.8154.58")
+        self.assertEqual(verify(record["observed"]),record["verified"])
+        self.assertEqual([r["native_pointer_click"] for r in record["verified"]],[True]*3)

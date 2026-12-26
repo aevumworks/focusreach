@@ -454,3 +454,14 @@ at a closed root; only this authored test fixture reports its own
 internal state. Do not infer or bypass unknown closed-root internals.
 The offline contract test uses synthetic observations; browser results
 are checked separately by the required native replay.
+
+The [actual hosted Chrome 159.0.8154.58 run](https://github.com/aevumworks/focusreach/actions/runs/51961728319/job/160656289227)
+confirmed all three predeclared chains and all three WebDriver pointer
+events. Each 120×60 CSS-pixel control received exactly one click,
+with no other fixture control incrementing during that action.
+The document reported the outer host for the nested open roots and
+the closed host for the closed root; only the public open traversal
+named the nested button. [Recorded native observations](observed-shadow-focus.json)
+are replayed by the offline validation. This is evidence for these
+authored, visible, unobscured fixture controls in one Chrome version,
+not a promise of successful automation or closed-root target inspection.

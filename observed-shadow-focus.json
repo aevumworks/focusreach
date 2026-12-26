@@ -1,0 +1,214 @@
+{
+  "chrome": "159.0.8154.58",
+  "observed": [
+    {
+      "before": {
+        "center": [
+          90,
+          70
+        ],
+        "clicks": {
+          "closed": 0,
+          "open": 0,
+          "plain": 0
+        },
+        "documentHit": "plain",
+        "fixtureLocalFocus": true,
+        "fixtureLocalHit": true,
+        "name": "plain",
+        "publicFocusChain": [
+          "plain"
+        ],
+        "publicHitChain": [
+          "plain"
+        ],
+        "size": [
+          120,
+          60
+        ]
+      },
+      "after": {
+        "center": [
+          90,
+          70
+        ],
+        "clicks": {
+          "closed": 0,
+          "open": 0,
+          "plain": 1
+        },
+        "documentHit": "plain",
+        "fixtureLocalFocus": true,
+        "fixtureLocalHit": true,
+        "name": "plain",
+        "publicFocusChain": [
+          "plain"
+        ],
+        "publicHitChain": [
+          "plain"
+        ],
+        "size": [
+          120,
+          60
+        ]
+      }
+    },
+    {
+      "before": {
+        "center": [
+          260,
+          70
+        ],
+        "clicks": {
+          "closed": 0,
+          "open": 0,
+          "plain": 1
+        },
+        "documentHit": "outer",
+        "fixtureLocalFocus": true,
+        "fixtureLocalHit": true,
+        "name": "open",
+        "publicFocusChain": [
+          "outer",
+          "inner",
+          "open-target"
+        ],
+        "publicHitChain": [
+          "outer",
+          "inner",
+          "open-target"
+        ],
+        "size": [
+          120,
+          60
+        ]
+      },
+      "after": {
+        "center": [
+          260,
+          70
+        ],
+        "clicks": {
+          "closed": 0,
+          "open": 1,
+          "plain": 1
+        },
+        "documentHit": "outer",
+        "fixtureLocalFocus": true,
+        "fixtureLocalHit": true,
+        "name": "open",
+        "publicFocusChain": [
+          "outer",
+          "inner",
+          "open-target"
+        ],
+        "publicHitChain": [
+          "outer",
+          "inner",
+          "open-target"
+        ],
+        "size": [
+          120,
+          60
+        ]
+      }
+    },
+    {
+      "before": {
+        "center": [
+          430,
+          70
+        ],
+        "clicks": {
+          "closed": 0,
+          "open": 1,
+          "plain": 1
+        },
+        "documentHit": "closed-host",
+        "fixtureLocalFocus": true,
+        "fixtureLocalHit": true,
+        "name": "closed",
+        "publicFocusChain": [
+          "closed-host"
+        ],
+        "publicHitChain": [
+          "closed-host"
+        ],
+        "size": [
+          120,
+          60
+        ]
+      },
+      "after": {
+        "center": [
+          430,
+          70
+        ],
+        "clicks": {
+          "closed": 1,
+          "open": 1,
+          "plain": 1
+        },
+        "documentHit": "closed-host",
+        "fixtureLocalFocus": true,
+        "fixtureLocalHit": true,
+        "name": "closed",
+        "publicFocusChain": [
+          "closed-host"
+        ],
+        "publicHitChain": [
+          "closed-host"
+        ],
+        "size": [
+          120,
+          60
+        ]
+      }
+    }
+  ],
+  "verified": [
+    {
+      "name": "plain",
+      "document_hit": "plain",
+      "public_hit_chain": [
+        "plain"
+      ],
+      "public_focus_chain": [
+        "plain"
+      ],
+      "fixture_local_hit": true,
+      "fixture_local_focus": true,
+      "native_pointer_click": true
+    },
+    {
+      "name": "open",
+      "document_hit": "outer",
+      "public_hit_chain": [
+        "outer",
+        "inner",
+        "open-target"
+      ],
+      "public_focus_chain": [
+        "outer",
+        "inner",
+        "open-target"
+      ],
+      "fixture_local_hit": true,
+      "fixture_local_focus": true,
+      "native_pointer_click": true
+    },
+    {
+      "name": "closed",
+      "document_hit": "closed-host",
+      "public_hit_chain": [
+        "closed-host"
+      ],
+      "public_focus_chain": [
+        "closed-host"
+      ],
+      "fixture_local_hit": true,
+      "fixture_local_focus": true,
+      "native_pointer_click": true
+    }
+  ]
+}
