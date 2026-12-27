@@ -1,0 +1,105 @@
+[
+  {
+    "case": "approved",
+    "exit": 0,
+    "receipt": {
+      "argument_differences": {
+        "added": 0,
+        "changed": 0,
+        "missing": 0
+      },
+      "checks": {
+        "argument_preservation": true,
+        "form_intent": true,
+        "request_binding": true,
+        "stream_ownership": true
+      },
+      "form_mismatches": 0,
+      "matched": true,
+      "owner_problems": {},
+      "schema_pin_matches": true,
+      "scope": "independent_action_chain_evidence",
+      "tool_invocations": 0
+    }
+  },
+  {
+    "case": "wrong_request",
+    "exit": 1,
+    "receipt": {
+      "argument_differences": {
+        "added": 0,
+        "changed": 0,
+        "missing": 0
+      },
+      "checks": {
+        "argument_preservation": true,
+        "form_intent": true,
+        "request_binding": false,
+        "stream_ownership": true
+      },
+      "form_mismatches": 0,
+      "matched": false,
+      "owner_problems": {},
+      "schema_pin_matches": true,
+      "scope": "independent_action_chain_evidence",
+      "tool_invocations": 0
+    }
+  },
+  {
+    "case": "parsed_other_valid_slot",
+    "exit": 1,
+    "receipt": {
+      "argument_differences": {
+        "added": 0,
+        "changed": 1,
+        "missing": 0
+      },
+      "checks": {
+        "argument_preservation": false,
+        "form_intent": true,
+        "request_binding": true,
+        "stream_ownership": true
+      },
+      "form_mismatches": 0,
+      "matched": false,
+      "owner_problems": {},
+      "schema_pin_matches": true,
+      "scope": "independent_action_chain_evidence",
+      "tool_invocations": 0
+    }
+  },
+  {
+    "case": "schema_pin_mismatch",
+    "exit": 1,
+    "receipt": {
+      "argument_differences": null,
+      "checks": {
+        "argument_preservation": false,
+        "form_intent": true,
+        "request_binding": true,
+        "stream_ownership": true
+      },
+      "form_mismatches": 0,
+      "matched": false,
+      "owner_problems": {},
+      "schema_pin_matches": false,
+      "scope": "independent_action_chain_evidence",
+      "tool_invocations": 0
+    }
+  },
+  {
+    "case": "unapproved_selected_slot",
+    "exit": 2,
+    "receipt": null
+  },
+  {
+    "case": "redundant_unbound_raw_override",
+    "exit": 2,
+    "receipt": null
+  },
+  {
+    "case": "duplicate_plan_member",
+    "exit": 2,
+    "receipt": null
+  }
+]

@@ -720,6 +720,52 @@ API, real account credential, remote submission, tool dispatch, or
 inference. Passing three evidence checks is not authorization to act,
 a security sandbox, or a receiver settlement guarantee.
 
+### Reuse the combined receipt on your own local observations
+
+The [combined action-chain CLI](action_chain_receipt.py) accepts an
+independently approved manifest, a separately captured observation bundle,
+and pinned schema bytes. It assembles the original argument text **only**
+from the selected approved stream slot; the caller cannot substitute an
+unbound duplicate raw-argument field. Four independently reported gates
+check request identification, form intent, streamed ownership, and
+raw-versus-parsed argument fidelity. Passing is evidence agreement,
+not authorization or permission to dispatch.
+
+With the same two pinned HandoffCut and CueTax checkouts above:
+
+```sh
+python -m pip install jsonschema==4.26.0
+python -B action_chain_receipt.py action-chain-demo/approved.json action-chain-demo/observed.json action-chain-demo/schema.json --handoffcut-root /path/to/handoffcut --cuetax-root /path/to/cuetax
+```
+
+The three example files describe a fictional request. The form capture
+comes from the archived local Chrome fixture and the stream/parsed
+arguments are invented. The CLI itself needs no SDK. It verifies and
+compiles the exact bytes of the two pinned local checker modules.
+
+The approved manifest has exactly `request_key`, `form`
+(the form intent plan), `tool_plan` (the call-ownership plan),
+`selected` (one approved `choice` and `tool`) and
+`schema_sha256` (the independently approved schema bytes). The
+observation has exactly `request_key`, `form`, `stream`,
+and `parsed` (original parsed JSON text, kept as a string).
+A separately supplied raw-arguments field is refused. The output
+reports four gate booleans and redacted mismatch counts, never
+request IDs, call IDs, field values or raw arguments. Exit 0 agreement,
+1 mismatch, 2 unavailable/unsupported evidence. The request key is
+a declared association, not cryptographic proof of source identity;
+the caller remains responsible for approval and trusted capture.
+
+Native CLI regression:
+```sh
+python -B replay_action_chain_cli.py --handoffcut-root /path/to/handoffcut --cuetax-root /path/to/cuetax
+```
+The [seven fictional CLI controls](observed-action-chain-cli.json)
+include another request with three otherwise matching gates, parsed
+arguments from a different valid owner, schema pin mismatch, unknown
+selected slot, raw override and duplicate plan member. No tool execution
+or real provider use is involved.
+
 ### A native form POST may deliver a different ordered field list
 
 The [HTML entry-list algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list)

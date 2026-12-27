@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from form_intent_receipt import review as form_review
+from action_chain_receipt import compare as chain_compare
 from replay_implicit_submit import verify,qualify_ordered_entries
 
 ROOT=Path(__file__).resolve().parent
@@ -96,6 +97,16 @@ def replay(handoffcut,cuetax):
                arg_gate.review(canonical(SCHEMA).encode(),raw.encode(),canonical(parsed).encode())["matched"],
                stream.review(tool_plan,projected)["matched"])
         assert stage==want,(case,stage,want)
+        # Run the reusable composition on the exact same observed evidence.
+        # The raw value is assembled internally from the approved selected slot.
+        raw_schema=canonical(SCHEMA).encode()
+        manifest={"request_key":"fixture-request","form":FORM_PLAN,"tool_plan":tool_plan,
+                  "selected":{"choice":0,"tool":0},"schema_sha256":hashlib.sha256(raw_schema).hexdigest()}
+        observed_bundle={"request_key":"fixture-request","form":ui,"stream":projected,"parsed":canonical(parsed)}
+        chain=chain_compare(manifest,observed_bundle,raw_schema,stream.review,arg_gate.review)
+        assert tuple(chain["checks"][k] for k in ("form_intent","argument_preservation","stream_ownership"))==stage
+        assert chain["matched"]==all(stage) and chain["checks"]["request_binding"]
+
         rows.append({"case":case,"browser_intent":stage[0],"raw_parsed_argument":stage[1],
                      "stream_ownership":stage[2],"all_evidence_matches":all(stage),
                      "tool_invocations":0})

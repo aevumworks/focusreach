@@ -1,0 +1,52 @@
+{
+  "form": [
+    {
+      "case": "enter",
+      "events": [
+        {
+          "entries": [
+            [
+              "title",
+              "Demo"
+            ],
+            [
+              "intent",
+              "draft"
+            ]
+          ],
+          "submitter": "draft"
+        }
+      ]
+    }
+  ],
+  "parsed": "{\"action_id\":9007199254740993,\"intent\":\"draft\",\"title\":\"Demo\"}",
+  "request_key": "fictional-request",
+  "stream": [
+    {
+      "choice": 0,
+      "fragment": "{\"action_id\":9007199254740993,\"intent\":\"draft\",\"title\":\"Demo\"}",
+      "id": "call_draft",
+      "kind": "delta",
+      "name": "draft_or_preview",
+      "tool": 0
+    },
+    {
+      "choice": 1,
+      "fragment": "{\"action_id\":9007199254740993,\"intent\":\"preview\",\"title\":\"Demo\"}",
+      "id": "call_preview",
+      "kind": "delta",
+      "name": "draft_or_preview",
+      "tool": 0
+    },
+    {
+      "choice": 0,
+      "kind": "finish",
+      "reason": "tool_calls"
+    },
+    {
+      "choice": 1,
+      "kind": "finish",
+      "reason": "tool_calls"
+    }
+  ]
+}

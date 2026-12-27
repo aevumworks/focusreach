@@ -92,6 +92,8 @@ jobs:
           persist-credentials: false
       - name: Verify three independent action receipts in one offline workflow
         run: |
-          python3 -m pip install openai==3.76.1 httpx2==2.18.2 jsonschema==4.26.0
+          python3 -m pip install openai==3.76.1 httpx2==2.18.2 pydantic==2.13.4 jsonschema==4.26.0
           python3 -B replay_agent_intent_chain.py --handoffcut-root _handoffcut_tool --cuetax-root _cuetax_tool > observed-chain-ci.json
           python3 -c 'import json; a=json.load(open("observed-chain-ci.json")); b=json.load(open("observed-agent-intent-chain.json")); assert a==b'
+          python3 -B replay_action_chain_cli.py --handoffcut-root _handoffcut_tool --cuetax-root _cuetax_tool > observed-action-cli-ci.json
+          python3 -c 'import json; a=json.load(open("observed-action-cli-ci.json")); b=json.load(open("observed-action-chain-cli.json")); assert a==b'
