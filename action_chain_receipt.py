@@ -24,9 +24,18 @@ def load_pinned(path,name,expected):
     return module
 
 
-def load_guards(handoffcut,cuetax):
-    owner=load_pinned(Path(handoffcut)/"tool_owner_receipt.py","chain_owner_receipt",OWNER_SHA)
-    arg=load_pinned(Path(cuetax)/"pilots/schema-format/tool_argument_gate.py","chain_argument_gate",ARGUMENT_SHA)
+def load_guards(handoffcut=None,cuetax=None):
+    if (handoffcut is None)!=(cuetax is None):
+        raise ValueError("supply both pinned roots or use both embedded sources")
+    if handoffcut is None:
+        vendor=Path(__file__).resolve().parent/"vendor/action-chain"
+        owner_path=vendor/"handoffcut/tool_owner_receipt.py"
+        arg_path=vendor/"cuetax/tool_argument_gate.py"
+    else:
+        owner_path=Path(handoffcut)/"tool_owner_receipt.py"
+        arg_path=Path(cuetax)/"pilots/schema-format/tool_argument_gate.py"
+    owner=load_pinned(owner_path,"chain_owner_receipt",OWNER_SHA)
+    arg=load_pinned(arg_path,"chain_argument_gate",ARGUMENT_SHA)
     return owner.review,arg.review
 
 
@@ -99,11 +108,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("approved",type=Path);p.add_argument("observed",type=Path)
     p.add_argument("schema",type=Path)
-    p.add_argument("--handoffcut-root",type=Path,required=True)
-    p.add_argument("--cuetax-root",type=Path,required=True)
+    p.add_argument("--handoffcut-root",type=Path,help="optional exact pinned source root")
+    p.add_argument("--cuetax-root",type=Path,help="optional exact pinned source root")
     a=p.parse_args()
     try:
-        owner_review,arg_review=load_guards(a.handoffcut_root.resolve(),a.cuetax_root.resolve())
+        owner_review,arg_review=load_guards(a.handoffcut_root,a.cuetax_root)
         result=compare(json_read(a.approved),json_read(a.observed),read(a.schema,64*1024),owner_review,arg_review)
     except Exception:
         p.exit(2,"action chain qualification unavailable\n")

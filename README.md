@@ -7,6 +7,8 @@ It separates viewport overlap, clipping by declared ancestors, and the
 *union* of declared opaque covers. It does not infer paint from a single
 hit-test point or call an in-viewport element visible.
 
+**For AI agents or browser automation:** [try the combined action-chain receipt](#reuse-the-combined-receipt-on-your-own-local-observations) to check the approved form intent, selected streamed tool owner, exact parsed arguments and request association with one local command. No SDK or live provider required.
+
 ## Try it in a minute
 
 Use Python 3.8+ (standard library only). Download and extract the repository
@@ -731,12 +733,23 @@ check request identification, form intent, streamed ownership, and
 raw-versus-parsed argument fidelity. Passing is evidence agreement,
 not authorization or permission to dispatch.
 
-With the same two pinned HandoffCut and CueTax checkouts above:
+From just this source checkout (or its downloaded source ZIP):
 
 ```sh
 python -m pip install jsonschema==4.26.0
-python -B action_chain_receipt.py action-chain-demo/approved.json action-chain-demo/observed.json action-chain-demo/schema.json --handoffcut-root /path/to/handoffcut --cuetax-root /path/to/cuetax
+python -B action_chain_receipt.py action-chain-demo/approved.json action-chain-demo/observed.json action-chain-demo/schema.json
 ```
+
+The two pinned, unmodified MIT-licensed modules and their licenses are
+included under [vendor/action-chain](vendor/action-chain/README.md).
+The CLI verifies and compiles their exact source bytes. It also accepts
+both optional `--handoffcut-root` and `--cuetax-root` arguments to
+independently verify the same pinned original sources. Both modes produce
+the same seven CLI control receipts. In a clean Python environment
+containing jsonschema and its dependencies, neither OpenAI SDK nor
+Pydantic was installed; the default command and all seven controls
+worked without either checkout or a provider connection. This is a
+source quickstart, not a published package or security sandbox.
 
 The three example files describe a fictional request. The form capture
 comes from the archived local Chrome fixture and the stream/parsed
@@ -758,7 +771,7 @@ the caller remains responsible for approval and trusted capture.
 
 Native CLI regression:
 ```sh
-python -B replay_action_chain_cli.py --handoffcut-root /path/to/handoffcut --cuetax-root /path/to/cuetax
+python -B replay_action_chain_cli.py
 ```
 The [seven fictional CLI controls](observed-action-chain-cli.json)
 include another request with three otherwise matching gates, parsed

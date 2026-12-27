@@ -97,3 +97,14 @@ jobs:
           python3 -c 'import json; a=json.load(open("observed-chain-ci.json")); b=json.load(open("observed-agent-intent-chain.json")); assert a==b'
           python3 -B replay_action_chain_cli.py --handoffcut-root _handoffcut_tool --cuetax-root _cuetax_tool > observed-action-cli-ci.json
           python3 -c 'import json; a=json.load(open("observed-action-cli-ci.json")); b=json.load(open("observed-action-chain-cli.json")); assert a==b'
+      - name: Verify embedded checkers and no-SDK minimal quickstart
+        run: |
+          cmp _handoffcut_tool/tool_owner_receipt.py vendor/action-chain/handoffcut/tool_owner_receipt.py
+          cmp _cuetax_tool/pilots/schema-format/tool_argument_gate.py vendor/action-chain/cuetax/tool_argument_gate.py
+          cmp _handoffcut_tool/LICENSE vendor/action-chain/handoffcut/LICENSE
+          cmp _cuetax_tool/LICENSE vendor/action-chain/cuetax/LICENSE
+          python3 -m venv "$RUNNER_TEMP/action-chain-minimal"
+          "$RUNNER_TEMP/action-chain-minimal/bin/python" -m pip install jsonschema==4.26.0
+          "$RUNNER_TEMP/action-chain-minimal/bin/python" -c 'import importlib.util; assert importlib.util.find_spec("openai") is None and importlib.util.find_spec("pydantic") is None'
+          "$RUNNER_TEMP/action-chain-minimal/bin/python" -B replay_action_chain_cli.py > observed-embedded-cli-ci.json
+          "$RUNNER_TEMP/action-chain-minimal/bin/python" -c 'import json; assert json.load(open("observed-embedded-cli-ci.json"))==json.load(open("observed-action-chain-cli.json"))'

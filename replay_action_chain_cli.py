@@ -10,7 +10,9 @@ from tempfile import TemporaryDirectory
 ROOT=Path(__file__).resolve().parent
 DEMO=ROOT/"action-chain-demo"
 
-def replay(owner,cue):
+def replay(owner=None,cue=None):
+    if (owner is None)!=(cue is None):raise ValueError("supply both roots or neither")
+    roots=[] if owner is None else ["--handoffcut-root",str(owner),"--cuetax-root",str(cue)]
     approved=json.loads((DEMO/"approved.json").read_text())
     observed=json.loads((DEMO/"observed.json").read_text())
     schema=(DEMO/"schema.json").read_bytes()
@@ -33,8 +35,7 @@ def replay(owner,cue):
         for name,plan,bundle,code in variants:
             a.write_text(json.dumps(plan));o.write_text(json.dumps(bundle))
             before=(a.read_bytes(),o.read_bytes(),s.read_bytes())
-            cmd=[sys.executable,"-B",str(ROOT/"action_chain_receipt.py"),str(a),str(o),str(s),
-                 "--handoffcut-root",str(owner),"--cuetax-root",str(cue)]
+            cmd=[sys.executable,"-B",str(ROOT/"action_chain_receipt.py"),str(a),str(o),str(s)]+roots
             r=subprocess.run(cmd,capture_output=True,timeout=30)
             assert r.returncode==code,(name,r.stderr)
             assert (a.read_bytes(),o.read_bytes(),s.read_bytes())==before
@@ -57,5 +58,5 @@ def replay(owner,cue):
 
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--handoffcut-root",type=Path,required=True);p.add_argument("--cuetax-root",type=Path,required=True)
-    a=p.parse_args();print(json.dumps(replay(a.handoffcut_root.resolve(),a.cuetax_root.resolve()),sort_keys=True,indent=2))
+    p=argparse.ArgumentParser();p.add_argument("--handoffcut-root",type=Path);p.add_argument("--cuetax-root",type=Path)
+    a=p.parse_args();print(json.dumps(replay(a.handoffcut_root,a.cuetax_root),sort_keys=True,indent=2))
