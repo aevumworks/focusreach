@@ -1,0 +1,490 @@
+{
+  "chrome": "151.0.7922.34",
+  "backend": "playwright",
+  "verified": {
+    "normal": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ],
+      "matches_approved": true,
+      "last_value_record": "R17",
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": true,
+        "same_pair_multiset": true,
+        "first_value_projection_matches": true,
+        "last_value_projection_matches": true,
+        "expected_pairs": 3,
+        "received_pairs": 3,
+        "missing_pair_instances": 0,
+        "unexpected_pair_instances": 0,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 0
+      }
+    },
+    "readonly": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ],
+      "matches_approved": true,
+      "last_value_record": "R17",
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": true,
+        "same_pair_multiset": true,
+        "first_value_projection_matches": true,
+        "last_value_projection_matches": true,
+        "expected_pairs": 3,
+        "received_pairs": 3,
+        "missing_pair_instances": 0,
+        "unexpected_pair_instances": 0,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 0
+      }
+    },
+    "disabled": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ],
+      "matches_approved": false,
+      "last_value_record": null,
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": false,
+        "same_pair_multiset": false,
+        "first_value_projection_matches": false,
+        "last_value_projection_matches": false,
+        "expected_pairs": 3,
+        "received_pairs": 2,
+        "missing_pair_instances": 1,
+        "unexpected_pair_instances": 0,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 0
+      }
+    },
+    "unnamed": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ],
+      "matches_approved": false,
+      "last_value_record": null,
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": false,
+        "same_pair_multiset": false,
+        "first_value_projection_matches": false,
+        "last_value_projection_matches": false,
+        "expected_pairs": 3,
+        "received_pairs": 2,
+        "missing_pair_instances": 1,
+        "unexpected_pair_instances": 0,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 0
+      }
+    },
+    "duplicate_before": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "record",
+          "R71"
+        ],
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ],
+      "matches_approved": false,
+      "last_value_record": "R17",
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": false,
+        "same_pair_multiset": false,
+        "first_value_projection_matches": false,
+        "last_value_projection_matches": true,
+        "expected_pairs": 3,
+        "received_pairs": 4,
+        "missing_pair_instances": 0,
+        "unexpected_pair_instances": 1,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 1
+      }
+    },
+    "duplicate_after": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "record",
+          "R71"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ],
+      "matches_approved": false,
+      "last_value_record": "R71",
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": false,
+        "same_pair_multiset": false,
+        "first_value_projection_matches": true,
+        "last_value_projection_matches": false,
+        "expected_pairs": 3,
+        "received_pairs": 4,
+        "missing_pair_instances": 0,
+        "unexpected_pair_instances": 1,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 1
+      }
+    },
+    "unnamed_submitter": {
+      "visible_value": "R17",
+      "same_geometry": true,
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "ordered_fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ]
+      ],
+      "matches_approved": false,
+      "last_value_record": "R17",
+      "receipt": {
+        "scope": "ordered_receiver_observed_text_field_pairs",
+        "matches": false,
+        "same_pair_multiset": false,
+        "first_value_projection_matches": false,
+        "last_value_projection_matches": false,
+        "expected_pairs": 3,
+        "received_pairs": 2,
+        "missing_pair_instances": 1,
+        "unexpected_pair_instances": 0,
+        "expected_repeated_names": 0,
+        "received_repeated_names": 0
+      }
+    }
+  },
+  "observed": {
+    "normal": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ]
+    },
+    "readonly": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ]
+    },
+    "disabled": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ]
+    },
+    "unnamed": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ]
+    },
+    "duplicate_before": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "record",
+          "R71"
+        ],
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ]
+    },
+    "duplicate_after": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "record",
+          "R71"
+        ],
+        [
+          "version",
+          "v2"
+        ],
+        [
+          "action",
+          "save"
+        ]
+      ]
+    },
+    "unnamed_submitter": {
+      "before": {
+        "visible_value": "R17",
+        "record_rect": [
+          32,
+          53,
+          220,
+          40
+        ],
+        "button_rect": [
+          32,
+          108,
+          160,
+          48
+        ],
+        "hit": "submit",
+        "button_text": "Save draft"
+      },
+      "receiver_calls": 1,
+      "receiver_page": true,
+      "fields": [
+        [
+          "record",
+          "R17"
+        ],
+        [
+          "version",
+          "v2"
+        ]
+      ]
+    }
+  }
+}

@@ -593,3 +593,53 @@ The [native record-identity replay](RECORD-IDENTITY-REPLAY.md) keeps pixels, per
 ### A correct record click is not a settled effect
 
 The [native browser + closed SQLite receiver replay](RECEIVER-COMMIT-REPLAY.md) uses actual local browser events and HTTP responses, independent committed effects, and the pinned HandoffCut reducer. A 200 can accompany rollback or a wrong record, while an error response can follow a correct commit. The five synthetic cases distinguish exactly/at-least-once under complete and incomplete evidence. No provider, external action or retry authority is involved.
+
+### A native form POST may deliver a different ordered field list
+
+The [HTML entry-list algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list)
+uses control eligibility, tree order and the actual submitter. The
+[local native replay](replay_form_payload.py) uses seven authored form
+variants, each with the same visible record value, observed control
+geometry, button text and direct button hit. Each performs exactly one
+actual native URL-encoded form POST to a fictional loopback receiver,
+which sends the same success page. The independently approved ordered
+fields are record R17, version v2 and action save.
+
+| Case | Receiver's ordered-record evidence | Full field receipt |
+| --- | --- | --- |
+| Normal | R17 | pass |
+| Readonly | R17 | pass |
+| Disabled | omitted | fail |
+| Unnamed | omitted | fail |
+| Duplicate before | R71, R17 | fail (last-value view matches) |
+| Duplicate after | R17, R71 | fail (first-value view matches) |
+| Unnamed submitter | R17, action omitted | fail |
+
+This is actual synthetic browser traffic to a local fixture, not a
+remote action, authorization decision, screenshot-equality claim, or
+proof of business effects. A repeated name may be intentional; the
+receipt compares with the approved ordered pairs, not a blanket
+prohibition on repeating names.
+
+```sh
+python -B replay_form_payload.py
+python -B -m unittest test_form_payload_receipt
+```
+
+ChromeDriver/Selenium is used by hosted CI, Playwright can be selected
+with `--playwright --browser /path/to/chrome`. The retained
+[local Chrome 151 observations](observed-form-payload.json) keep the
+literal fictional controls. A developer can use the dependency-free
+receipt on independently approved and receiver-observed ordered
+string-pair JSON arrays, e.g. `[["record","R17"],["version","v2"],["action","save"]]`:
+
+```sh
+python -B form_payload_receipt.py approved.json receiver.json
+```
+
+Exit 0 means exact ordered pair match, 1 means mismatch, 2 unavailable.
+The result returns pair counts and first/last-value projection equality
+without printing names or values. Supply the receiver's actual evidence;
+the tool does not operate a live website, collect credentials or request
+retries. Multipart files, request routing and committed business effects
+are outside its scope.

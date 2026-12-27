@@ -48,6 +48,11 @@ jobs:
         run: python3 -B replay_label_activation.py
       - name: Observe native form submit events independently of pointer clicks
         run: python3 -B replay_form_activation.py
+      - name: Observe native ordered form payload at a closed receiver
+        run: |
+          python3 -B replay_form_payload.py > observed-payload-ci.json
+          cat observed-payload-ci.json
+          python3 -c 'import json; a=json.load(open("observed-payload-ci.json")); b=json.load(open("observed-form-payload.json")); assert a["verified"]==b["verified"]'
       - name: Observe native modal dialog inert boundary
         run: python3 -B replay_dialog_inert.py
       - name: Observe identical geometry with distinct native accessible names
