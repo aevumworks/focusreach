@@ -123,3 +123,7 @@ jobs:
           python3 -B -c 'import shutil,unittest; assert shutil.which("node"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName("test_action_settlement_receipt")); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped'
       - name: Verify the committed action-chain evidence illustration
         run: python3 -B render_action_chain_evidence.py --check
+      - name: Verify native form gesture through independently settled receiver
+        run: |
+          python3 -B -m unittest -v test_native_action_settlement
+          python3 -B replay_native_action_settlement.py

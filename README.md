@@ -875,3 +875,15 @@ guarantee, dispatch authorization or retry instruction. The receiver
 must independently establish admission, immutable effect identity,
 payload mapping and scope; arbitrary transformed business payloads
 require a separately specified binding.
+
+### Native form gesture through independently settled receiver
+
+Run `python -B -m unittest -v test_native_action_settlement` for the local HTTP/SQLite controls.
+With Chrome, ChromeDriver, Selenium, Node and jsonschema installed, run
+`python -B replay_native_action_settlement.py` for the native browser replay.
+The fixed synthetic stream is deliberately held constant; the browser's native submitter
+and ordered FormData are observed after an actual Enter or Preview click. The independent
+receiver is a closed loopback SQLite database. All six expected responses are HTTP 200:
+only the exact committed effect should pass. Rollback, JavaScript Number rounding of
+a large identifier, wrong target, duplicate commit and unexpected Preview are controls.
+This is a fictional integration fixture, not a live model or a real dispatch capability.
