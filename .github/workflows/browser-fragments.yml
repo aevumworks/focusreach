@@ -48,6 +48,8 @@ jobs:
         run: python3 -B replay_label_activation.py
       - name: Observe native form submit events independently of pointer clicks
         run: python3 -B replay_form_activation.py
+      - name: Observe implicit keyboard submission and chosen submitter
+        run: python3 -B replay_implicit_submit.py
       - name: Observe native ordered form payload at a closed receiver
         run: |
           python3 -B replay_form_payload.py > observed-payload-ci.json

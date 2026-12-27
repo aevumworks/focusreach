@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Local implicit form action fixture</title>
+<style>
+body { margin:24px; font:16px sans-serif; }
+form { display:flex; gap:16px; align-items:center; width:720px; height:80px; }
+input { box-sizing:border-box; width:160px; height:48px; order:0; font:inherit; }
+button { box-sizing:border-box; width:160px; height:48px; font:inherit; background:#e5e9ef; border:1px solid #8b95a2; }
+#draft { order:1; }
+#preview { order:2; }
+</style>
+<form id="form">
+  <input id="title" name="title" value="Demo" required>
+  <button type="submit" id="draft" name="intent" value="draft">Draft</button>
+  <button type="submit" id="preview" name="intent" value="preview">Preview</button>
+</form>
+<script>
+const variant=location.hash.slice(1);
+const form=document.getElementById("form"),draft=document.getElementById("draft"),preview=document.getElementById("preview");
+if(variant==="swapped") form.insertBefore(preview,draft);
+if(variant==="disabled") draft.disabled=true;
+if(variant==="non-submit") draft.type="button";
+const events=[];
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  events.push({
+    submitter:e.submitter?.id??null,
+    withoutSubmitter:new FormData(form).get("intent"),
+    withSubmitter:e.submitter?new FormData(form,e.submitter).get("intent"):null,
+    title:new FormData(form).get("title")
+  });
+});
+window.observeImplicit=()=>{
+  const origin=form.getBoundingClientRect();
+  const buttons=[draft,preview].map(el=>{
+    const r=el.getBoundingClientRect(),center=[Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)];
+    return {id:el.id,label:el.textContent,box:[r.x-origin.x,r.y-origin.y,r.width,r.height],
+      center,hit:document.elementFromPoint(...center)?.id,type:el.type,disabled:el.disabled};
+  });
+  return {variant,domOrder:[...form.querySelectorAll("button")].map(x=>x.id),buttons,events:events.slice()};
+};
+</script>

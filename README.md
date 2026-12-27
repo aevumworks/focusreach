@@ -594,6 +594,41 @@ The [native record-identity replay](RECORD-IDENTITY-REPLAY.md) keeps pixels, per
 
 The [native browser + closed SQLite receiver replay](RECEIVER-COMMIT-REPLAY.md) uses actual local browser events and HTTP responses, independent committed effects, and the pinned HandoffCut reducer. A 200 can accompany rollback or a wrong record, while an error response can follow a correct commit. The five synthetic cases distinguish exactly/at-least-once under complete and incomplete evidence. No provider, external action or retry authority is involved.
 
+### Visual button order does not identify the implicit keyboard action
+
+The [new local fixture](implicit-submit-fixture.html) holds the apparent
+Draft/Preview order, labels, dimensions and pointer hit targets constant
+and swaps only the submit buttons' DOM order. It also includes disabled
+default and non-submit controls. The
+[HTML implicit submission algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission)
+uses the first submit button associated with a form in tree order; CSS
+order does not change this rule. If the default button is disabled,
+implicit submission does not choose the next enabled button.
+
+The required Chrome replay checks the following independently specified
+expectations, using a new document for each real Enter and pointer gesture:
+
+| Fixture | Enter in text input | Direct Draft | Direct Preview |
+| --- | --- | --- | --- |
+| Approved source order | Draft | Draft | Preview |
+| Swapped DOM, same visual order | Preview | Draft | Preview |
+| Disabled first submitter | none | none | Preview |
+| First button type=button | Preview | none | Preview |
+
+```sh
+python -B replay_implicit_submit.py
+python -B -m unittest test_implicit_submit
+```
+
+The first command requires actual Chrome/ChromeDriver and records the
+native submit event's submitter plus FormData with and without the
+submitter argument. The fixture prevents all navigation and form
+submission (also via local CSP); it never contacts a server. The second
+command checks synthetic oracle controls only, not browser observations.
+The expected table is not a measurement until the actual native replay
+passes. Only ordered button geometry, labels and pointer hits are
+compared; there is no screenshot-identical or server delivery claim.
+
 ### A native form POST may deliver a different ordered field list
 
 The [HTML entry-list algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list)
