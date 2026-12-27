@@ -676,6 +676,50 @@ unobserved server delivered anything. The updated native implicit-submit
 fixture sends its actual ordered FormData entries through this independent
 receipt, with all real navigation prevented.
 
+### One offline workflow with three independent action receipts
+
+The [fully ordered archived Chrome159 observation](observed-implicit-submit-intent.json)
+contains twelve actual gestures, nine submit events and three explicit
+no-event observations. The independent form intent receipt matched all
+twelve in [hosted CI](https://github.com/aevumworks/focusreach/actions/runs/52125861913).
+
+The [integrated replay](replay_agent_intent_chain.py) combines this exact
+pinned browser archive with a native OpenAI Python SDK mock-only stream
+and two independently pinned open-source tools: HandoffCut's stream
+ownership receipt and CueTax's exact argument gate. An invented draft
+operation has an independently fixed form intent, approved arguments,
+and two explicitly separate choice/tool owners. No tool is invoked.
+Only the approved control matches all three receipts:
+
+| Changed evidence | Form intent | Raw/parsed argument | Stream ownership |
+| --- | --- | --- | --- |
+| Approved | pass | pass | pass |
+| Same visual order, wrong submitter | fail | pass | pass |
+| Schema-valid wrong tool intent | pass | pass | fail |
+| Parsed large integer rounded | pass | fail | pass |
+| Swapped choice owners | pass | pass | fail |
+| Missing choice finish | pass | pass | fail |
+| Missing form observation | fail | pass | pass |
+| Duplicate form observation | fail | pass | pass |
+
+For independent replication, obtain these pinned public checkouts
+using ordinary Git or ZIP downloads: [HandoffCut](https://github.com/aevumworks/handoffcut/tree/0723521a8c4cea73b577a948931f924d24a9941d)
+and [CueTax](https://github.com/aevumworks/cuetax/tree/504895933f842d3aa15b4adf019023d222b363d2).
+The integration verifies the exact source hashes before loading them.
+
+```sh
+python -m pip install openai==3.76.1 httpx2==2.18.2 jsonschema==4.26.0
+python -B replay_agent_intent_chain.py --handoffcut-root /path/to/handoffcut --cuetax-root /path/to/cuetax
+```
+
+The [frozen observations](observed-agent-intent-chain.json) contain eight
+actual SDK mock streams and independent gate verdicts. Browser observations
+are the archived native fixture, not a fresh browser run in this script;
+the mock tool arguments and failure modes are invented. There is no live
+API, real account credential, remote submission, tool dispatch, or
+inference. Passing three evidence checks is not authorization to act,
+a security sandbox, or a receiver settlement guarantee.
+
 ### A native form POST may deliver a different ordered field list
 
 The [HTML entry-list algorithm](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list)

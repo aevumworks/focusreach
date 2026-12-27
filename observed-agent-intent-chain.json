@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "all_evidence_matches": true,
+      "browser_intent": true,
+      "case": "approved",
+      "raw_parsed_argument": true,
+      "stream_ownership": true,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": false,
+      "case": "visual_order_wrong_intent",
+      "raw_parsed_argument": true,
+      "stream_ownership": true,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": true,
+      "case": "schema_valid_wrong_tool_intent",
+      "raw_parsed_argument": true,
+      "stream_ownership": false,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": true,
+      "case": "parser_rounding",
+      "raw_parsed_argument": false,
+      "stream_ownership": true,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": true,
+      "case": "swapped_choice_owners",
+      "raw_parsed_argument": true,
+      "stream_ownership": false,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": true,
+      "case": "missing_choice_finish",
+      "raw_parsed_argument": true,
+      "stream_ownership": false,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": false,
+      "case": "missing_browser_observation",
+      "raw_parsed_argument": true,
+      "stream_ownership": true,
+      "tool_invocations": 0
+    },
+    {
+      "all_evidence_matches": false,
+      "browser_intent": false,
+      "case": "duplicate_submit_observation",
+      "raw_parsed_argument": true,
+      "stream_ownership": true,
+      "tool_invocations": 0
+    }
+  ],
+  "mock_streams": 8,
+  "native_browser_archive": "159.0.8154.58",
+  "sdk": "3.76.1"
+}

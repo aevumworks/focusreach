@@ -28,6 +28,10 @@ class ImplicitSubmitTest(unittest.TestCase):
     def test_archived_native_observations(self):
         a=json.loads(Path(__file__).with_name("observed-implicit-submit.json").read_text(encoding="utf-8"))
         self.assertEqual(verify(a["observed"]),a["verified"])
+    def test_archived_full_native_entries(self):
+        a=json.loads(Path(__file__).with_name("observed-implicit-submit-intent.json").read_text(encoding="utf-8"))
+        self.assertEqual(verify(a["observed"]),a["verified"])
+        self.assertEqual(qualify_ordered_entries(a["observed"]),a["intent_receipt"])
     def test_ordered_entries_oracle(self):
         rows=synthetic()
         for row in rows:
