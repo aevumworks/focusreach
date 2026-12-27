@@ -629,7 +629,7 @@ python -B -m unittest test_form_payload_receipt
 ChromeDriver/Selenium is used by hosted CI, Playwright can be selected
 with `--playwright --browser /path/to/chrome`. The retained
 [local Chrome 151 observations](observed-form-payload.json) keep the
-literal fictional controls. A developer can use the dependency-free
+literal fictional controls. The [independent ChromeDriver/Selenium replay](observed-form-payload-selenium.json) returned the same seven verified results. The fictional server intentionally delays its response by 200 ms: the controller waits for the receiver page after one click, never repeats the submission. This corrects the original hosted Selenium observation that could return from click before the receiver page was visible. A developer can use the dependency-free
 receipt on independently approved and receiver-observed ordered
 string-pair JSON arrays, e.g. `[["record","R17"],["version","v2"],["action","save"]]`:
 

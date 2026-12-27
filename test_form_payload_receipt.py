@@ -8,6 +8,11 @@ class FormPayloadTests(unittest.TestCase):
     def test_actual_recorded_receiver_controls(self):
         doc=json.loads(Path("observed-form-payload.json").read_text())
         self.assertEqual(verify(doc["observed"]),doc["verified"])
+        selenium=json.loads(Path("observed-form-payload-selenium.json").read_text())
+        self.assertEqual(verify(selenium["observed"]),selenium["verified"])
+        self.assertEqual(doc["verified"],selenium["verified"])
+        self.assertEqual(doc["fixture_response_delay_ms"],200)
+        self.assertEqual(selenium["fixture_response_delay_ms"],200)
         self.assertTrue(doc["verified"]["normal"]["matches_approved"])
         self.assertTrue(doc["verified"]["readonly"]["matches_approved"])
         self.assertFalse(doc["verified"]["duplicate_before"]["matches_approved"])

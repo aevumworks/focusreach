@@ -7,6 +7,7 @@ from pathlib import Path
 import secrets
 import shutil
 import threading
+import time
 from urllib.parse import parse_qsl
 from form_payload_receipt import compare
 
@@ -45,6 +46,9 @@ def receiver():
             raw=self.rfile.read(int(length))
             fields=[list(x) for x in parse_qsl(raw.decode("ascii"),keep_blank_values=True,strict_parsing=True,max_num_fields=16)]
             calls.setdefault(case,[]).append(fields)
+            # Deliberately slow the fictional receiver; the client must wait
+            # for receipt visibility rather than re-clicking the form.
+            time.sleep(.2)
             self.reply(200,b"<!doctype html><p id='received'>Local receiver accepted request</p>")
     with HTTPServer(("127.0.0.1",0),Handler) as server:
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
@@ -100,6 +104,9 @@ def replay(browser,driver=None,playwright=False):
             from selenium import webdriver
             from selenium.webdriver.chrome.service import Service
             from selenium.webdriver.common.by import By
+            from selenium.webdriver.support.ui import WebDriverWait
+            from selenium.webdriver.support import expected_conditions as EC
+            from selenium.common.exceptions import TimeoutException
             options=webdriver.ChromeOptions();options.binary_location=browser
             for arg in ("--headless","--disable-background-networking","--no-first-run","--window-size=800,600"):options.add_argument(arg)
             with webdriver.Chrome(service=Service(driver),options=options) as chrome:
@@ -107,9 +114,15 @@ def replay(browser,driver=None,playwright=False):
                 for case in CASES:
                     chrome.get(url+case);before=chrome.execute_script("return ("+OBSERVE+")()")
                     chrome.find_element(By.ID,"submit").click()
+                    # Native click can return before navigation completes.
+                    # This is evidence polling, not another submit.
+                    try:
+                        received=WebDriverWait(chrome,10).until(EC.visibility_of_element_located((By.ID,"received")))
+                    except TimeoutException as exc:
+                        raise RuntimeError(f"{case}: receiver page unavailable after one click; {len(calls.get(case,[]))} accepted requests observed; no retry") from exc
                     rows[case]={"before":before,"receiver_calls":len(calls.get(case,[])),
-                                "receiver_page":chrome.find_element(By.ID,"received").is_displayed(),"fields":calls[case][0]}
-    return {"chrome":version,"backend":"playwright" if playwright else "selenium","verified":verify(rows),"observed":rows}
+                                "receiver_page":received.is_displayed(),"fields":calls[case][0]}
+    return {"chrome":version,"backend":"playwright" if playwright else "selenium","fixture_response_delay_ms":200,"verified":verify(rows),"observed":rows}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

@@ -1,6 +1,7 @@
 {
   "chrome": "151.0.7922.34",
   "backend": "playwright",
+  "fixture_response_delay_ms": 200,
   "verified": {
     "normal": {
       "visible_value": "R17",
