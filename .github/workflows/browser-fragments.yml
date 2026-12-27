@@ -108,5 +108,18 @@ jobs:
           "$RUNNER_TEMP/action-chain-minimal/bin/python" -c 'import importlib.util; assert importlib.util.find_spec("openai") is None and importlib.util.find_spec("pydantic") is None'
           "$RUNNER_TEMP/action-chain-minimal/bin/python" -B replay_action_chain_cli.py > observed-embedded-cli-ci.json
           "$RUNNER_TEMP/action-chain-minimal/bin/python" -c 'import json; assert json.load(open("observed-embedded-cli-ci.json"))==json.load(open("observed-action-chain-cli.json"))'
+      - name: Checkout pinned public receiver gate
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: aevumworks/handoffcut
+          ref: ca1deb2e1eb59256cfbfce93ee851706ac0f74a4
+          path: _handoffcut_receiver
+          persist-credentials: false
+      - name: Verify local receiver gate bytes and native settlement test
+        run: |
+          for f in delivery-gate.mjs study/receipt-summary/export.mjs study/receipt-summary/summary.mjs LICENSE; do
+            cmp "_handoffcut_receiver/$f" "vendor/action-settlement/handoffcut/$f"
+          done
+          python3 -B -c 'import shutil,unittest; assert shutil.which("node"); r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromName("test_action_settlement_receipt")); assert r.wasSuccessful() and r.testsRun==1 and not r.skipped'
       - name: Verify the committed action-chain evidence illustration
         run: python3 -B render_action_chain_evidence.py --check

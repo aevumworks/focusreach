@@ -833,3 +833,45 @@ without printing names or values. Supply the receiver's actual evidence;
 the tool does not operate a live website, collect credentials or request
 retries. Multipart files, request routing and committed business effects
 are outside its scope.
+
+### Extend approved action evidence to an independent receiver settlement
+
+Even all four action-chain checks passing does not establish a final
+business effect. The new offline `action_settlement_receipt.py` composes
+the existing pinned form/stream/argument gate with HandoffCut's
+[pinned delivery gate](https://github.com/aevumworks/handoffcut/blob/ca1deb2e1eb59256cfbfce93ee851706ac0f74a4/delivery-gate.mjs).
+It requires an independently approved receiver contract whose operation
+equals the approved request key and whose exact payload digest matches
+the independently approved selected tool-argument digest.
+
+Try the fictional bundled action and settled receiver without a provider
+or browser:
+
+```sh
+python -m pip install jsonschema==4.26.0
+python -B action_settlement_receipt.py action-chain-demo/settlement-approved.json action-chain-demo/observed.json action-chain-demo/schema.json action-chain-demo/settlement-receiver.json
+```
+
+The combined approval nests the existing action plan plus the receiver
+authority, operation, target and payloadSha256. The actual receiver
+export must be independently generated from settled effects and declare
+its coverage, not be inferred from preflight success. Optionally apply
+`--require-approved-sha256` to the exact combined approval bytes.
+The bridge copies three exact pinned HandoffCut source files into a
+fresh temporary directory before invoking Node, and compares the
+existing action guard with its embedded source checks.
+
+The [native SQLite receiver experiment](test_action_settlement_receipt.py)
+uses a separate settled reader after an authored transaction; the received
+effect is the exact approved raw argument payload in this deliberately
+bounded fixture. Actual seven CLI outcomes distinguish exact effect,
+no commit, wrong destination, wrong bytes, duplicate effect, incomplete
+coverage and a wrong preaction request with an otherwise correct effect.
+Three mismatched-contract/pin controls are unavailable. Only a matching
+action and exactly-once matching receiver evidence return 0; mismatch or
+unknown returns 1, unavailable evidence returns 2. No tool calls or
+external network requests occur. This is not a real-world transaction
+guarantee, dispatch authorization or retry instruction. The receiver
+must independently establish admission, immutable effect identity,
+payload mapping and scope; arbitrary transformed business payloads
+require a separately specified binding.

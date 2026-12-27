@@ -1,0 +1,56 @@
+{
+  "action": {
+    "form": [
+      {
+        "case": "enter",
+        "submit": {
+          "entries": [
+            [
+              "title",
+              "Demo"
+            ],
+            [
+              "intent",
+              "draft"
+            ]
+          ],
+          "submitter": "draft"
+        }
+      }
+    ],
+    "request_key": "fictional-request",
+    "schema_sha256": "d5ed8b8b5d202798b3719db07e0255e84a7dbd4b3c587884c8ccb0658f66a6cb",
+    "selected": {
+      "choice": 0,
+      "tool": 0
+    },
+    "tool_plan": {
+      "calls": [
+        {
+          "arguments_sha256": "ce826b93df322ed022160756dd5821996a73e380a054edb9cc1b9036e0384ae7",
+          "choice": 0,
+          "id": "call_draft",
+          "name": "draft_or_preview",
+          "tool": 0
+        },
+        {
+          "arguments_sha256": "89f3cbc8b154501b4ed84ba74d8d0105071b775837bd9891f422779e2b92d679",
+          "choice": 1,
+          "id": "call_preview",
+          "name": "draft_or_preview",
+          "tool": 0
+        }
+      ],
+      "choices": [
+        0,
+        1
+      ]
+    }
+  },
+  "receiver": {
+    "authority": "receiver-fixture",
+    "operation": "fictional-request",
+    "payloadSha256": "ce826b93df322ed022160756dd5821996a73e380a054edb9cc1b9036e0384ae7",
+    "target": "draft-inbox"
+  }
+}

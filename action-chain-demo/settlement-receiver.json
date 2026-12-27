@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "effects": [
+    {
+      "authority": "receiver-fixture",
+      "effectId": "1",
+      "operation": "fictional-request",
+      "payloadSha256": "ce826b93df322ed022160756dd5821996a73e380a054edb9cc1b9036e0384ae7",
+      "target": "draft-inbox"
+    }
+  ],
+  "operation": "fictional-request"
+}
