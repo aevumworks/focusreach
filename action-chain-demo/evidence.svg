@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title description">
+<title id="title">Three independent receipts for an AI action</title>
+<desc id="description">Archived Chrome 159.0.8154.58 and 8 mock SDK streams; 1 of 8 fictional cases matches every receipt, 7 has a difference. No tool invocation. Browser intent, argument preservation, and stream ownership are independent.</desc>
+<rect width="1200" height="720" rx="22" fill="#F3F5F8"/>
+<rect x="0" y="0" width="1200" height="148" rx="22" fill="#142638"/>
+<rect x="0" y="125" width="1200" height="23" rx="0" fill="#142638"/>
+<text x="36" y="39" fill="#BBD3E6" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="500" text-anchor="start">A E V U M  /  R E P R O D U C I B L E   R E S E A R C H</text>
+<text x="36" y="83" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="700" text-anchor="start">Three receipts. One action.</text>
+<text x="36" y="119" fill="#D8E7F0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Archived browser evidence  •  Mock SDK streams  •  Independent approvals</text>
+<rect x="38" y="172" width="372" height="84" rx="12" fill="#FFFFFF" stroke="#D9E1EA"/>
+<rect x="50" y="188" width="30" height="30" rx="8" fill="#24536D"/>
+<text x="65" y="210" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<text x="93" y="206" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Browser intent</text>
+<text x="93" y="235" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Expected submitter + ordered fields</text>
+<rect x="414" y="172" width="372" height="84" rx="12" fill="#FFFFFF" stroke="#D9E1EA"/>
+<rect x="426" y="188" width="30" height="30" rx="8" fill="#24536D"/>
+<text x="441" y="210" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<text x="469" y="206" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Parsed arguments</text>
+<text x="469" y="235" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Approved schema + exact JSON</text>
+<rect x="790" y="172" width="372" height="84" rx="12" fill="#FFFFFF" stroke="#D9E1EA"/>
+<rect x="802" y="188" width="30" height="30" rx="8" fill="#24536D"/>
+<text x="817" y="210" fill="#FFFFFF" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="845" y="206" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">Stream ownership</text>
+<text x="845" y="235" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Selected choice, slot + digest</text>
+<rect x="36" y="276" width="1128" height="350" rx="14" fill="#FFFFFF" stroke="#D9E1EA"/>
+<text x="54" y="305" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">OBSERVED CONTROL MATRIX</text>
+<text x="615" y="305" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">INTENT</text>
+<text x="824" y="305" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">ARGUMENT</text>
+<text x="1034" y="305" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">OWNER</text>
+<rect x="48" y="320" width="1104" height="36" rx="4" fill="#F6F8FA"/>
+<text x="62" y="344" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Approved control</text>
+<rect x="558" y="325" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="615" y="344" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="767" y="325" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="344" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="325" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="1034" y="344" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<text x="62" y="381" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Wrong visible intent</text>
+<rect x="558" y="362" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="615" y="381" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<rect x="767" y="362" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="381" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="362" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="1034" y="381" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="48" y="394" width="1104" height="36" rx="4" fill="#F6F8FA"/>
+<text x="62" y="418" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Valid schema, wrong intent</text>
+<rect x="558" y="399" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="615" y="418" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="767" y="399" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="418" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="399" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="1034" y="418" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<text x="62" y="455" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Parsed integer rounded</text>
+<rect x="558" y="436" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="615" y="455" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="767" y="436" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="824" y="455" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<rect x="977" y="436" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="1034" y="455" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="48" y="468" width="1104" height="36" rx="4" fill="#F6F8FA"/>
+<text x="62" y="492" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Swapped choice owners</text>
+<rect x="558" y="473" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="615" y="492" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="767" y="473" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="492" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="473" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="1034" y="492" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<text x="62" y="529" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Missing choice finish</text>
+<rect x="558" y="510" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="615" y="529" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="767" y="510" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="529" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="510" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="1034" y="529" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<rect x="48" y="542" width="1104" height="36" rx="4" fill="#F6F8FA"/>
+<text x="62" y="566" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Missing browser observation</text>
+<rect x="558" y="547" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="615" y="566" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<rect x="767" y="547" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="566" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="547" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="1034" y="566" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<text x="62" y="603" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="500" text-anchor="start">Duplicate submit observation</text>
+<rect x="558" y="584" width="114" height="26" rx="5" fill="#F9E5E5"/>
+<text x="615" y="603" fill="#8F2525" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">FAIL</text>
+<rect x="767" y="584" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="824" y="603" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<rect x="977" y="584" width="114" height="26" rx="5" fill="#E1F1E7"/>
+<text x="1034" y="603" fill="#175039" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">PASS</text>
+<text x="37" y="655" fill="#142638" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">8 fictional scenarios  |  1 all matched  |  7 differences  |  7 CLI controls</text>
+<text x="37" y="684" fill="#43596B" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">0 tool invocations. Passing receipts are not authorization or evidence of server settlement.</text>
+</svg>

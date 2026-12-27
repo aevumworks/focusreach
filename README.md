@@ -9,6 +9,8 @@ hit-test point or call an in-viewport element visible.
 
 **For AI agents or browser automation:** [try the combined action-chain receipt](#reuse-the-combined-receipt-on-your-own-local-observations) to check the approved form intent, selected streamed tool owner, exact parsed arguments and request association with one local command. No SDK or live provider required.
 
+[![Eight fictional control scenarios, one all-matching and seven independent receipt differences; no tool invocations. The same results are available in the text table below.](action-chain-demo/evidence.svg)](#one-offline-workflow-with-three-independent-action-receipts)
+
 ## Try it in a minute
 
 Use Python 3.8+ (standard library only). Download and extract the repository
@@ -714,6 +716,9 @@ python -m pip install openai==3.76.1 httpx2==2.18.2 jsonschema==4.26.0
 python -B replay_agent_intent_chain.py --handoffcut-root /path/to/handoffcut --cuetax-root /path/to/cuetax
 ```
 
+The [generated evidence figure](action-chain-demo/evidence.svg) is derived
+from the frozen JSON, not illustrative estimates. Regenerate with
+`python -B render_action_chain_evidence.py` and verify with `--check`.
 The [frozen observations](observed-agent-intent-chain.json) contain eight
 actual SDK mock streams and independent gate verdicts. Browser observations
 are the archived native fixture, not a fresh browser run in this script;

@@ -108,3 +108,5 @@ jobs:
           "$RUNNER_TEMP/action-chain-minimal/bin/python" -c 'import importlib.util; assert importlib.util.find_spec("openai") is None and importlib.util.find_spec("pydantic") is None'
           "$RUNNER_TEMP/action-chain-minimal/bin/python" -B replay_action_chain_cli.py > observed-embedded-cli-ci.json
           "$RUNNER_TEMP/action-chain-minimal/bin/python" -c 'import json; assert json.load(open("observed-embedded-cli-ci.json"))==json.load(open("observed-action-chain-cli.json"))'
+      - name: Verify the committed action-chain evidence illustration
+        run: python3 -B render_action_chain_evidence.py --check
