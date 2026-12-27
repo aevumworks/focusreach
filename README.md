@@ -625,9 +625,56 @@ native submit event's submitter plus FormData with and without the
 submitter argument. The fixture prevents all navigation and form
 submission (also via local CSP); it never contacts a server. The second
 command checks synthetic oracle controls only, not browser observations.
-The expected table is not a measurement until the actual native replay
-passes. Only ordered button geometry, labels and pointer hits are
-compared; there is no screenshot-identical or server delivery claim.
+The table was confirmed by all twelve real gestures in hosted Chrome
+159.0.8154.58 ([native CI](https://github.com/aevumworks/focusreach/actions/runs/52125280249),
+[actual observed event archive](observed-implicit-submit.json)). Only
+ordered button geometry, labels and pointer hits were compared; there is
+no screenshot-identical or server delivery claim. The archived run captures
+submitter and selected FormData values; the current replay additionally
+records the full ordered with- and without-submitter entry lists.
+
+### Compare independently approved form intent and ordered FormData
+
+Use [form_intent_receipt.py](form_intent_receipt.py) to compare an
+independently approved gesture-to-submit contract with separately observed
+native submit events. Unlike a click-only receipt, an absent observation
+is not proof of no submission. No-event and an event with a null submitter
+are also distinct. One expected event must have the exact submitter
+identity and ordered text entries, including repeated names.
+
+Example approved JSON:
+
+```json
+[
+  {"case":"enter","submit":{"submitter":"draft","entries":[["title","Demo"],["intent","draft"]]}},
+  {"case":"blocked","submit":null}
+]
+```
+
+Example observed JSON:
+
+```json
+[
+  {"case":"enter","events":[{"submitter":"draft","entries":[["title","Demo"],["intent","draft"]]}]},
+  {"case":"blocked","events":[]}
+]
+```
+
+```sh
+python -B form_intent_receipt.py approved.json observed.json
+# Optional independently recorded approval digest:
+python -B form_intent_receipt.py approved.json observed.json --require-approved-sha256 APPROVED_SHA256
+```
+
+Exit 0 means the declared observations agree; 1 mismatch, 2 invalid
+evidence. The JSON reports case ordinals, event counts, identity and
+ordered-entry verdicts, not form fields or case IDs. Duplicate JSON
+members and duplicate cases are refused. This narrowly assumes a trusted
+capture for each named gesture, at most one approved submit event, and
+text values only. It does not invoke a button or infer whether an
+unobserved server delivered anything. The updated native implicit-submit
+fixture sends its actual ordered FormData entries through this independent
+receipt, with all real navigation prevented.
 
 ### A native form POST may deliver a different ordered field list
 

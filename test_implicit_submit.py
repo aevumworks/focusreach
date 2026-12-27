@@ -1,7 +1,9 @@
 """Oracle controls only; native measurements are required separately."""
 import copy
+import json
+from pathlib import Path
 import unittest
-from replay_implicit_submit import EXPECTED,GESTURES,verify
+from replay_implicit_submit import EXPECTED,GESTURES,verify,qualify_ordered_entries
 
 def synthetic():
     rows=[]
@@ -23,6 +25,18 @@ class ImplicitSubmitTest(unittest.TestCase):
         out=verify(synthetic())
         self.assertEqual(len(out),12)
         self.assertEqual([r["submitter"] for r in out if r["gesture"]=="enter"],["draft","preview",None,"preview"])
+    def test_archived_native_observations(self):
+        a=json.loads(Path(__file__).with_name("observed-implicit-submit.json").read_text(encoding="utf-8"))
+        self.assertEqual(verify(a["observed"]),a["verified"])
+    def test_ordered_entries_oracle(self):
+        rows=synthetic()
+        for row in rows:
+            for event in row["after"]["events"]:
+                event["withoutEntries"]=[["title","Demo"]]
+                event["entries"]=[["title","Demo"],["intent",event["submitter"]]]
+        self.assertTrue(qualify_ordered_entries(rows)["matched"])
+        rows[0]["after"]["events"][0]["entries"].reverse()
+        with self.assertRaises(ValueError):qualify_ordered_entries(rows)
     def test_wrong_default_same_geometry(self):
         rows=synthetic();rows[3]["after"]["events"]=rows[0]["after"]["events"]
         with self.assertRaises(ValueError):verify(rows)

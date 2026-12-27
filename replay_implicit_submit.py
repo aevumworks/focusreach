@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import shutil
 
+from form_intent_receipt import review as review_intent
+
 # expected DOM order, first button type/disabled, submitter for keyboard/draft/preview
 EXPECTED={
     "approved":(["draft","preview"],"submit",False,["draft","draft","preview"]),
@@ -42,10 +44,29 @@ def verify(rows):
             expected=intents[j]
             want=[] if expected is None else [{"submitter":expected,"withoutSubmitter":None,
                                                "withSubmitter":expected,"title":"Demo"}]
-            if after["events"]!=want:raise ValueError("unexpected native submission or form data")
+            selected=[{k:e[k] for k in ("submitter","withoutSubmitter","withSubmitter","title")} for e in after["events"]]
+            if selected!=want:raise ValueError("unexpected native submission or form data")
             verified.append({"variant":variant,"gesture":gesture,"submitter":expected,
                              "without_submitter":None,"with_submitter":expected})
     return verified
+
+def qualify_ordered_entries(rows):
+    verified=verify(rows)
+    approved=[];observed=[]
+    for r,v in zip(rows,verified):
+        case=v["variant"]+":"+v["gesture"]
+        expected=v["submitter"]
+        submit=None if expected is None else {"submitter":expected,"entries":[["title","Demo"],["intent",expected]]}
+        approved.append({"case":case,"submit":submit})
+        events=[]
+        for e in r["after"]["events"]:
+            if e.get("withoutEntries")!=[["title","Demo"]]:
+                raise ValueError("unexpected no-submitter ordered entries")
+            events.append({"submitter":e["submitter"],"entries":e["entries"]})
+        observed.append({"case":case,"events":events})
+    result=review_intent(approved,observed)
+    if not result["matched"]:raise ValueError("independent form intent receipt mismatch")
+    return result
 
 
 def main():
@@ -82,6 +103,7 @@ def main():
                 after=session.execute_script("return observeImplicit()")
                 rows.append({"gesture":gesture,"before":before,"after":after})
         print(json.dumps({"chrome":session.capabilities.get("browserVersion"),
-                          "observed":rows,"verified":verify(rows)},indent=2))
+                          "observed":rows,"verified":verify(rows),
+                          "intent_receipt":qualify_ordered_entries(rows)},indent=2))
 
 if __name__=="__main__":main()

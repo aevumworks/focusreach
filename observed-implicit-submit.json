@@ -1,0 +1,1246 @@
+{
+  "chrome": "159.0.8154.58",
+  "observed": [
+    {
+      "gesture": "enter",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "approved"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [
+          {
+            "submitter": "draft",
+            "title": "Demo",
+            "withSubmitter": "draft",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "approved"
+      }
+    },
+    {
+      "gesture": "draft",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "approved"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [
+          {
+            "submitter": "draft",
+            "title": "Demo",
+            "withSubmitter": "draft",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "approved"
+      }
+    },
+    {
+      "gesture": "preview",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "approved"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [
+          {
+            "submitter": "preview",
+            "title": "Demo",
+            "withSubmitter": "preview",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "approved"
+      }
+    },
+    {
+      "gesture": "enter",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "preview",
+          "draft"
+        ],
+        "events": [],
+        "variant": "swapped"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "preview",
+          "draft"
+        ],
+        "events": [
+          {
+            "submitter": "preview",
+            "title": "Demo",
+            "withSubmitter": "preview",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "swapped"
+      }
+    },
+    {
+      "gesture": "draft",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "preview",
+          "draft"
+        ],
+        "events": [],
+        "variant": "swapped"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "preview",
+          "draft"
+        ],
+        "events": [
+          {
+            "submitter": "draft",
+            "title": "Demo",
+            "withSubmitter": "draft",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "swapped"
+      }
+    },
+    {
+      "gesture": "preview",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "preview",
+          "draft"
+        ],
+        "events": [],
+        "variant": "swapped"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "preview",
+          "draft"
+        ],
+        "events": [
+          {
+            "submitter": "preview",
+            "title": "Demo",
+            "withSubmitter": "preview",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "swapped"
+      }
+    },
+    {
+      "gesture": "enter",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": true,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "disabled"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": true,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "disabled"
+      }
+    },
+    {
+      "gesture": "draft",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": true,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "disabled"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": true,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "disabled"
+      }
+    },
+    {
+      "gesture": "preview",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": true,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "disabled"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": true,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "submit"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [
+          {
+            "submitter": "preview",
+            "title": "Demo",
+            "withSubmitter": "preview",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "disabled"
+      }
+    },
+    {
+      "gesture": "enter",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "button"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "non-submit"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "button"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [
+          {
+            "submitter": "preview",
+            "title": "Demo",
+            "withSubmitter": "preview",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "non-submit"
+      }
+    },
+    {
+      "gesture": "draft",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "button"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "non-submit"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "button"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "non-submit"
+      }
+    },
+    {
+      "gesture": "preview",
+      "before": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "button"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [],
+        "variant": "non-submit"
+      },
+      "after": {
+        "buttons": [
+          {
+            "box": [
+              176,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              280,
+              64
+            ],
+            "disabled": false,
+            "hit": "draft",
+            "id": "draft",
+            "label": "Draft",
+            "type": "button"
+          },
+          {
+            "box": [
+              352,
+              16,
+              160,
+              48
+            ],
+            "center": [
+              456,
+              64
+            ],
+            "disabled": false,
+            "hit": "preview",
+            "id": "preview",
+            "label": "Preview",
+            "type": "submit"
+          }
+        ],
+        "domOrder": [
+          "draft",
+          "preview"
+        ],
+        "events": [
+          {
+            "submitter": "preview",
+            "title": "Demo",
+            "withSubmitter": "preview",
+            "withoutSubmitter": null
+          }
+        ],
+        "variant": "non-submit"
+      }
+    }
+  ],
+  "verified": [
+    {
+      "variant": "approved",
+      "gesture": "enter",
+      "submitter": "draft",
+      "without_submitter": null,
+      "with_submitter": "draft"
+    },
+    {
+      "variant": "approved",
+      "gesture": "draft",
+      "submitter": "draft",
+      "without_submitter": null,
+      "with_submitter": "draft"
+    },
+    {
+      "variant": "approved",
+      "gesture": "preview",
+      "submitter": "preview",
+      "without_submitter": null,
+      "with_submitter": "preview"
+    },
+    {
+      "variant": "swapped",
+      "gesture": "enter",
+      "submitter": "preview",
+      "without_submitter": null,
+      "with_submitter": "preview"
+    },
+    {
+      "variant": "swapped",
+      "gesture": "draft",
+      "submitter": "draft",
+      "without_submitter": null,
+      "with_submitter": "draft"
+    },
+    {
+      "variant": "swapped",
+      "gesture": "preview",
+      "submitter": "preview",
+      "without_submitter": null,
+      "with_submitter": "preview"
+    },
+    {
+      "variant": "disabled",
+      "gesture": "enter",
+      "submitter": null,
+      "without_submitter": null,
+      "with_submitter": null
+    },
+    {
+      "variant": "disabled",
+      "gesture": "draft",
+      "submitter": null,
+      "without_submitter": null,
+      "with_submitter": null
+    },
+    {
+      "variant": "disabled",
+      "gesture": "preview",
+      "submitter": "preview",
+      "without_submitter": null,
+      "with_submitter": "preview"
+    },
+    {
+      "variant": "non-submit",
+      "gesture": "enter",
+      "submitter": "preview",
+      "without_submitter": null,
+      "with_submitter": "preview"
+    },
+    {
+      "variant": "non-submit",
+      "gesture": "draft",
+      "submitter": null,
+      "without_submitter": null,
+      "with_submitter": null
+    },
+    {
+      "variant": "non-submit",
+      "gesture": "preview",
+      "submitter": "preview",
+      "without_submitter": null,
+      "with_submitter": "preview"
+    }
+  ]
+}

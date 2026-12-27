@@ -28,7 +28,9 @@ form.addEventListener("submit",e=>{
     submitter:e.submitter?.id??null,
     withoutSubmitter:new FormData(form).get("intent"),
     withSubmitter:e.submitter?new FormData(form,e.submitter).get("intent"):null,
-    title:new FormData(form).get("title")
+    title:new FormData(form).get("title"),
+    withoutEntries:[...new FormData(form).entries()],
+    entries:[...new FormData(form,e.submitter).entries()]
   });
 });
 window.observeImplicit=()=>{
