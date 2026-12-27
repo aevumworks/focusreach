@@ -1,0 +1,109 @@
+{
+  "chrome": "151.0.7922.34",
+  "observed": {
+    "ordered": {
+      "rects": {
+        "R17": {
+          "rect": [
+            317,
+            86,
+            160,
+            44
+          ],
+          "hit": "preview-17"
+        },
+        "R71": {
+          "rect": [
+            317,
+            174,
+            160,
+            44
+          ],
+          "hit": "preview-71"
+        }
+      },
+      "domOrder": [
+        "preview-17",
+        "preview-71"
+      ],
+      "log": [],
+      "focus": "",
+      "pixel_sha256": "f9ee81a3f5fb0bee6e64b8ad77d1a955914128bcebcde89d83738aeaad4bee7c",
+      "names": {
+        "R17": {
+          "role": "button",
+          "name": "Preview report"
+        },
+        "R71": {
+          "role": "button",
+          "name": "Preview report"
+        }
+      },
+      "first_tab": "preview-17",
+      "first_click_record": "R17",
+      "scoped_click_record": "R17",
+      "strict_ambiguous_refused": true
+    },
+    "reversed": {
+      "rects": {
+        "R17": {
+          "rect": [
+            317,
+            86,
+            160,
+            44
+          ],
+          "hit": "preview-17"
+        },
+        "R71": {
+          "rect": [
+            317,
+            174,
+            160,
+            44
+          ],
+          "hit": "preview-71"
+        }
+      },
+      "domOrder": [
+        "preview-71",
+        "preview-17"
+      ],
+      "log": [],
+      "focus": "",
+      "pixel_sha256": "f9ee81a3f5fb0bee6e64b8ad77d1a955914128bcebcde89d83738aeaad4bee7c",
+      "names": {
+        "R17": {
+          "role": "button",
+          "name": "Preview report"
+        },
+        "R71": {
+          "role": "button",
+          "name": "Preview report"
+        }
+      },
+      "first_tab": "preview-71",
+      "first_click_record": "R71",
+      "scoped_click_record": "R17",
+      "strict_ambiguous_refused": true
+    }
+  },
+  "verified": {
+    "ordered": {
+      "same_pixels": true,
+      "same_geometry_by_record": true,
+      "same_accessible_action_name": true,
+      "first_dom_record": "R17",
+      "first_tab": "preview-17",
+      "context_scoped_record": "R17"
+    },
+    "reversed": {
+      "same_pixels": true,
+      "same_geometry_by_record": true,
+      "same_accessible_action_name": true,
+      "first_dom_record": "R71",
+      "first_tab": "preview-71",
+      "context_scoped_record": "R17"
+    }
+  }
+}

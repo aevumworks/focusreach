@@ -52,3 +52,5 @@ jobs:
         run: python3 -B replay_dialog_inert.py
       - name: Observe identical geometry with distinct native accessible names
         run: python3 -B replay_accessible_name.py
+      - name: Observe record-scoped clicks independently of DOM-first ordering
+        run: python3 -B replay_record_identity.py

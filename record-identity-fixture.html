@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local record identity control</title>
+<style>
+ body { margin:0; background:#f5f5f5; font:18px sans-serif; }
+ main { display:grid; grid-template-rows:76px 76px; gap:12px; width:420px; margin:70px; }
+ section { display:flex; align-items:center; justify-content:space-between; background:white; border:1px solid #234; padding:12px; }
+ #record-17 { grid-row:1; }
+ #record-71 { grid-row:2; }
+ button { width:160px; height:44px; background:white; color:#123; border:1px solid #123; font:inherit; }
+</style>
+<main id="records">
+ <section id="record-17" data-record="R17" role="group" aria-label="Record R17"><span>Record R17</span><button id="preview-17">Preview report</button></section>
+ <section id="record-71" data-record="R71" role="group" aria-label="Record R71"><span>Record R71</span><button id="preview-71">Preview report</button></section>
+</main>
+<script>
+window.previewLog=[];
+document.querySelector("#records").addEventListener("click",e=>{
+ const button=e.target.closest("button");
+ if(button) previewLog.push(button.closest("[data-record]").dataset.record);
+});
+function configureOrder(reversed) {
+ if(reversed) document.querySelector("#records").prepend(document.querySelector("#record-71"));
+}
+function observeRecords() {
+ const rows={};
+ for(const id of ["17","71"]){
+  const b=document.querySelector("#preview-"+id),r=b.getBoundingClientRect();
+  rows["R"+id]={rect:[r.x,r.y,r.width,r.height],hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).id};
+ }
+ return {rects:rows,domOrder:Array.from(document.querySelectorAll("#records button"),b=>b.id),log:[...previewLog],focus:document.activeElement.id};
+}
+</script>
+</html>
