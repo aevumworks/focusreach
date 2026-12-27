@@ -1,0 +1,121 @@
+{
+  "chrome": "151.0.7922.34",
+  "sqlite": "3.55.0",
+  "handoffcut_revision": "fc7522483f5ab585bd54572269b37c3779fb44fb",
+  "verified": {
+    "correct": {
+      "browser": {
+        "clicks": 1,
+        "receipts": [
+          {
+            "httpStatus": 200,
+            "clientAccepted": true
+          }
+        ]
+      },
+      "requests_received": 1,
+      "settled_count": 1,
+      "matched_count": 1,
+      "complete": {
+        "exactlyOnce": "yes",
+        "atLeastOnce": "yes"
+      },
+      "incomplete": {
+        "exactlyOnce": "unknown",
+        "atLeastOnce": "yes"
+      }
+    },
+    "rolled_back_success": {
+      "browser": {
+        "clicks": 1,
+        "receipts": [
+          {
+            "httpStatus": 200,
+            "clientAccepted": true
+          }
+        ]
+      },
+      "requests_received": 1,
+      "settled_count": 0,
+      "matched_count": 0,
+      "complete": {
+        "exactlyOnce": "no",
+        "atLeastOnce": "no"
+      },
+      "incomplete": {
+        "exactlyOnce": "unknown",
+        "atLeastOnce": "unknown"
+      }
+    },
+    "wrong_record_success": {
+      "browser": {
+        "clicks": 1,
+        "receipts": [
+          {
+            "httpStatus": 200,
+            "clientAccepted": true
+          }
+        ]
+      },
+      "requests_received": 1,
+      "settled_count": 1,
+      "matched_count": 0,
+      "complete": {
+        "exactlyOnce": "no",
+        "atLeastOnce": "no"
+      },
+      "incomplete": {
+        "exactlyOnce": "no",
+        "atLeastOnce": "unknown"
+      }
+    },
+    "committed_error": {
+      "browser": {
+        "clicks": 1,
+        "receipts": [
+          {
+            "httpStatus": 503,
+            "clientAccepted": false
+          }
+        ]
+      },
+      "requests_received": 1,
+      "settled_count": 1,
+      "matched_count": 1,
+      "complete": {
+        "exactlyOnce": "yes",
+        "atLeastOnce": "yes"
+      },
+      "incomplete": {
+        "exactlyOnce": "unknown",
+        "atLeastOnce": "yes"
+      }
+    },
+    "duplicate_success": {
+      "browser": {
+        "clicks": 2,
+        "receipts": [
+          {
+            "httpStatus": 200,
+            "clientAccepted": true
+          },
+          {
+            "httpStatus": 200,
+            "clientAccepted": true
+          }
+        ]
+      },
+      "requests_received": 2,
+      "settled_count": 2,
+      "matched_count": 2,
+      "complete": {
+        "exactlyOnce": "no",
+        "atLeastOnce": "yes"
+      },
+      "incomplete": {
+        "exactlyOnce": "no",
+        "atLeastOnce": "yes"
+      }
+    }
+  }
+}

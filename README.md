@@ -589,3 +589,7 @@ The [native accessible-name replay](ACCESSIBLE-NAME-REPLAY.md) measures five loc
 ### Bind repeated action buttons to record identity
 
 The [native record-identity replay](RECORD-IDENTITY-REPLAY.md) keeps pixels, per-record geometry, center hit and two computed button names unchanged while reversing DOM order. First Tab and first matching click move from R17 to R71; explicit R17 context keeps the action attached to R17. The local Playwright strict locator refuses the ambiguous unscoped action before any click. Only fictional events are recorded.
+
+### A correct record click is not a settled effect
+
+The [native browser + closed SQLite receiver replay](RECEIVER-COMMIT-REPLAY.md) uses actual local browser events and HTTP responses, independent committed effects, and the pinned HandoffCut reducer. A 200 can accompany rollback or a wrong record, while an error response can follow a correct commit. The five synthetic cases distinguish exactly/at-least-once under complete and incomplete evidence. No provider, external action or retry authority is involved.

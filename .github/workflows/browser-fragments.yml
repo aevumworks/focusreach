@@ -54,3 +54,18 @@ jobs:
         run: python3 -B replay_accessible_name.py
       - name: Observe record-scoped clicks independently of DOM-first ordering
         run: python3 -B replay_record_identity.py
+      - name: Checkout pinned public HandoffCut receiver code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: aevumworks/handoffcut
+          ref: fc7522483f5ab585bd54572269b37c3779fb44fb
+          path: _handoffcut
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - name: Observe actual browser response and independently settled receiver effects
+        run: |
+          python3 -B replay_receiver_commit.py --handoffcut-root _handoffcut > observed-receiver-ci.json
+          cat observed-receiver-ci.json
+          python3 -c 'import json; a=json.load(open("observed-receiver-ci.json")); b=json.load(open("observed-receiver-commit.json")); assert a["verified"]==b["verified"] and a["handoffcut_revision"]==b["handoffcut_revision"]'

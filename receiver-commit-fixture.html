@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Invented local receiver experiment</title>
+<main>
+  <p>Fictional record R17, revision v2</p>
+  <button id="record" type="button">Record review</button>
+  <output id="status">Idle</output>
+</main>
+<script>
+window.clicks=0;
+window.receipts=[];
+document.querySelector("#record").addEventListener("click",async ()=>{
+  clicks++;
+  const status=document.querySelector("#status");
+  status.value="Pending";
+  try {
+    const response=await fetch(location.pathname+"effect",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({record:"R17",version:"v2"})});
+    receipts.push({httpStatus:response.status,clientAccepted:response.ok});
+    status.value=response.ok?"Accepted":"Failed";
+  } catch (_) {
+    receipts.push({httpStatus:null,clientAccepted:false});
+    status.value="Failed";
+  }
+});
+</script>
+</html>
