@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Local accessible-name declaration control</title>
+<style>
+  body { margin: 0; background: #f5f5f5; font: 18px sans-serif; }
+  main { margin: 80px; }
+  button { width: 240px; height: 56px; color: #123; background: white; border: 2px solid #123; font: inherit; }
+  button span { pointer-events: none; }
+  #decoy { margin: 24px 0; display: block; color: #123; }
+</style>
+<main>
+  <span id="alternate" hidden>Archive report</span>
+  <button id="target" aria-labelledby="label"><span id="label">Export report</span></button>
+  <span id="decoy">Preview report</span>
+</main>
+<script>
+function configureName(mode) {
+  const target=document.querySelector("#target");
+  const alternate=document.querySelector("#alternate");
+  if (mode==="wrong_target") target.setAttribute("aria-labelledby","decoy");
+  if (mode==="hidden_reference") target.setAttribute("aria-labelledby","alternate");
+  if (mode==="missing_reference") target.setAttribute("aria-labelledby","absent");
+  if (mode==="duplicate_first") alternate.id="label";
+}
+function observeName() {
+  const target=document.querySelector("#target"), r=target.getBoundingClientRect();
+  const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+  return {geometry:[r.x,r.y,r.width,r.height], hit:hit && hit.id,
+    text:target.textContent.trim(),focus:document.activeElement.id,
+    labelRef:target.getAttribute("aria-labelledby"),
+    duplicateCount:document.querySelectorAll('[id="label"]').length};
+}
+</script>
+</html>

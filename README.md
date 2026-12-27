@@ -581,3 +581,7 @@ target/case combinations, five received a trusted click and five did
 not. An ordinary open dialog did not block the outside button.
 See the [recorded native JSON](observed-dialog-inert.json), not just
 the expectation table. No pixel-equality comparison was performed.
+
+### A visible label is not necessarily the accessible action name
+
+The [native accessible-name replay](ACCESSIBLE-NAME-REPLAY.md) measures five local controls with identical screenshot pixels, geometry, center hit and actual Tab focus. Three nevertheless expose a different browser accessibility-tree name through wrong or hidden references and a duplicate ID. This is not a screen reader or general accessibility compliance test.

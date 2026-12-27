@@ -1,0 +1,132 @@
+{
+  "chrome": "151.0.7922.34",
+  "observed": {
+    "correct": {
+      "geometry": [
+        80,
+        80,
+        240,
+        56
+      ],
+      "hit": "target",
+      "text": "Export report",
+      "focus": "target",
+      "labelRef": "label",
+      "duplicateCount": 1,
+      "pixel_sha256": "d7dd0af4fbc18e35b082350fc1c9d03059319fc36ed2ae7fb7b7ef1a16dba716",
+      "role": "button",
+      "name": "Export report"
+    },
+    "wrong_target": {
+      "geometry": [
+        80,
+        80,
+        240,
+        56
+      ],
+      "hit": "target",
+      "text": "Export report",
+      "focus": "target",
+      "labelRef": "decoy",
+      "duplicateCount": 1,
+      "pixel_sha256": "d7dd0af4fbc18e35b082350fc1c9d03059319fc36ed2ae7fb7b7ef1a16dba716",
+      "role": "button",
+      "name": "Preview report"
+    },
+    "hidden_reference": {
+      "geometry": [
+        80,
+        80,
+        240,
+        56
+      ],
+      "hit": "target",
+      "text": "Export report",
+      "focus": "target",
+      "labelRef": "alternate",
+      "duplicateCount": 1,
+      "pixel_sha256": "d7dd0af4fbc18e35b082350fc1c9d03059319fc36ed2ae7fb7b7ef1a16dba716",
+      "role": "button",
+      "name": "Archive report"
+    },
+    "missing_reference": {
+      "geometry": [
+        80,
+        80,
+        240,
+        56
+      ],
+      "hit": "target",
+      "text": "Export report",
+      "focus": "target",
+      "labelRef": "absent",
+      "duplicateCount": 1,
+      "pixel_sha256": "d7dd0af4fbc18e35b082350fc1c9d03059319fc36ed2ae7fb7b7ef1a16dba716",
+      "role": "button",
+      "name": "Export report"
+    },
+    "duplicate_first": {
+      "geometry": [
+        80,
+        80,
+        240,
+        56
+      ],
+      "hit": "target",
+      "text": "Export report",
+      "focus": "target",
+      "labelRef": "label",
+      "duplicateCount": 2,
+      "pixel_sha256": "d7dd0af4fbc18e35b082350fc1c9d03059319fc36ed2ae7fb7b7ef1a16dba716",
+      "role": "button",
+      "name": "Archive report"
+    }
+  },
+  "verified": {
+    "correct": {
+      "same_pixels": true,
+      "same_geometry": true,
+      "same_hit": true,
+      "same_tab_focus": true,
+      "visible_text": "Export report",
+      "accessible_name": "Export report",
+      "same_accessible_name": true
+    },
+    "wrong_target": {
+      "same_pixels": true,
+      "same_geometry": true,
+      "same_hit": true,
+      "same_tab_focus": true,
+      "visible_text": "Export report",
+      "accessible_name": "Preview report",
+      "same_accessible_name": false
+    },
+    "hidden_reference": {
+      "same_pixels": true,
+      "same_geometry": true,
+      "same_hit": true,
+      "same_tab_focus": true,
+      "visible_text": "Export report",
+      "accessible_name": "Archive report",
+      "same_accessible_name": false
+    },
+    "missing_reference": {
+      "same_pixels": true,
+      "same_geometry": true,
+      "same_hit": true,
+      "same_tab_focus": true,
+      "visible_text": "Export report",
+      "accessible_name": "Export report",
+      "same_accessible_name": true
+    },
+    "duplicate_first": {
+      "same_pixels": true,
+      "same_geometry": true,
+      "same_hit": true,
+      "same_tab_focus": true,
+      "visible_text": "Export report",
+      "accessible_name": "Archive report",
+      "same_accessible_name": false
+    }
+  }
+}
