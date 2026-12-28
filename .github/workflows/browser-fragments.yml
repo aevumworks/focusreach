@@ -106,6 +106,8 @@ jobs:
           (cd "$root"; npm pack pdfjs-dist@5.4.624 --ignore-scripts --silent; echo "5c387457cd03cc2e7b9c9b1ed642e8148d1ba44c3b8e5b5b771526feb24b61b9  pdfjs-dist-5.4.624.tgz" | sha256sum -c -; tar -xzf pdfjs-dist-5.4.624.tgz package/build/pdf.mjs package/build/pdf.worker.mjs)
           python3 -B replay_pdfjs_window.py "$root/package/build" > observed-pdfjs-window-ci.json
           python3 -c 'import json; a=json.load(open("observed-pdfjs-window-ci.json")); b=json.load(open("observed-pdfjs-window.json")); assert a["verified"]==b["verified"] and a["pdf_sha256"]==b["pdf_sha256"]'
+          python3 -B replay_pdfjs_reader.py "$root/package/build" > observed-pdfjs-reader-ci.json
+          python3 -c 'import json; a=json.load(open("observed-pdfjs-reader-ci.json")); b=json.load(open("observed-pdfjs-reader.json")); assert a["verified"]==b["verified"]'
       - name: Verify three independent action receipts in one offline workflow
         run: |
           python3 -m pip install openai==3.76.1 httpx2==2.18.2 pydantic==2.13.4 jsonschema==4.26.0

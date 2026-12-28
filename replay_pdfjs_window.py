@@ -32,9 +32,9 @@ def fixture_pdf():
     return bytes(out)
 
 @contextmanager
-def server(build):
+def server(build,html="pdfjs-window-fixture.html"):
     pdf=fixture_pdf()
-    routes={"/":((ROOT/"pdfjs-window-fixture.html").read_bytes(),"text/html; charset=utf-8"),
+    routes={"/":((ROOT/html).read_bytes(),"text/html; charset=utf-8"),
             "/fixture.pdf":(pdf,"application/pdf")}
     for name,digest in BUILD_PINS.items():
         data=(build/name).read_bytes()

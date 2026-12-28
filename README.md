@@ -992,3 +992,30 @@ python -B -m unittest test_pdfjs_window
 
 No user PDF, external viewer, account or provider API is accessed.
 [Observed PDF.js raster controls](observed-pdfjs-window.json).
+
+### Continuous reader integrated prototype with real PDF.js pages
+
+The [local fixture](pdfjs-reader-fixture.html) combines the page-anchor and
+generation fence ideas with the same 100-page original PDF and actual
+PDF.js worker. The scroll container uses page-sized slots; a single render
+pump coalesces changes, cancels the previous task and publishes only
+the current generation. A toolbar has previous/next and zoom controls,
+and ordinary wheel scrolling updates the displayed page. It is an
+experimental reader, not a production PDF editor or Linger patch.
+
+Six native interaction stages verify page identity at the actual
+viewport hit, quarter-page anchor across zoom/resize, next-page
+navigation, rapid jump (a real interrupted render), and actual browser
+wheel navigation. Each settled canvas has the expected sampled RGB,
+bitmap dimensions, and exact visible+overscan membership. The prototype
+keeps at most six mounted canvases and one in-flight scratch render in
+these cases. This does not measure PDF.js worker memory, arbitrary
+document support, or frame rate. It intentionally loads page metadata
+for the 100-page fixture and bounds only the raster window.
+
+Using the same pinned PDF.js build files as above:
+```sh
+python -B replay_pdfjs_reader.py package/build
+python -B -m unittest test_pdfjs_reader
+```
+See [recorded interactions](observed-pdfjs-reader.json).

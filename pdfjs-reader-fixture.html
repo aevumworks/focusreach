@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><title>Local continuous PDF reader prototype</title>
+<style>
+body{margin:0;background:#303944;font:14px system-ui;color:white}
+header{padding:12px;display:flex;align-items:center;gap:10px}
+button{padding:5px 12px}
+#reader{height:500px;width:760px;overflow:auto;overflow-anchor:none}
+#stack{width:max-content;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.slot{position:relative;flex:none;background:#eee;color:#111}
+.slot canvas{width:100%;height:100%;display:block}
+</style>
+<header><button id="previous">Previous</button><button id="next">Next</button>
+<button id="smaller">−</button><button id="larger">+</button><output id="position" aria-live="polite"></output></header>
+<div id="reader" tabindex="0" aria-label="Synthetic PDF pages"><div id="stack"></div></div>
+<script type="module">
+import * as pdfjs from "/pdf.mjs";
+pdfjs.GlobalWorkerOptions.workerSrc="/pdf.worker.mjs";
+const doc=await pdfjs.getDocument({data:new Uint8Array(await(await fetch("/fixture.pdf")).arrayBuffer())}).promise;
+const reader=document.getElementById("reader"),stack=document.getElementById("stack"),position=document.getElementById("position");
+const meta=[];for(let n=1;n<=doc.numPages;n++){const page=await doc.getPage(n);const v=page.getViewport({scale:1});
+ const slot=document.createElement("div");slot.className="slot";slot.dataset.page=n;slot.setAttribute("aria-label","Page "+n);
+ stack.append(slot);meta.push({n,page,slot,w:v.width,h:v.height});
+}
+let scale=3,generation=0,desired=[],key="",pump=null,activeTask=null,error=null,peakMounted=0,maxScratch=0,scratch=0,cancelled=0;
+function layout(){for(const m of meta){m.slot.style.width=m.w*scale+"px";m.slot.style.height=m.h*scale+"px";}}
+function line(){return reader.getBoundingClientRect().top+reader.clientHeight/2;}
+function centerAnchor(){
+ const y=line(),m=meta.find(m=>{const r=m.slot.getBoundingClientRect();return y>=r.top&&y<r.bottom});
+ if(!m)return null;const r=m.slot.getBoundingClientRect();return {n:m.n,fraction:(y-r.top)/r.height};
+}
+function put(anchor){
+ const r=meta[anchor.n-1].slot.getBoundingClientRect(),at=reader.scrollTop+r.top+anchor.fraction*r.height-line();
+ const cap=reader.scrollHeight-reader.clientHeight;reader.scrollTop=Math.max(0,Math.min(cap,at));return at<0||at>cap;
+}
+function visible(){
+ const top=reader.getBoundingClientRect().top,bottom=top+reader.clientHeight;
+ return meta.filter(m=>{const r=m.slot.getBoundingClientRect();return r.bottom>top&&r.top<bottom}).map(m=>m.n);
+}
+function windowFor(visible){return [...new Set(visible.flatMap(n=>[n-1,n,n+1]).filter(n=>n>=1&&n<=meta.length))].sort((a,b)=>a-b);}
+function mounted(){return Array.from(stack.querySelectorAll("canvas"));}
+function update(){
+ if(error)throw error;
+ const anchor=centerAnchor();position.value=(anchor?anchor.n:"—")+" / "+meta.length+" · "+Math.round(scale*100)+"%";
+ const want=windowFor(visible()),nextKey=scale+":"+want.join(",");
+ if(key===nextKey)return;
+ key=nextKey;generation++;desired=want;
+ if(activeTask)activeTask.cancel();
+ for(const c of mounted())if(!want.includes(Number(c.parentElement.dataset.page))||Number(c.dataset.scale)!==scale)c.remove();
+ if(!pump)pump=drain().catch(e=>{error=e;}).finally(()=>{pump=null;});
+}
+async function drain(){
+ let completed=-1;
+ while(completed!==generation){
+  const ticket=generation,currentScale=scale,pages=[...desired];
+  for(const n of pages){
+   if(ticket!==generation)break;
+   const m=meta[n-1];
+   if(m.slot.querySelector("canvas"))continue;
+   const v=m.page.getViewport({scale:currentScale}),c=document.createElement("canvas");
+   c.width=Math.ceil(v.width);c.height=Math.ceil(v.height);scratch++;maxScratch=Math.max(maxScratch,scratch);
+   const task=m.page.render({canvasContext:c.getContext("2d"),viewport:v});activeTask=task;
+   try{await task.promise;}catch(e){if(e.name!=="RenderingCancelledException")throw e;cancelled++;}
+   finally{activeTask=null;scratch--;}
+   if(ticket!==generation)continue;
+   c.dataset.scale=currentScale;m.slot.replaceChildren(c);
+   peakMounted=Math.max(peakMounted,mounted().length);
+  }
+  completed=ticket;
+ }
+}
+function jump(n){put({n:Math.max(1,Math.min(meta.length,n)),fraction:.25});update();}
+function zoom(value){const anchor=centerAnchor();scale=Math.max(1,Math.min(5,value));layout();if(anchor)put(anchor);update();}
+function resize(value){const anchor=centerAnchor();reader.style.height=value+"px";if(anchor)put(anchor);update();}
+reader.addEventListener("scroll",update,{passive:true});
+document.getElementById("previous").onclick=()=>jump((centerAnchor()?.n||1)-1);
+document.getElementById("next").onclick=()=>jump((centerAnchor()?.n||1)+1);
+document.getElementById("smaller").onclick=()=>zoom(scale-1);
+document.getElementById("larger").onclick=()=>zoom(scale+1);
+async function settle(){
+ for(let i=0;i<30;i++){
+  if(pump)await pump;
+  await new Promise(r=>requestAnimationFrame(r));update();
+  if(!pump){if(error)throw error;return;}
+ }
+ throw Error("reader did not settle");
+}
+function snapshot(){
+ const anchor=centerAnchor(),pages=mounted().map(c=>{const n=Number(c.parentElement.dataset.page);
+  return {page:n,width:c.width,height:c.height,rgb:Array.from(c.getContext("2d").getImageData(Math.floor(c.width/2),Math.floor(c.height/2),1,1).data).slice(0,3)};});
+ const hit=document.elementFromPoint(reader.getBoundingClientRect().left+10,line())?.closest(".slot");
+ return {page:anchor?.n??null,hitPage:hit?Number(hit.dataset.page):null,fraction:anchor?.fraction??null,scale,toolbar:position.value,visible:visible(),pages,peakMounted,maxScratch,cancelled};
+}
+layout();jump(20);
+window.readerSnapshot=async()=>{await settle();return snapshot();};
+window.runReader=async()=>{
+ await settle();const initial=snapshot();
+ document.getElementById("larger").click();await settle();const zoomed=snapshot();
+ resize(750);await settle();const resized=snapshot();
+ document.getElementById("next").click();await settle();const next=snapshot();
+ jump(50);jump(80);await settle();const rapid=snapshot();
+ return {version:pdfjs.version,total:doc.numPages,initial,zoomed,resized,next,rapid};
+};
+</script>
