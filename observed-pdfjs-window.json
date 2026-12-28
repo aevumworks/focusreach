@@ -1,0 +1,167 @@
+{
+  "chrome": "143.0.7499.0",
+  "pdf_sha256": "e8a2d26ecd64bbc0afa4c46ba490bbcee29b75b95b5f9f7ce821a52a426a9246",
+  "verified": {
+    "rows": {
+      "page_blind": {
+        "claimedPage": 1,
+        "committed": true,
+        "height": 160,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "staleCommitted": true,
+        "width": 120
+      },
+      "page_guarded": {
+        "claimedPage": 2,
+        "committed": true,
+        "height": 120,
+        "rgb": [
+          0,
+          0,
+          255
+        ],
+        "staleCommitted": false,
+        "width": 160
+      },
+      "zoom_blind": {
+        "claimedPage": 1,
+        "committed": true,
+        "height": 160,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "staleCommitted": true,
+        "width": 120
+      },
+      "zoom_guarded": {
+        "claimedPage": 1,
+        "committed": true,
+        "height": 320,
+        "rgb": [
+          255,
+          0,
+          0
+        ],
+        "staleCommitted": false,
+        "width": 240
+      }
+    },
+    "version": "5.4.624",
+    "window": {
+      "after": [
+        {
+          "height": 120,
+          "page": 88,
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "width": 160
+        },
+        {
+          "height": 160,
+          "page": 89,
+          "rgb": [
+            255,
+            0,
+            0
+          ],
+          "width": 120
+        },
+        {
+          "height": 120,
+          "page": 90,
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "width": 160
+        },
+        {
+          "height": 160,
+          "page": 91,
+          "rgb": [
+            255,
+            0,
+            0
+          ],
+          "width": 120
+        },
+        {
+          "height": 120,
+          "page": 92,
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "width": 160
+        }
+      ],
+      "afterMounted": 5,
+      "before": 5,
+      "documentPages": 100,
+      "peakMounted": 5,
+      "rendered": [
+        {
+          "height": 120,
+          "page": 48,
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "width": 160
+        },
+        {
+          "height": 160,
+          "page": 49,
+          "rgb": [
+            255,
+            0,
+            0
+          ],
+          "width": 120
+        },
+        {
+          "height": 120,
+          "page": 50,
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "width": 160
+        },
+        {
+          "height": 160,
+          "page": 51,
+          "rgb": [
+            255,
+            0,
+            0
+          ],
+          "width": 120
+        },
+        {
+          "height": 120,
+          "page": 52,
+          "rgb": [
+            0,
+            0,
+            255
+          ],
+          "width": 160
+        }
+      ]
+    }
+  }
+}

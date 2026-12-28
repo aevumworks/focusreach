@@ -955,3 +955,40 @@ geometry and mounting prototype. It does not render PDF.js pages,
 measure actual PDF raster memory, implement a whole reader or patch
 Linger. Gaps without a page are unqualified rather than assigned an
 arbitrary page. [Measured native observations](observed-reader-anchor.json).
+
+### Actual PDF.js raster completion is not current page/zoom ownership
+
+The earlier page-slot geometry fixture is independent of PDF rendering.
+This new experiment runs **actual PDF.js 5.4.624** and its worker in a
+local Chromium page, rendering an original deterministic 100-page PDF
+with alternating solid red/blue pages and two aspect ratios. It delays
+only publication of a completed old raster, not PDF.js's internal
+scheduler; no claim about a PDF.js defect or production Linger race.
+
+| Control | Blind late publication | Generation-checked publication |
+|---|---|---|
+| Current page 2, old page 1 completes publication late | red page 1, 120×160 | blue page 2, 160×120 |
+| Current page 1 at 2× zoom, old 1× publication late | red, 120×160 | red, 240×320 |
+
+The final canvas center RGB and dimensions are read from actual rendered
+pixels, independently of its claimed page label. The second experiment
+replaces a five-page render window (48–52 → 88–92); all ten real page
+rasters have expected colors/dimensions and five peak mounted canvases
+out of 100 pages. This is mounted DOM count, not total PDF.js/worker
+memory or cancellation performance. A host integration must bind
+publication to a generation and the requested page/scale, not infer
+ownership from a finished render task.
+
+Native replay requires local Chrome/ChromeDriver and Selenium, or
+Playwright with a chosen Chromium executable. Fetch the pinned public
+npm archive and verify its SHA-256 (script also checks both build files):
+```sh
+npm pack pdfjs-dist@5.4.624 --ignore-scripts
+echo "5c387457cd03cc2e7b9c9b1ed642e8148d1ba44c3b8e5b5b771526feb24b61b9  pdfjs-dist-5.4.624.tgz" | sha256sum -c -
+tar -xzf pdfjs-dist-5.4.624.tgz package/build/pdf.mjs package/build/pdf.worker.mjs
+python -B replay_pdfjs_window.py package/build
+python -B -m unittest test_pdfjs_window
+```
+
+No user PDF, external viewer, account or provider API is accessed.
+[Observed PDF.js raster controls](observed-pdfjs-window.json).

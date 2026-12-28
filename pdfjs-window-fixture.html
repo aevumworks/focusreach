@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Fictional PDF generation fence</title>
+<div id="mount"></div>
+<script type="module">
+import * as pdfjs from '/pdf.mjs';
+pdfjs.GlobalWorkerOptions.workerSrc='/pdf.worker.mjs';
+const doc=await pdfjs.getDocument({data:new Uint8Array(await (await fetch('/fixture.pdf')).arrayBuffer())}).promise;
+const mount=document.getElementById('mount');
+let generation=0;
+async function raster(n,scale){
+ const page=await doc.getPage(n);
+ const viewport=page.getViewport({scale});
+ const c=document.createElement('canvas');
+ c.width=Math.ceil(viewport.width);c.height=Math.ceil(viewport.height);
+ await page.render({canvasContext:c.getContext('2d'),viewport}).promise;
+ return c;
+}
+function capture(canvas){
+ return {width:canvas.width,height:canvas.height,
+ rgb:Array.from(canvas.getContext('2d').getImageData(Math.floor(canvas.width/2),Math.floor(canvas.height/2),1,1).data).slice(0,3)};
+}
+function commit(slot,raster,n,ticket,guard){
+ if(guard&&ticket!==generation)return false;
+ slot.width=raster.width;slot.height=raster.height;
+ slot.getContext('2d').drawImage(raster,0,0);
+ slot.dataset.page=String(n);return true;
+}
+async function race(kind,guard){
+ mount.replaceChildren();const slot=document.createElement('canvas');mount.append(slot);
+ generation=0;const oldTicket=++generation;
+ const old=await raster(1,1); // real old raster; delay only its publication.
+ const newTicket=++generation;
+ const target=kind==='page'?2:1, zoom=kind==='page'?1:2;
+ const current=await raster(target,zoom);
+ const committed=commit(slot,current,target,newTicket,guard);
+ const staleCommitted=commit(slot,old,1,oldTicket,guard);
+ return {committed,staleCommitted,claimedPage:Number(slot.dataset.page),...capture(slot)};
+}
+async function windowTrial(){
+ mount.replaceChildren();let rendered=[],peakMounted=0;
+ for(const page of [48,49,50,51,52]){
+  const c=await raster(page,1);c.dataset.page=String(page);mount.append(c);peakMounted=Math.max(peakMounted,mount.children.length);rendered.push({page,...capture(c)});
+ }
+ const before=mount.children.length;
+ mount.replaceChildren();
+ for(const page of [88,89,90,91,92]){
+  const c=await raster(page,1);c.dataset.page=String(page);mount.append(c);peakMounted=Math.max(peakMounted,mount.children.length);
+ }
+ const after=Array.from(mount.children,c=>({page:Number(c.dataset.page),...capture(c)}));
+ return {documentPages:doc.numPages,before,rendered,peakMounted,afterMounted:mount.children.length,after};
+}
+window.runFixture=async()=>{
+ const rows={};
+ for(const kind of ['page','zoom'])for(const guard of [false,true])rows[kind+(guard?'_guarded':'_blind')]=await race(kind,guard);
+ return {version:pdfjs.version,rows,window:await windowTrial()};
+};
+</script>
