@@ -1,0 +1,173 @@
+{
+  "chrome": "143.0.7499.0",
+  "verified": {
+    "native": {
+      "counter": 1,
+      "submissions": 1,
+      "observed": null,
+      "controls": [
+        "Demo",
+        "draft"
+      ],
+      "requests": [
+        [
+          [
+            "title",
+            "Demo"
+          ],
+          [
+            "intent",
+            "draft"
+          ],
+          [
+            "sample",
+            "1"
+          ]
+        ]
+      ]
+    },
+    "passive": {
+      "counter": 1,
+      "submissions": 1,
+      "observed": [
+        [
+          "title",
+          "Demo"
+        ],
+        [
+          "intent",
+          "draft"
+        ]
+      ],
+      "controls": [
+        "Demo",
+        "draft"
+      ],
+      "requests": [
+        [
+          [
+            "title",
+            "Demo"
+          ],
+          [
+            "intent",
+            "draft"
+          ],
+          [
+            "sample",
+            "1"
+          ]
+        ]
+      ]
+    },
+    "preflight": {
+      "counter": 2,
+      "submissions": 1,
+      "observed": [
+        [
+          "title",
+          "Demo"
+        ],
+        [
+          "intent",
+          "draft"
+        ],
+        [
+          "sample",
+          "1"
+        ]
+      ],
+      "controls": [
+        "Demo",
+        "draft"
+      ],
+      "requests": [
+        [
+          [
+            "title",
+            "Demo"
+          ],
+          [
+            "intent",
+            "draft"
+          ],
+          [
+            "sample",
+            "2"
+          ]
+        ]
+      ]
+    },
+    "submit_listener": {
+      "counter": 2,
+      "submissions": 1,
+      "observed": [
+        [
+          "title",
+          "Demo"
+        ],
+        [
+          "intent",
+          "draft"
+        ],
+        [
+          "sample",
+          "1"
+        ]
+      ],
+      "controls": [
+        "Demo",
+        "draft"
+      ],
+      "requests": [
+        [
+          [
+            "title",
+            "Demo"
+          ],
+          [
+            "intent",
+            "draft"
+          ],
+          [
+            "sample",
+            "2"
+          ]
+        ]
+      ]
+    },
+    "constructor_only": {
+      "counter": 1,
+      "submissions": 0,
+      "observed": [
+        [
+          "title",
+          "Demo"
+        ],
+        [
+          "intent",
+          "draft"
+        ],
+        [
+          "sample",
+          "1"
+        ]
+      ],
+      "controls": [
+        "Demo",
+        "draft"
+      ],
+      "requests": []
+    },
+    "cancel": {
+      "counter": 0,
+      "submissions": 1,
+      "observed": null,
+      "controls": [
+        "Demo",
+        "draft"
+      ],
+      "requests": []
+    }
+  }
+}

@@ -887,3 +887,34 @@ receiver is a closed loopback SQLite database. All six expected responses are HT
 only the exact committed effect should pass. Rollback, JavaScript Number rounding of
 a large identifier, wrong target, duplicate commit and unexpected Preview are controls.
 This is a fictional integration fixture, not a live model or a real dispatch capability.
+
+### A FormData preview may change native submission
+
+A separate [native Chromium loopback fixture](observed-formdata-preflight.json)
+keeps the visible title, button and gesture fixed. Its fictional
+`formdata` listener appends a sequence field. Both the constructor and
+native submission construct an entry list, as specified in the
+[HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list).
+
+| Observation before submission | Events | HTTP requests | Receiver sample |
+|---|---:|---:|---|
+| None | 1 | 1 | 1 |
+| Passive DOM fields | 1 | 1 | 1 |
+| FormData constructor | 2 | 1 | 2 |
+| Constructor in uncancelled submit listener | 2 | 1 | 2 |
+| Constructor only | 1 | 0 | absent |
+| Cancelled submit, no constructor | 0 | 0 | absent |
+
+The preflight projection itself matches the independently chosen sample=1
+contract, but the actual receiver payload does not. Apply the existing
+ordered-pair receipt to independently observed receiver fields, not a
+second entry-list construction. This is a stateful fictional page,
+not a claim that observing arbitrary sites changes their submissions;
+it makes no real dispatch, network retry, or business-effect guarantee.
+
+```sh
+python -B -m unittest test_formdata_preflight
+python -B replay_formdata_preflight.py
+# Or a local Chromium with Playwright installed:
+python -B replay_formdata_preflight.py --playwright-chromium /path/to/chromium
+```

@@ -55,6 +55,11 @@ jobs:
           python3 -B replay_form_payload.py > observed-payload-ci.json
           cat observed-payload-ci.json
           python3 -c 'import json; a=json.load(open("observed-payload-ci.json")); b=json.load(open("observed-form-payload.json")); assert a["verified"]==b["verified"]'
+      - name: Observe FormData construction separately from native submission
+        run: |
+          python3 -B replay_formdata_preflight.py > observed-formdata-ci.json
+          cat observed-formdata-ci.json
+          python3 -c 'import json; a=json.load(open("observed-formdata-ci.json")); b=json.load(open("observed-formdata-preflight.json")); assert a["verified"]==b["verified"]'
       - name: Observe native modal dialog inert boundary
         run: python3 -B replay_dialog_inert.py
       - name: Observe identical geometry with distinct native accessible names
