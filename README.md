@@ -918,3 +918,40 @@ python -B replay_formdata_preflight.py
 # Or a local Chromium with Playwright installed:
 python -B replay_formdata_preflight.py --playwright-chromium /path/to/chromium
 ```
+
+### Preserve reading anchors across continuous page zoom and resize
+
+Motivated by [Linger #2025](https://github.com/simplexai-labs/linger/issues/2025),
+a bounded native browser fixture uses 100 fictional variable-height page
+slots. It compares restoring the old scrollTop against capturing the
+page ID and fractional position under a fixed viewport reading line,
+then restoring that position after relayout. The marker and actual
+element hit are measured independently of the restore calculation.
+
+| Native Chromium 143 control | Old pixel offset error | Page-anchor error |
+|---|---:|---:|
+| Zoom in | 9,187.5 CSS px | 0.5 px |
+| Zoom out | 13,781.75 CSS px | 0.75 px |
+| Viewport resize | 175 px | 0 px |
+
+The top and bottom boundary controls explicitly report clamping when
+the marker cannot be centered, not successful restoration. In all ten
+cases every visible slot has a canvas and the exact active page window
+equals visible pages plus one-page overscan, with at most six tiny
+placeholder canvases mounted out of 100 slots. An independent receipt
+checks page identity, marker tolerance and exact visible/active roster;
+equal canvas count with a wrong page is rejected.
+
+```sh
+python -B -m unittest test_reader_anchor_receipt
+python -B replay_reader_anchor.py
+# or use local Playwright with a known Chromium binary:
+python -B replay_reader_anchor.py --playwright-chromium /path/to/chromium
+```
+
+Only the three normal page-anchor controls qualify; neither clamped
+case nor raw saved pixel offsets qualify. This is a fictional page-slot
+geometry and mounting prototype. It does not render PDF.js pages,
+measure actual PDF raster memory, implement a whole reader or patch
+Linger. Gaps without a page are unqualified rather than assigned an
+arbitrary page. [Measured native observations](observed-reader-anchor.json).

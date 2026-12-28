@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8"><title>Independent page-slot reading anchor</title>
+<style>
+body{margin:0;background:#ddd}
+#reader{width:760px;height:500px;overflow:auto;overflow-anchor:none;position:relative}
+#stack{display:flex;flex-direction:column;gap:18px;align-items:flex-start;padding:0;width:max-content}
+.slot{position:relative;background:white;flex:none;overflow:hidden}
+.marker{position:absolute;inset-inline:0;height:0;border-top:1px solid #263b75;z-index:1;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+</style>
+<div id="reader"><div id="stack"></div></div>
+<script>
+const reader=document.getElementById('reader'),stack=document.getElementById('stack');
+const slots=Array.from({length:100},(_,id)=>{
+ const el=document.createElement('div');el.className='slot';el.dataset.page=String(id);
+ const marker=document.createElement('div');marker.className='marker';marker.style.top='25%';
+ el.append(marker);stack.append(el);return el;
+});
+const h=id=>[900,1100,700][id%3];
+function layout(zoom,viewport){
+ reader.style.height=viewport+'px';
+ slots.forEach((el,i)=>{el.style.height=h(i)*zoom+'px';el.style.width=600*zoom+'px'});
+}
+function line(){let r=reader.getBoundingClientRect();return r.top+reader.clientHeight/2}
+function setMarker(id){
+ const m=slots[id].firstElementChild.getBoundingClientRect();
+ reader.scrollTop+=m.top-line();
+}
+function capture(){
+ const y=line(); const slot=slots.find(el=>{const r=el.getBoundingClientRect();return y>=r.top&&y<r.bottom});
+ if(!slot)return null;
+ const r=slot.getBoundingClientRect();
+ return {id:Number(slot.dataset.page),fraction:(y-r.top)/r.height};
+}
+function restore(anchor){
+ const r=slots[anchor.id].getBoundingClientRect();
+ const desired=reader.scrollTop+r.top+anchor.fraction*r.height-line();
+ const cap=reader.scrollHeight-reader.clientHeight;
+ reader.scrollTop=Math.max(0,Math.min(cap,desired));
+ return desired<0||desired>cap;
+}
+function virtualize(){
+ const r=reader.getBoundingClientRect();
+ const visible=slots.map((el,id)=>[el.getBoundingClientRect(),id]).filter(([b])=>b.bottom>r.top&&b.top<r.top+reader.clientHeight).map(([,id])=>id);
+ const active=new Set(visible.flatMap(id=>[id-1,id,id+1]).filter(id=>id>=0&&id<slots.length));
+ slots.forEach((el,id)=>{
+  const existing=el.querySelector('canvas');
+  if(active.has(id)&&!existing){const c=document.createElement('canvas');c.width=16;c.height=16;el.append(c);}
+  if(!active.has(id)&&existing)existing.remove();
+ });
+ return {visible,active:[...active].sort((a,b)=>a-b)};
+}
+function inspect(id){
+ const r=reader.getBoundingClientRect(),y=line(),marker=slots[id].firstElementChild.getBoundingClientRect();
+ const hit=document.elementFromPoint(r.left+10,y)?.closest('.slot');
+ const active=Array.from(document.querySelectorAll('.slot canvas'),el=>Number(el.parentElement.dataset.page));
+ // Independent actual DOM visibility and marker displacement, not restore's returned state.
+ const visible=slots.filter(el=>{const b=el.getBoundingClientRect();return b.bottom>r.top&&b.top<r.top+reader.clientHeight}).map(el=>Number(el.dataset.page));
+ return {page_at_line:hit?Number(hit.dataset.page):null,marker_error_px:Math.round(Math.abs(marker.top-y)*100)/100,
+         canvas_count:active.length,visible_count:visible.length,active_pages:active,visible_pages:visible,all_visible_mounted:visible.every(id=>active.includes(id)),
+         bounded:active.length<=visible.length+2};
+}
+function trial(id,zoom,viewport,nextZoom,nextViewport,method){
+ layout(zoom,viewport);reader.scrollTop=0;setMarker(id);
+ const anchor=capture();
+ if(!anchor||anchor.id!==id)throw new Error('initial reading anchor missing');
+ const old=reader.scrollTop;
+ layout(nextZoom,nextViewport);
+ let clamped=false;
+ if(method==='pixel')reader.scrollTop=old;
+ else clamped=restore(anchor);
+ virtualize();
+ return {clamped,...inspect(id)};
+}
+</script>

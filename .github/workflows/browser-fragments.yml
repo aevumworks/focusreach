@@ -60,6 +60,11 @@ jobs:
           python3 -B replay_formdata_preflight.py > observed-formdata-ci.json
           cat observed-formdata-ci.json
           python3 -c 'import json; a=json.load(open("observed-formdata-ci.json")); b=json.load(open("observed-formdata-preflight.json")); assert a["verified"]==b["verified"]'
+      - name: Require continuous reading anchor and bounded page-slot replay
+        run: |
+          python3 -B replay_reader_anchor.py > observed-reader-anchor-ci.json
+          cat observed-reader-anchor-ci.json
+          python3 -c 'import json; a=json.load(open("observed-reader-anchor-ci.json")); b=json.load(open("observed-reader-anchor.json")); assert a["verified"]==b["verified"]'
       - name: Observe native modal dialog inert boundary
         run: python3 -B replay_dialog_inert.py
       - name: Observe identical geometry with distinct native accessible names
