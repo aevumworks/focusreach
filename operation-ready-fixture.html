@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Fictional operation readiness controls</title>
+<label>Record <input id="record" value="old"></label>
+<button id="apply">Apply</button>
+<script>
+const record = document.querySelector('#record'), button = document.querySelector('#apply');
+let clicks=[], events=[], mutations=0, seq=0;
+const observer = new MutationObserver(rows=>mutations+=rows.length);
+observer.observe(record,{attributes:true});
+button.addEventListener('click', event=>clicks.push({seq:++seq,record:record.value,trusted:event.isTrusted}));
+window.fixture = {
+  start(which) {
+    const emit=(generation,value) => {
+      record.value=value; // IDL property update, no value-attribute mutation.
+      events.push({seq:++seq,generation,record:value});
+      document.dispatchEvent(new CustomEvent('operation-ready',{detail:{generation}}));
+    };
+    if(which==='fast') setTimeout(()=>emit('current','R17'),30);
+    if(which==='slow') setTimeout(()=>emit('current','R17'),1300);
+    if(which==='silent') setTimeout(()=>record.value='R17',30);
+    if(which==='stale') {
+      setTimeout(()=>emit('prior','R71'),30);
+      setTimeout(()=>emit('current','R17'),1300);
+    }
+    if(which==='wrong') setTimeout(()=>emit('current','R71'),30);
+  },
+  waitReady(which) {
+    return new Promise(resolve=>{
+      let timer;
+      const stop = decision=> {
+        clearTimeout(timer);
+        document.removeEventListener('operation-ready',ready);
+        resolve(decision);
+      };
+      const ready=event=>{
+        if(event.detail?.generation!=='current') return;
+        if(record.value!=='R17') return stop('wrong_record');
+        stop('ready');
+      };
+      document.addEventListener('operation-ready',ready);
+      timer=setTimeout(()=>stop('deadline'),2000);
+      this.start(which);
+    });
+  },
+  read() {return {clicks,events,mutations,value:record.value,attribute:record.getAttribute('value')}}
+};
+</script>

@@ -1,0 +1,40 @@
+name: Native scoped operation readiness
+on:
+  push:
+    paths:
+      - '.github/workflows/operation-ready-native.yml'
+      - 'operation-ready-fixture.html'
+      - 'operation_ready_receipt.py'
+      - 'test_operation_ready_receipt.py'
+      - 'replay_operation_ready.py'
+  pull_request:
+    paths:
+      - '.github/workflows/operation-ready-native.yml'
+      - 'operation-ready-fixture.html'
+      - 'operation_ready_receipt.py'
+      - 'test_operation_ready_receipt.py'
+      - 'replay_operation_ready.py'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest test_operation_ready_receipt -v
+      - name: Replay real local browser actions
+        run: |
+          google-chrome --version
+          python -m pip install playwright==1.62.0
+          python -B replay_operation_ready.py --chrome "$(command -v google-chrome)" > observed-operation-ready.json
+          cat observed-operation-ready.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operation-ready-evidence
+          path: observed-operation-ready.json

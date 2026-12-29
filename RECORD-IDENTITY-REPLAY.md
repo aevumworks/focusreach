@@ -55,3 +55,7 @@ same-renderer pixel equality, computed accessibility names, keyed hit
 geometry, keyboard order and delivered fictional record IDs. Tests do not
 compare absolute pixel hashes between separate platforms or browser
 versions. Neither driver is pointed at a real site.
+
+If the record can change asynchronously, see the separate
+[operation-scoped readiness replay](OPERATION-READY-REPLAY.md) for
+generation and record observations preceding actual local clicks.
