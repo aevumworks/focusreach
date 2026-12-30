@@ -57,16 +57,39 @@ def receipt(before, after, spec):
         checked.append((name, box, lo, hi))
     if sum((b[2]-b[0])*(b[3]-b[1]) for _, b, _, _ in checked) > 2*MAX_PIXELS:
         raise ValueError("total probe area exceeds bound")
-    r, g, b = ImageChops.difference(before, after).split()
-    largest = ImageChops.lighter(ImageChops.lighter(r, g), b)
-    mask = largest.point([255 if x > delta else 0 for x in range(256)])
+    # Pillow's native channel buffers need not scale with the whole frame.
+    # Accumulate disjoint tile intersections so overlapping probes still
+    # count their own pixels independently, while the global count is exact.
+    tile_width=min(before.width,1024)
+    tile_height=max(1,262144//tile_width)
+    lookup=[255 if x > delta else 0 for x in range(256)]
+    totals=[0]*len(checked)
+    whole=0
+    for top in range(0,before.height,tile_height):
+        bottom=min(top+tile_height,before.height)
+        for left in range(0,before.width,tile_width):
+            right=min(left+tile_width,before.width)
+            tile=(left,top,right,bottom)
+            r,g,b=ImageChops.difference(before.crop(tile),after.crop(tile)).split()
+            largest=ImageChops.lighter(ImageChops.lighter(r,g),b)
+            mask=largest.point(lookup)
+            tile_count=mask.histogram()[255]
+            whole+=tile_count
+            for i,(_,box,_,_) in enumerate(checked):
+                x0=max(left,box[0]);y0=max(top,box[1])
+                x1=min(right,box[2]);y1=min(bottom,box[3])
+                if x0<x1 and y0<y1:
+                    if (x0,y0,x1,y1)==tile:
+                        totals[i]+=tile_count
+                    else:
+                        totals[i]+=mask.crop((x0-left,y0-top,x1-left,y1-top)).histogram()[255]
+            del r,g,b,largest,mask
     rows = []
-    for name, box, lo, hi in checked:
-        changed = mask.crop(box).histogram()[255]
+    for (name,_,lo,hi),changed in zip(checked,totals):
         rows.append({"id": name, "changed_pixels": changed,
                      "status": "match" if lo <= changed <= hi else "differs"})
     return {"matched": all(row["status"] == "match" for row in rows),
-            "whole_frame_changed_pixels": mask.histogram()[255], "probes": rows}
+            "whole_frame_changed_pixels": whole, "probes": rows}
 
 
 def main(argv=None):

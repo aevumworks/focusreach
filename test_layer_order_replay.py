@@ -31,6 +31,29 @@ class PixelProbeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             receipt(before, after, spec)
 
+    def test_multitile_probes_match_independent_sparse_pixels(self):
+        from PIL import Image
+        from random import Random
+        rng=Random(82)
+        before=Image.new("RGB",(1310,550),(10,20,30))
+        after=before.copy()
+        changed={}
+        for x,y in [(1023,255),(1024,255),(1023,256),(1024,256),(1309,549),
+                    *((rng.randrange(1310),rng.randrange(550)) for _ in range(1500))]:
+            value=rng.choice(((15,20,30),(10,26,30),(10,20,37),(0,20,30)))
+            after.putpixel((x,y),value)
+            changed[x,y]=max(abs(a-b) for a,b in zip(value,(10,20,30)))
+        boxes=[[0,0,1310,550],[1022,254,1026,258],[1010,240,1300,520],[1309,549,1310,550]]
+        for delta in (0,5,6,255):
+            expected={xy for xy,d in changed.items() if d>delta}
+            probes=[]
+            for i,(x0,y0,x1,y1) in enumerate(boxes):
+                n=sum(x0<=x<x1 and y0<=y<y1 for x,y in expected)
+                probes.append(dict(id=str(i),box=boxes[i],min_changed=n,max_changed=n))
+            result=receipt(before,after,dict(delta=delta,probes=probes))
+            self.assertTrue(result["matched"])
+            self.assertEqual(result["whole_frame_changed_pixels"],len(expected))
+
     def test_cli_and_nonopaque_unavailable(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as tmp:
