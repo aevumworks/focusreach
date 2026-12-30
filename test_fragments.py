@@ -88,6 +88,32 @@ class FragmentTests(unittest.TestCase):
                              "partially_covered" if expected["occluded_area"] else "geometrically_clear")
                     self.assertEqual(result["classification"], label)
 
+    def test_irrelevant_covers_partial_covers_and_empty_fragments(self):
+        from unittest.mock import patch
+        from reach import union_area
+        # 2 separated fragments, one fully clipped away. A huge cover
+        # intersects only the first fragment, and far-away covers never
+        # reach the remaining fragment bounding rectangle.
+        scene = {"viewport": [-100, -100, 100, 100],
+                 "clips": [[0, 0, 100, 100]],
+                 "fragments": [[-8, -8, -5, -5], [2, 3, 4, 5], [6, 3, 8, 5]],
+                 "occluders": [[-100, 0, 3, 100], [8, 0, 40, 100],
+                               [5, 3, 6, 5], [10, 10, 80, 80]]}
+        with patch("reach.union_area", wraps=union_area) as calls:
+            r = audit(scene)
+        self.assertEqual(r, {"classification":"partially_covered","target_area":17,
+                             "viewport_overlap_area":17,"clipped_area":8,
+                             "clip_loss_area":9,"occluded_area":2,"uncovered_area":6})
+        # Cover rectangle in the gap is retained, but remote/touch-only
+        # covers are excluded; the far-away empty fragment adds no bounds.
+        self.assertEqual(calls.call_args_list[-1].args[0],
+                         ((2,3,3,5),(5,3,6,5)))
+        with patch("reach.union_area", wraps=union_area) as calls:
+            r = audit({**scene, "clips":[[90,90,100,100]]})
+        self.assertEqual(r["classification"],"clipped_out")
+        self.assertEqual(r["occluded_area"],0)
+        self.assertEqual(calls.call_count,2)
+
     def test_randomized_exact_half_grid_oracle(self):
         rng = random.Random(517)
         def box():

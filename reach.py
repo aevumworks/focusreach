@@ -128,10 +128,19 @@ def audit(document):
         covers=[r for box in occluders if area(r:=intersection(clipped[0],box))]
         covered=union_area(covers)
         remaining=clipped_area-covered
-    else:
-        covers=tuple(r for box in occluders if area(r:=intersection(clip_region,box)))
+    elif clipped_area and occluders:
+        # Every nonempty clipped fragment lies in this bounding rectangle.
+        # Cover outside it cannot affect T minus O; removing that area
+        # from both union terms preserves the exact difference.
+        nonempty = [r for r in clipped if r != EMPTY]
+        bounds = (min(r[0] for r in nonempty), min(r[1] for r in nonempty),
+                  max(r[2] for r in nonempty), max(r[3] for r in nonempty))
+        covers=tuple(r for box in occluders if (r:=intersection(bounds,box)) != EMPTY)
         remaining=union_area(clipped+covers)-union_area(covers) if covers else clipped_area
         covered=clipped_area-remaining
+    else:
+        remaining=clipped_area
+        covered=Fraction(0)
     if not viewport_overlap:
         label="outside_viewport"
     elif not clipped_area:
