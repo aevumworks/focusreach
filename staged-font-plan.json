@@ -1,0 +1,8 @@
+{
+  "stages": [
+    {"stage":"cover","family":"ReceiptEarly","font":"early.ttf","max_bytes":900},
+    {"stage":"harbor","family":"ReceiptHarbor","font":"harbor.ttf","max_bytes":900},
+    {"stage":"story","family":"ReceiptStory","font":"story.ttf","max_bytes":900}
+  ],
+  "require_action": true
+}

@@ -4,10 +4,18 @@ on:
     paths:
       - '.github/workflows/staged-font-native.yml'
       - 'replay_staged_font.py'
+      - 'staged_font_receipt.py'
+      - 'staged-font-plan.json'
+      - 'test_staged_font_receipt.py'
+      - 'observed-staged-font.json'
   pull_request:
     paths:
       - '.github/workflows/staged-font-native.yml'
       - 'replay_staged_font.py'
+      - 'staged_font_receipt.py'
+      - 'staged-font-plan.json'
+      - 'test_staged_font_receipt.py'
+      - 'observed-staged-font.json'
 permissions:
   contents: read
 jobs:
@@ -21,13 +29,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -S -B -m unittest test_staged_font_receipt
       - run: python -m pip install playwright==1.62.0 fonttools==4.61.1
       - name: Replay synthetic DOM without a service
         run: |
           google-chrome --version
-          python -B replay_staged_font.py --chrome "$(command -v google-chrome)" > observed-staged-font.json
-          cat observed-staged-font.json
+          python -B replay_staged_font.py --chrome "$(command -v google-chrome)" > observed-staged-font-ci.json
+          cat observed-staged-font-ci.json
+          python -S -B -c "from staged_font_receipt import evaluate, read; p=read('staged-font-plan.json'); a=read('observed-staged-font-ci.json'); results=[evaluate(p,x)['matches'] for x in a['cases']]; assert results == [True,False,False,False,False,False], results"
       - uses: actions/upload-artifact@v4
         with:
           name: staged-font-evidence
-          path: observed-staged-font.json
+          path: observed-staged-font-ci.json

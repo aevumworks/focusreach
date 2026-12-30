@@ -1,0 +1,350 @@
+{
+  "browser": "159.0.8154.58",
+  "cases": [
+    {
+      "fonts": [
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptEarly",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "cover"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptHarbor",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "harbor"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "story"
+        }
+      ],
+      "harbor_action": true,
+      "mode": "good",
+      "passed": true,
+      "requests": [
+        {
+          "bytes": 860,
+          "font": "early.ttf",
+          "stage": "cover"
+        },
+        {
+          "bytes": 868,
+          "font": "harbor.ttf",
+          "stage": "harbor"
+        },
+        {
+          "bytes": 860,
+          "font": "story.ttf",
+          "stage": "story"
+        }
+      ]
+    },
+    {
+      "fonts": [
+        {
+          "check": true,
+          "expected_custom": false,
+          "faces": [
+            {
+              "familyName": "ReceiptHarbor",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "cover"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptHarbor",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "harbor"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "story"
+        }
+      ],
+      "harbor_action": true,
+      "mode": "late_character",
+      "passed": false,
+      "requests": [
+        {
+          "bytes": 904,
+          "font": "harbor.ttf",
+          "stage": "cover"
+        },
+        {
+          "bytes": 860,
+          "font": "story.ttf",
+          "stage": "story"
+        }
+      ]
+    },
+    {
+      "fonts": [
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptEarly",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "cover"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptHarbor",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "harbor"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "story"
+        }
+      ],
+      "harbor_action": true,
+      "mode": "eager",
+      "passed": false,
+      "requests": [
+        {
+          "bytes": 868,
+          "font": "harbor.ttf",
+          "stage": "cover"
+        },
+        {
+          "bytes": 860,
+          "font": "story.ttf",
+          "stage": "cover"
+        },
+        {
+          "bytes": 860,
+          "font": "early.ttf",
+          "stage": "cover"
+        }
+      ]
+    },
+    {
+      "fonts": [
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptEarly",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "cover"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptHarbor",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "harbor"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "story"
+        }
+      ],
+      "harbor_action": false,
+      "mode": "inert",
+      "passed": false,
+      "requests": [
+        {
+          "bytes": 860,
+          "font": "early.ttf",
+          "stage": "cover"
+        },
+        {
+          "bytes": 868,
+          "font": "harbor.ttf",
+          "stage": "harbor"
+        },
+        {
+          "bytes": 860,
+          "font": "story.ttf",
+          "stage": "story"
+        }
+      ]
+    },
+    {
+      "fonts": [
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptEarly",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "cover"
+        },
+        {
+          "check": true,
+          "expected_custom": false,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "harbor"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "story"
+        }
+      ],
+      "harbor_action": true,
+      "mode": "wrong_shard",
+      "passed": false,
+      "requests": [
+        {
+          "bytes": 860,
+          "font": "early.ttf",
+          "stage": "cover"
+        },
+        {
+          "bytes": 896,
+          "font": "story.ttf",
+          "stage": "harbor"
+        }
+      ]
+    },
+    {
+      "fonts": [
+        {
+          "check": true,
+          "expected_custom": false,
+          "faces": [
+            {
+              "familyName": "Liberation Sans",
+              "glyphCount": 1,
+              "isCustomFont": false
+            }
+          ],
+          "stage": "cover"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptHarbor",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "harbor"
+        },
+        {
+          "check": true,
+          "expected_custom": true,
+          "faces": [
+            {
+              "familyName": "ReceiptStory",
+              "glyphCount": 1,
+              "isCustomFont": true
+            }
+          ],
+          "stage": "story"
+        }
+      ],
+      "harbor_action": true,
+      "mode": "fallback_only",
+      "passed": false,
+      "requests": [
+        {
+          "bytes": 868,
+          "font": "harbor.ttf",
+          "stage": "harbor"
+        },
+        {
+          "bytes": 860,
+          "font": "story.ttf",
+          "stage": "story"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # FocusReach
 
+[Staged font and actionable-screen replay](STAGED-FONT-REPLAY.md): six native Chrome controls distinguish actual DOM font identity, per-stage font demand, and a successful first action.
+
 **A focused button can be inside the viewport and still entirely hidden.**
 
 FocusReach audits the geometric part of that problem with exact rectangles.
