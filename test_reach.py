@@ -8,7 +8,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-from reach import audit
+from reach import audit, union_area, _grid_scale, _union_sweep
 
 
 def cells(rect):
@@ -135,6 +135,27 @@ class ReachTests(unittest.TestCase):
                 labels.add(self.check_grid(doc)["classification"])
         self.assertEqual(labels, {"outside_viewport", "clipped_out", "fully_covered",
                                   "partially_covered", "geometrically_clear"})
+
+    def test_separate_integer_grids_and_large_denominator_fallback(self):
+        offset=2**54
+        boxes=[(Fraction(offset)+Fraction(l,3),Fraction(-7)+Fraction(t,5),
+                Fraction(offset)+Fraction(r,3),Fraction(-7)+Fraction(b,5))
+               for l,t,r,b in [(0,0,9,7),(3,2,10,10),(3,2,10,10)]]
+        expected=Fraction(len(cells([0,0,9,7]) | cells([3,2,10,10])),15)
+        self.assertEqual(_grid_scale(boxes,0),3)
+        self.assertEqual(_grid_scale(boxes,1),5)
+        self.assertEqual(union_area(boxes),expected)
+        self.assertEqual(_union_sweep(boxes,Fraction(0)),expected)
+        # Large coprime-denominator axes must use the exact rational path.
+        a=Fraction(1,5003);b=Fraction(1,5009)
+        wide=[(a,Fraction(0),Fraction(2),Fraction(1)),
+              (b,Fraction(0),Fraction(1),Fraction(2))]
+        self.assertIsNone(_grid_scale(wide,0))
+        self.assertEqual(union_area(wide),Fraction(2)-a+2*(1-b)-(1-a))
+        self.assertEqual(union_area(wide),_union_sweep(wide,Fraction(0)))
+        tall=[(t,l,bot,r) for l,t,r,bot in wide]
+        self.assertIsNone(_grid_scale(tall,1))
+        self.assertEqual(union_area(tall),union_area(wide))
 
     def test_cli_preserves_rational_area(self):
         doc = dict(target=[0, 0, "0.1", "0.3"], viewport=[0, 0, 1, 1])

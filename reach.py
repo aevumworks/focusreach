@@ -1,5 +1,6 @@
 """Exact rectangle-coverage diagnostics, not a general browser paint auditor."""
 from fractions import Fraction
+from math import gcd
 
 EMPTY=(Fraction(0),)*4
 
@@ -20,19 +21,46 @@ def intersection(a,b):
     l,t,r,bot=max(a[0],b[0]),max(a[1],b[1]),min(a[2],b[2]),min(a[3],b[3])
     return (l,t,r,bot) if l<r and t<bot else EMPTY
 
+_MAX_GRID_DENOMINATOR = 1 << 24
+
+def _grid_scale(boxes, axis):
+    # Use one bounded common denominator per axis; uncommon rational
+    # grids keep the original Fraction sweep rather than expanding an LCM.
+    scale = 1
+    for box in boxes:
+        for value in (box[axis], box[axis+2]):
+            denominator = value.denominator
+            scale = scale // gcd(scale, denominator) * denominator
+            if scale > _MAX_GRID_DENOMINATOR:
+                return None
+    return scale
+
 def union_area(rectangles):
-    # Sweep x events over coordinate-compressed y intervals. The covered
-    # length at each node is exact; multiplicity prevents double counting.
     boxes = [r for r in rectangles if r[0] < r[2] and r[1] < r[3]]
     if not boxes:
         return Fraction(0)
+    if len(boxes) == 1:
+        return Fraction(area(boxes[0]))
+    xscale = _grid_scale(boxes, 0)
+    yscale = _grid_scale(boxes, 1)
+    if xscale is not None and yscale is not None:
+        def scaled(value, scale):
+            return value.numerator * (scale // value.denominator)
+        integers = [(scaled(l, xscale), scaled(t, yscale),
+                     scaled(r, xscale), scaled(b, yscale)) for l,t,r,b in boxes]
+        return Fraction(_union_sweep(integers, 0), xscale * yscale)
+    return _union_sweep(boxes, Fraction(0))
+
+def _union_sweep(boxes, zero):
+    # Coordinate-compressed y interval sweep, with exact integer or rational
+    # lengths. Multiplicity prevents double counting.
     ys = sorted({y for r in boxes for y in (r[1], r[3])})
     index = {y: i for i, y in enumerate(ys)}
     events = sorted((x, sign, index[t], index[b])
                     for l, t, r, b in boxes for x, sign in ((l, 1), (r, -1)))
     n = len(ys) - 1
     counts = [0] * (4 * n)
-    lengths = [Fraction(0)] * (4 * n)
+    lengths = [zero] * (4 * n)
 
     def update(node, lo, hi, start, stop, sign):
         if start <= lo and hi <= stop:
@@ -46,11 +74,11 @@ def union_area(rectangles):
         if counts[node]:
             lengths[node] = ys[hi] - ys[lo]
         elif hi - lo == 1:
-            lengths[node] = Fraction(0)
+            lengths[node] = zero
         else:
             lengths[node] = lengths[node * 2] + lengths[node * 2 + 1]
 
-    total = Fraction(0)
+    total = zero
     previous = events[0][0]
     for x, sign, start, stop in events:
         total += (x - previous) * lengths[1]

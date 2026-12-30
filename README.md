@@ -1021,3 +1021,25 @@ python -B replay_pdfjs_reader.py package/build
 python -B -m unittest test_pdfjs_reader
 ```
 See [recorded interactions](observed-pdfjs-reader.json).
+
+### Exact integer grids for dense rectangle audits
+
+The coordinate-compressed sweep uses a bounded common denominator per
+axis where one exists. Scaling each coordinate to an integer preserves
+edge ordering and multiplicity; divide the final integer area by the
+product of the two scales. If an axis's LCM exceeds 2²⁴, the original
+exact Fraction sweep remains in use. No snapping, float conversion
+or CSS visibility assumption changes.
+
+```sh
+python -S -B benchmark_rational_grid.py
+```
+
+One direct previous/current source run on 24 invented dense scenes
+(256 fragments and 256 covers per scene, independent denominators
+3 and 5) returned identical full reports. The measured elapsed time
+was 2.538 to 0.663 seconds on Python 3.12.16. The optional replay
+compares the rational and grid paths with the same fixture, and the
+tests retain independent integer-cell and bitset oracles, large
+absolute offsets, and a large-denominator fallback case. Timings
+are local observations, not browser-measured render speed.
