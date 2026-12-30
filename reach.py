@@ -118,8 +118,9 @@ def audit(document):
         clip_region=intersection(clip_region,box)
     clipped=tuple(intersection(t,clip_region) for t in targets)
     target_area=union_area(targets)
-    viewport_overlap=union_area(in_view)
-    clipped_area=union_area(clipped)
+    viewport_overlap=target_area if in_view==targets else union_area(in_view)
+    clipped_area=(viewport_overlap if clipped==in_view else
+                  target_area if clipped==targets else union_area(clipped))
     # |T \ O| = |T union O| - |O|. No pairwise intersection expansion
     # or double-counting overlapping target fragments is needed.
     if len(clipped)==1:
@@ -129,7 +130,7 @@ def audit(document):
         remaining=clipped_area-covered
     else:
         covers=tuple(r for box in occluders if area(r:=intersection(clip_region,box)))
-        remaining=union_area(clipped+covers)-union_area(covers)
+        remaining=union_area(clipped+covers)-union_area(covers) if covers else clipped_area
         covered=clipped_area-remaining
     if not viewport_overlap:
         label="outside_viewport"

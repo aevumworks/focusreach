@@ -209,6 +209,21 @@ class FixtureInputTests(unittest.TestCase):
         self.assertIn("record 2:", result.stderr)
         self.assertEqual(result.stdout, "")
 
+    def test_identical_geometry_reuses_union_without_changing_stage_evidence(self):
+        from unittest.mock import patch
+        doc={"viewport":[0,0,20,20],"fragments":[[0,0,8,8],[4,4,12,12]]}
+        with patch("reach.union_area", wraps=union_area) as compute:
+            report=audit(doc)
+            self.assertEqual(compute.call_count,1)
+        self.assertEqual(report["target_area"],112)
+        self.assertEqual(report["viewport_overlap_area"],112)
+        self.assertEqual(report["clipped_area"],112)
+        self.assertEqual(report["uncovered_area"],112)
+        self.assertEqual(report["classification"],"geometrically_clear")
+        clipped=audit(dict(doc,clips=[[0,0,6,6]]))
+        self.assertEqual(clipped["clipped_area"],36)
+        self.assertEqual(clipped["uncovered_area"],36)
+
 
 if __name__ == "__main__":
     unittest.main()
