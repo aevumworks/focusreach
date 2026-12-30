@@ -1,0 +1,33 @@
+name: Native staged font and input readiness
+on:
+  push:
+    paths:
+      - '.github/workflows/staged-font-native.yml'
+      - 'replay_staged_font.py'
+  pull_request:
+    paths:
+      - '.github/workflows/staged-font-native.yml'
+      - 'replay_staged_font.py'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0 fonttools==4.61.1
+      - name: Replay synthetic DOM without a service
+        run: |
+          google-chrome --version
+          python -B replay_staged_font.py --chrome "$(command -v google-chrome)" > observed-staged-font.json
+          cat observed-staged-font.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staged-font-evidence
+          path: observed-staged-font.json
