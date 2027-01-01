@@ -1,0 +1,25 @@
+name: Native compact task disclosure layout
+on:
+  push:
+    paths: ['task_disclosure*.py','task-disclosure*.html','task-disclosure*.json','test_task_disclosure_receipt.py','TASK-DISCLOSURE-REPLAY.md','.github/workflows/task-disclosure-native.yml']
+  pull_request:
+    paths: ['task_disclosure*.py','task-disclosure*.html','task-disclosure*.json','test_task_disclosure_receipt.py','TASK-DISCLOSURE-REPLAY.md','.github/workflows/task-disclosure-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fsSL https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip -o /tmp/chrome.zip
+          unzip -q /tmp/chrome.zip -d /tmp/chrome
+          python task_disclosure_native.py /tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell > actual.json
+          python -S -B task_disclosure_receipt.py actual.json
+          python -S -B -m unittest test_task_disclosure_receipt

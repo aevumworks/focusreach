@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Task disclosure layout fixture</title>
+<style>
+*{box-sizing:border-box} body{font:16px/22px sans-serif;margin:0}.view{height:580px;overflow:auto;border:1px solid #bbb;margin:8px;width:360px}.bubble{width:85%;margin-left:auto;padding:8px;background:#eef2f5}.body{white-space:pre-wrap;overflow:hidden}.body.fold{max-height:110px}button{font:inherit;min-height:40px;display:block;background:white;border:1px solid #777;width:100%;margin:0}.head{position:sticky;top:0;z-index:1;background:white}.progress{height:400px;background:#d9ecd9;padding:8px}.hidden,[hidden]{display:none!important}
+</style>
+<pre id="result"></pre>
+<script>
+const rows=[];
+function run(width,lines,mode) {
+  const view=document.createElement('section');view.className='view';view.style.width=width+'px';
+  const bubble=document.createElement('section');bubble.className='bubble';
+  const body=document.createElement('div');body.className='body';body.id='body-'+width+'-'+lines+'-'+mode;
+  body.textContent=Array.from({length:lines},(_,i)=>'Invented requirement '+(i+1)+': check the listed sample.').join('\n');
+  const btn=document.createElement('button');btn.textContent='Task requirements';btn.setAttribute('aria-controls',body.id);
+  const progress=document.createElement('div');progress.className='progress';progress.textContent='Task output';
+  view.append(bubble,progress);document.body.append(view);
+  let expanded=false;
+  if(mode==='baseline') {
+    bubble.append(body,btn);if(body.scrollHeight<=110)btn.hidden=true;else body.classList.add('fold');
+  } else {btn.className='head';bubble.append(btn,body);body.classList.add('hidden');}
+  btn.setAttribute('aria-expanded','false');
+  btn.onclick=()=>{expanded=!expanded;btn.setAttribute('aria-expanded',String(expanded));if(mode==='baseline')body.classList.toggle('fold',!expanded);else body.classList.toggle('hidden',!expanded)};
+  const key=(node)=>Math.round(node.getBoundingClientRect().top-view.getBoundingClientRect().top);
+  const visible=()=>!btn.hidden && btn.getClientRects().length>0 && key(btn)>=0 && key(btn)+btn.offsetHeight<=view.clientHeight;
+  const initialProgress=key(progress),hasToggle=!btn.hidden;
+  let middleToggle=null,expandedHeight=null,afterCollapseProgress=null,aria=null;
+  if(hasToggle){btn.click();expandedHeight=body.scrollHeight;view.scrollTop=Math.min(Math.floor(body.scrollHeight/2),Math.max(0,body.scrollHeight-80));middleToggle=visible();btn.click();view.scrollTop=0;afterCollapseProgress=key(progress);aria=btn.getAttribute('aria-expanded');}
+  const r={width,lines,mode,initialProgress,hasToggle,middleToggle,expandedHeight,afterCollapseProgress,aria};view.remove();return r;
+}
+for(const width of [320,360,390,430])for(const lines of [1,8,40])for(const mode of ['baseline','compact'])rows.push(run(width,lines,mode));
+document.getElementById('result').textContent=JSON.stringify(rows);
+</script>
