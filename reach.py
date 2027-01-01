@@ -86,7 +86,7 @@ def _union_sweep(boxes, zero):
         previous = x
     return total
 
-def audit(document):
+def audit(document, *, with_fragments=False):
     if not isinstance(document,dict):
         raise ValueError("expected a JSON object")
     v=rect(document["viewport"])
@@ -151,14 +151,32 @@ def audit(document):
         label="partially_covered"
     else:
         label="geometrically_clear"
-    return dict(classification=label,target_area=target_area,viewport_overlap_area=viewport_overlap,
+    result=dict(classification=label,target_area=target_area,viewport_overlap_area=viewport_overlap,
                 clipped_area=clipped_area,clip_loss_area=viewport_overlap-clipped_area,
                 occluded_area=covered,uncovered_area=remaining)
+    if with_fragments:
+        rows=[]
+        for ordinal,(target,visible,clipped_fragment) in enumerate(zip(targets,in_view,clipped)):
+            if len(targets)==1:
+                row=dict(result)
+            else:
+                total=area(target);overlap=area(visible);clip=area(clipped_fragment)
+                cover=union_area(intersection(clipped_fragment,b) for b in occluders) if clip else Fraction(0)
+                remaining=clip-cover
+                state=("outside_viewport" if not overlap else "clipped_out" if not clip
+                       else "fully_covered" if not remaining else "partially_covered" if cover
+                       else "geometrically_clear")
+                row=dict(classification=state,target_area=total,viewport_overlap_area=overlap,
+                         clipped_area=clip,clip_loss_area=overlap-clip,
+                         occluded_area=cover,uncovered_area=remaining)
+            rows.append({"fragment_index":ordinal,**row})
+        result["fragment_diagnostics"]=rows
+    return result
 
-def audit_input(data):
+def audit_input(data, *, with_fragments=False):
     """Keep fixture labels and ordering, without mixing metadata into audit()."""
     def one(scene):
-        result = audit(scene)
+        result = audit(scene,with_fragments=with_fragments)
         if "id" in scene:
             result["id"] = scene["id"]
         return result
@@ -183,11 +201,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", nargs="?", default="-",
                         help="JSON object or array of scenes (default: stdin)")
+    parser.add_argument("--per-fragment",action="store_true",help="include separately measured fragment areas in input order (not additive)")
     args = parser.parse_args()
     try:
         text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8-sig")
         # Parse the decimal token itself, not its inexact binary float.
-        result = audit_input(json.loads(text, parse_float=str))
+        result = audit_input(json.loads(text, parse_float=str),with_fragments=args.per_fragment)
     except (OSError, ValueError, KeyError, TypeError, ZeroDivisionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, default=str, sort_keys=True, indent=2))

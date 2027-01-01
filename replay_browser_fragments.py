@@ -54,6 +54,16 @@ def main():
                     "fragments-one-covered", "fragments-none-covered"]
     assert [s["id"] for s in observed["scenes"]] == expected_ids
     result = [audit(scene) for scene in observed["scenes"]]
+    # New optional diagnostic is independently corroborated by the actual
+    # fixture fragment centers in these all-opaque, aligned-cover controls.
+    for index,hits in ((1,observed["hitsFull"]),(2,observed["hitsPartial"]),(3,observed["hitsClear"])):
+        detail=audit(observed["scenes"][index],with_fragments=True)
+        rows=detail.pop("fragment_diagnostics")
+        assert detail==result[index]
+        assert [row["fragment_index"] for row in rows]==list(range(len(hits)))
+        assert [row["classification"] for row in rows]==[
+            "geometrically_clear" if hit else "fully_covered" for hit in hits]
+
     areas = [Fraction(r["uncovered_area"]) for r in result]
     assert areas[0] > 0 and areas[1] == 0
     assert 0 < areas[2] < areas[3]

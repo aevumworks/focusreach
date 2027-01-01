@@ -13,6 +13,7 @@ hit-test point or call an in-viewport element visible.
 
 [![Eight fictional control scenarios, one all-matching and seven independent receipt differences; no tool invocations. The same results are available in the text table below.](action-chain-demo/evidence.svg)](#one-offline-workflow-with-three-independent-action-receipts)
 
+[Per-fragment geometry diagnostics](FRAGMENT-DIAGNOSTICS.md) identifies a completely covered line in a partly visible element without changing its union report.
 ## Try it in a minute
 
 Use Python 3.8+ (standard library only). Download and extract the repository
