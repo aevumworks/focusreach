@@ -30,6 +30,23 @@ def verify(raw):
     verified["wheel"]={"advanced":True,"scale":4,"window_exact":True,"pixels_exact":True,"serial_scratch":True}
     return verified
 
+# Keep the wheel origin inside a rendered page, not the scrollbar or the
+# viewport-dependent center of the scroll container. Never set scrollTop to
+# simulate the gesture: require a trusted wheel event and real scrolling.
+WHEEL_TARGET = """() => {
+  const reader = document.getElementById('reader');
+  const r = reader.getBoundingClientRect();
+  const x = r.left + 10, y = r.top + Math.min(reader.clientHeight / 2, 200);
+  if (!reader.contains(document.elementFromPoint(x,y))) throw Error('wheel target not visible');
+  window.readerWheelEvents = [];
+  reader.addEventListener('wheel', e => window.readerWheelEvents.push({
+    trusted:e.isTrusted, deltaY:e.deltaY
+  }), {passive:true});
+  return {x,y,before:reader.scrollTop};
+}"""
+WHEEL_ADVANCED = """(before) => document.getElementById('reader').scrollTop >= before + 500
+    && window.readerWheelEvents.some(e => e.trusted && e.deltaY > 0)"""
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("build",type=Path);p.add_argument("--playwright-chromium");a=p.parse_args()
     with server(a.build,"pdfjs-reader-fixture.html") as url:
@@ -40,9 +57,9 @@ def main():
                 try:
                     page=browser.new_page(viewport={"width":1000,"height":1000});page.goto(url);page.wait_for_function("typeof window.runReader==='function'")
                     raw=page.evaluate("window.runReader()");version=browser.version
-                    before=page.locator("#reader").evaluate("el=>el.scrollTop")
-                    page.locator("#reader").hover();page.mouse.wheel(0,700)
-                    page.wait_for_function("old=>document.getElementById('reader').scrollTop>=old+500",arg=before)
+                    target=page.evaluate(WHEEL_TARGET)
+                    page.mouse.move(target["x"],target["y"]);page.mouse.wheel(0,700)
+                    page.wait_for_function(WHEEL_ADVANCED,arg=target["before"])
                     raw["wheel"]=page.evaluate("window.readerSnapshot()")
                 finally:browser.close()
         else:
@@ -55,12 +72,10 @@ def main():
                 driver.get(url);WebDriverWait(driver,30).until(lambda d:d.execute_script("return typeof window.runReader==='function'"))
                 driver.set_script_timeout(30)
                 raw=driver.execute_async_script("const done=arguments[0];window.runReader().then(done,e=>done({error:String(e)}))");version=driver.capabilities["browserVersion"]
-                from selenium.webdriver.common.by import By
-                from selenium.webdriver.common.action_chains import ActionChains
-                from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
-                before=driver.execute_script("return document.getElementById('reader').scrollTop")
-                ActionChains(driver).scroll_from_origin(ScrollOrigin.from_element(driver.find_element(By.ID,"reader")),0,700).perform()
-                WebDriverWait(driver,10).until(lambda d:d.execute_script("return document.getElementById('reader').scrollTop")>=before+500)
+                target=driver.execute_script("return ("+WHEEL_TARGET+")()")
+                driver.execute_cdp_cmd("Input.dispatchMouseEvent",{"type":"mouseMoved","x":target["x"],"y":target["y"]})
+                driver.execute_cdp_cmd("Input.dispatchMouseEvent",{"type":"mouseWheel","x":target["x"],"y":target["y"],"deltaX":0,"deltaY":700})
+                WebDriverWait(driver,10).until(lambda d:d.execute_script("return ("+WHEEL_ADVANCED+")(arguments[0])",target["before"]))
                 raw["wheel"]=driver.execute_async_script("const done=arguments[0];window.readerSnapshot().then(done,e=>done({error:String(e)}))")
     print(json.dumps({"chrome":version,"observed":raw,"verified":verify(raw)},indent=2,sort_keys=True))
 if __name__=="__main__":main()
