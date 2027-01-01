@@ -55,6 +55,8 @@ part that was outside it.
 
 [Filter wrap receipt](FILTER-WRAP-RECEIPT.md): real browser layouts show why eliminating scroll width alone does not prove filter labels fit.
 
+[Scrub frame replay](SCRUB-FRAME-REPLAY.md): source-level controls preserve terminal gesture identity while coalescing intermediate moves.
+
 ## Counterexamples
 
 - Two 60 px² overlays overlap on a 100 px² target. Subtracting both areas

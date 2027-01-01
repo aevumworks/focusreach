@@ -1,0 +1,162 @@
+[
+  {
+    "moves": 1,
+    "movesPerFrame": 1,
+    "originalGeometryReads": 3,
+    "coalescedGeometryReads": 3,
+    "originalScrubs": 3,
+    "coalescedScrubs": 3,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1,
+    "movesPerFrame": 4,
+    "originalGeometryReads": 3,
+    "coalescedGeometryReads": 2,
+    "originalScrubs": 3,
+    "coalescedScrubs": 2,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1,
+    "movesPerFrame": 16,
+    "originalGeometryReads": 3,
+    "coalescedGeometryReads": 2,
+    "originalScrubs": 3,
+    "coalescedScrubs": 2,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1,
+    "movesPerFrame": 64,
+    "originalGeometryReads": 3,
+    "coalescedGeometryReads": 2,
+    "originalScrubs": 3,
+    "coalescedScrubs": 2,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 17,
+    "movesPerFrame": 1,
+    "originalGeometryReads": 19,
+    "coalescedGeometryReads": 19,
+    "originalScrubs": 19,
+    "coalescedScrubs": 19,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 17,
+    "movesPerFrame": 4,
+    "originalGeometryReads": 19,
+    "coalescedGeometryReads": 6,
+    "originalScrubs": 19,
+    "coalescedScrubs": 6,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 17,
+    "movesPerFrame": 16,
+    "originalGeometryReads": 19,
+    "coalescedGeometryReads": 3,
+    "originalScrubs": 19,
+    "coalescedScrubs": 3,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 17,
+    "movesPerFrame": 64,
+    "originalGeometryReads": 19,
+    "coalescedGeometryReads": 2,
+    "originalScrubs": 19,
+    "coalescedScrubs": 2,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1000,
+    "movesPerFrame": 1,
+    "originalGeometryReads": 1002,
+    "coalescedGeometryReads": 1002,
+    "originalScrubs": 1002,
+    "coalescedScrubs": 1002,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1000,
+    "movesPerFrame": 4,
+    "originalGeometryReads": 1002,
+    "coalescedGeometryReads": 252,
+    "originalScrubs": 1002,
+    "coalescedScrubs": 252,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1000,
+    "movesPerFrame": 16,
+    "originalGeometryReads": 1002,
+    "coalescedGeometryReads": 64,
+    "originalScrubs": 1002,
+    "coalescedScrubs": 64,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 1000,
+    "movesPerFrame": 64,
+    "originalGeometryReads": 1002,
+    "coalescedGeometryReads": 17,
+    "originalScrubs": 1002,
+    "coalescedScrubs": 17,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 4096,
+    "movesPerFrame": 1,
+    "originalGeometryReads": 4098,
+    "coalescedGeometryReads": 4098,
+    "originalScrubs": 4098,
+    "coalescedScrubs": 4098,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 4096,
+    "movesPerFrame": 4,
+    "originalGeometryReads": 4098,
+    "coalescedGeometryReads": 1026,
+    "originalScrubs": 4098,
+    "coalescedScrubs": 1026,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 4096,
+    "movesPerFrame": 16,
+    "originalGeometryReads": 4098,
+    "coalescedGeometryReads": 258,
+    "originalScrubs": 4098,
+    "coalescedScrubs": 258,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  },
+  {
+    "moves": 4096,
+    "movesPerFrame": 64,
+    "originalGeometryReads": 4098,
+    "coalescedGeometryReads": 66,
+    "originalScrubs": 4098,
+    "coalescedScrubs": 66,
+    "finalTarget": 0.7792746113989637,
+    "postReleaseEvents": 0
+  }
+]

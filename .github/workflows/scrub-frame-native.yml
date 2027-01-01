@@ -1,0 +1,24 @@
+name: Native scrub frame source replay
+on:
+  push:
+    paths: ['scrub_*.mjs','test_scrub_frame_coalescer.mjs','observed-scrub-frame.json','SCRUB-FRAME-REPLAY.md','.github/workflows/scrub-frame-native.yml']
+  pull_request:
+    paths: ['scrub_*.mjs','test_scrub_frame_coalescer.mjs','observed-scrub-frame.json','SCRUB-FRAME-REPLAY.md','.github/workflows/scrub-frame-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: node --test test_scrub_frame_coalescer.mjs
+      - run: |
+          curl -fLsS --retry 2 --max-time 45 https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/web/src/lib/components/timeline/Scrubber.svelte -o upstream.svelte
+          node scrub_source_replay.mjs upstream.svelte > actual.json
+          cmp actual.json observed-scrub-frame.json
