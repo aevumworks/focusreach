@@ -53,6 +53,8 @@ clipped out, fully or partially covered, and clear within the clipped
 part. `clip_loss_area` is loss inside the viewport, separate from the
 part that was outside it.
 
+[Filter wrap receipt](FILTER-WRAP-RECEIPT.md): real browser layouts show why eliminating scroll width alone does not prove filter labels fit.
+
 ## Counterexamples
 
 - Two 60 px² overlays overlap on a 100 px² target. Subtracting both areas

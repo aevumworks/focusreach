@@ -1,0 +1,44 @@
+name: Native filter wrap geometry
+on:
+  push:
+    paths: ['filter_wrap*.py','test_filter_wrap_receipt.py','observed-filter-wrap*.json','FILTER-WRAP-RECEIPT.md','.github/workflows/filter-wrap-native.yml']
+  pull_request:
+    paths: ['filter_wrap*.py','test_filter_wrap_receipt.py','observed-filter-wrap*.json','FILTER-WRAP-RECEIPT.md','.github/workflows/filter-wrap-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_filter_wrap_receipt
+      - run: |
+          google-chrome --version
+          python -m pip install playwright==1.62.0
+          curl -fsSL --retry 2 --max-time 60 https://codeload.github.com/janeczku/calibre-web/zip/c9b2e581bca0dc0825241fdfc46221fd941d9d35 -o source.zip
+          unzip -q source.zip
+          python -B filter_wrap_native.py calibre-web-c9b2e581bca0dc0825241fdfc46221fd941d9d35 --chrome "$(command -v google-chrome)" > actual-filter-wrap.json
+          python -B filter_wrap_native.py calibre-web-c9b2e581bca0dc0825241fdfc46221fd941d9d35 --chrome "$(command -v google-chrome)" --naive-control > actual-filter-wrap-naive.json
+          python -B - <<'PY'
+          import json
+          from filter_wrap_receipt import assess
+          def load(path):
+              return [(r,assess(r["expected"],r["geometry"])) for r in json.load(open(path))]
+          rows=load("actual-filter-wrap.json")
+          naive=load("actual-filter-wrap-naive.json")
+          assert len(rows)==len(naive)==30
+          assert all(v["status"]=="unassessed" for r,v in rows if r["width"]==360)
+          assert all(v["status"]=="pass" for r,v in rows if r["control"] and r["width"]>=768)
+          assert all(v["status"]=="review" for r,v in rows if not r["control"] and r["width"]>=768 and r["roster"]=="mixed")
+          assert any(v["status"]=="review" and not v["horizontal_scroll"] for r,v in naive if r["control"] and r["width"]>=768 and v.get("horizontal_scroll") is not None)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: filter-wrap-evidence
+          path: actual-filter-wrap*.json
