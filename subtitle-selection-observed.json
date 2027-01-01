@@ -1,0 +1,202 @@
+[
+  {
+    "scenario": 0,
+    "mode": "native",
+    "expectedSelected": 2,
+    "expected": "request-1",
+    "selected": 2,
+    "visible": "request-0",
+    "elementCount": 1,
+    "matches": false
+  },
+  {
+    "scenario": 0,
+    "mode": "guarded",
+    "expectedSelected": 2,
+    "expected": "request-1",
+    "selected": 2,
+    "visible": "request-1",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 1,
+    "mode": "native",
+    "expectedSelected": 2,
+    "expected": "request-1",
+    "selected": 2,
+    "visible": "request-1",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 1,
+    "mode": "guarded",
+    "expectedSelected": 2,
+    "expected": "request-1",
+    "selected": 2,
+    "visible": "request-1",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 2,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-0",
+    "elementCount": 1,
+    "matches": false
+  },
+  {
+    "scenario": 2,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 3,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-0",
+    "elementCount": 1,
+    "matches": false
+  },
+  {
+    "scenario": 3,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 4,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-1",
+    "elementCount": 1,
+    "matches": false
+  },
+  {
+    "scenario": 4,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 5,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-1",
+    "elementCount": 1,
+    "matches": false
+  },
+  {
+    "scenario": 5,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 6,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 6,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 7,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 7,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-2",
+    "selected": 1,
+    "visible": "request-2",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 8,
+    "mode": "native",
+    "expectedSelected": -1,
+    "expected": null,
+    "selected": -1,
+    "visible": "request-0",
+    "elementCount": 1,
+    "matches": false
+  },
+  {
+    "scenario": 8,
+    "mode": "guarded",
+    "expectedSelected": -1,
+    "expected": null,
+    "selected": -1,
+    "visible": null,
+    "elementCount": 0,
+    "matches": true
+  },
+  {
+    "scenario": 9,
+    "mode": "native",
+    "expectedSelected": 1,
+    "expected": "request-0",
+    "selected": 1,
+    "visible": "request-0",
+    "elementCount": 1,
+    "matches": true
+  },
+  {
+    "scenario": 9,
+    "mode": "guarded",
+    "expectedSelected": 1,
+    "expected": "request-0",
+    "selected": 1,
+    "visible": "request-0",
+    "elementCount": 1,
+    "matches": true
+  }
+]

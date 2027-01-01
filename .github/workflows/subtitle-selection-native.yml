@@ -1,0 +1,26 @@
+name: Native subtitle selection ownership
+on:
+  push:
+    paths: ['subtitle_selection*.py','subtitle-selection*.html','subtitle-selection*.json','test_subtitle_selection_receipt.py','SUBTITLE-SELECTION-REPLAY.md','.github/workflows/subtitle-selection-native.yml']
+  pull_request:
+    paths: ['subtitle_selection*.py','subtitle-selection*.html','subtitle-selection*.json','test_subtitle_selection_receipt.py','SUBTITLE-SELECTION-REPLAY.md','.github/workflows/subtitle-selection-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          curl -fsSL https://raw.githubusercontent.com/jellyfin/jellyfin-web/039ea518c7ab7bb0b24f69316fcf089ea7af7369/src/plugins/htmlVideoPlayer/plugin.js -o /tmp/plugin.js
+          curl -fsSL https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip -o /tmp/chrome.zip
+          unzip -q /tmp/chrome.zip -d /tmp/chrome
+          python subtitle_selection_native.py /tmp/plugin.js /tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell > actual.json
+          cmp actual.json subtitle-selection-observed.json
+          python -S -B -m unittest test_subtitle_selection_receipt

@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Local synthetic subtitle ownership fixture</title><div id="host"></div><pre id="result"></pre>
+<script>
+const PRIMARY_TEXT_TRACK_INDEX=0;
+const userSettings={getSubtitleAppearanceSettings(){return {verticalPosition:'0'}}};
+class Core {
+  #customTrackIndex=-1; #customSecondaryTrackIndex=-1; #mediaElement;#videoSubtitlesElem=null;#videoSecondarySubtitlesElem=null;#currentTrackEvents=null;#currentSecondaryTrackEvents=null;
+  generation=0;pending=[];_currentPlayOptions={item:{}};
+  constructor(){const host=document.querySelector('#host');host.replaceChildren();this.#mediaElement=document.createElement('video');host.append(this.#mediaElement)}
+  isSecondaryTrack(){return false} resetSubtitleOffset(){} setSubtitleAppearance(){}
+  destroyCustomTrack(){this.generation++;this.#customTrackIndex=-1;this.#videoSubtitlesElem=null;this.#currentTrackEvents=null;document.querySelector('.videoSubtitles')?.remove();}
+  fetchSubtitles(track){return new Promise(resolve=>{this.pending.push({track:track.Index,resolve})})}
+  renderTracksEvents(video,track,item,index){this.renderSubtitlesWithCustomElement(video,track,item,index)}
+  choose(id){this.setTrackForDisplay(this.#mediaElement,id===null?null:{Index:id})}
+  async finish(i){this.pending[i].resolve({TrackEvents:[{Text:'request-'+i,Track:this.pending[i].track}]});await Promise.resolve()}
+  result(){return {selected:this.#customTrackIndex,visible:this.#currentTrackEvents?.[0]?.Text??null,elementCount:document.querySelectorAll('.videoSubtitlesInner').length}}
+  /*SELECT_METHOD*/
+  /*NATIVE_METHOD*/
+}
+class Guarded {
+  #customTrackIndex=-1; #customSecondaryTrackIndex=-1; #mediaElement;#videoSubtitlesElem=null;#videoSecondarySubtitlesElem=null;#currentTrackEvents=null;#currentSecondaryTrackEvents=null;
+  generation=0;pending=[];_currentPlayOptions={item:{}};
+  constructor(){const host=document.querySelector('#host');host.replaceChildren();this.#mediaElement=document.createElement('video');host.append(this.#mediaElement)}
+  isSecondaryTrack(){return false} resetSubtitleOffset(){} setSubtitleAppearance(){}
+  destroyCustomTrack(){this.generation++;this.#customTrackIndex=-1;this.#videoSubtitlesElem=null;this.#currentTrackEvents=null;document.querySelector('.videoSubtitles')?.remove();}
+  fetchSubtitles(track){return new Promise(resolve=>{this.pending.push({track:track.Index,resolve})})}
+  renderTracksEvents(video,track,item,index){this.renderSubtitlesWithCustomElement(video,track,item,index)}
+  choose(id){this.setTrackForDisplay(this.#mediaElement,id===null?null:{Index:id})}
+  async finish(i){this.pending[i].resolve({TrackEvents:[{Text:'request-'+i,Track:this.pending[i].track}]});await Promise.resolve()}
+  result(){return {selected:this.#customTrackIndex,visible:this.#currentTrackEvents?.[0]?.Text??null,elementCount:document.querySelectorAll('.videoSubtitlesInner').length}}
+  /*SELECT_METHOD*/
+  /*GUARDED_METHOD*/
+}
+const scenarios=[{select:[1,2],order:[0,1]},{select:[1,2],order:[1,0]},
+{select:[1,2,1],order:[0,1,2]},{select:[1,2,1],order:[0,2,1]},{select:[1,2,1],order:[1,0,2]},
+{select:[1,2,1],order:[1,2,0]},{select:[1,2,1],order:[2,0,1]},{select:[1,2,1],order:[2,1,0]},
+{select:[1,null],order:[0]},{select:[1],order:[0]}];
+(async()=>{const rows=[];for(const [i,scenario] of scenarios.entries())for(const [mode,Class] of [['native',Core],['guarded',Guarded]]) {
+ const player=new Class();for(const id of scenario.select)player.choose(id);
+ for(const idx of scenario.order)await player.finish(idx);
+ const selected=scenario.select.at(-1)??-1,expected=selected===-1?null:'request-'+(player.pending.length-1);
+ const actual=player.result();rows.push({scenario:i,mode,expectedSelected:selected,expected,...actual,matches:actual.selected===selected&&actual.visible===expected&&actual.elementCount===(expected===null?0:1)});
+}document.getElementById('result').textContent=JSON.stringify(rows)})();
+</script>
