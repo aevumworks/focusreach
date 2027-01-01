@@ -39,3 +39,40 @@ node --test test_scrub_frame_coalescer.mjs
 The [observed native counts](observed-scrub-frame.json) are reproducible.
 The helper is independent of Immich. It is not a proposed PR or a claim
 that the original app's rendering stall has been resolved.
+
+## Real browser component experiment
+
+The source-level count was extended to actual native DOM layouts, without
+claiming an installed Immich fix. The exact three pinned helpers execute
+against 204 synthetic four-CSS-pixel month segments in Chrome for Testing
+159.0.8154.112. The original getActive and findElementBestY call actual
+document.elementsFromPoint and element.getBoundingClientRect. We instrument
+only those calls and callback counts; the host's Svelte state and scrolling
+effects are still simplified. Native requestAnimationFrame is used for the
+coalescer. No real server, images, network requests, GPU comparison, trusted
+device-input events, or full framework rendering benchmark was involved.
+
+Six paired trials (1,024 intermediate moves, 16 or 64 moves per synthetic
+frame pacing, 3 alternating original/control repetitions each) all reached the
+independently calculated release: month 132, scroll fraction 530/816,
+month-local fraction 0.5. No later gesture callback fired.
+
+| Moves per frame | Original hit tests | Coalesced hit tests | Original rect reads | Coalesced rect reads |
+|---|---:|---:|---:|---:|
+| 16 | 1,026 | 66 | 2,052 | 132 |
+| 64 | 1,026 | 18 | 2,052 | 36 |
+
+Observed cumulative time inside the instrumented handlers, median of three
+pairs: 52.4 → 15.4 ms and 40.4 → 2.7 ms respectively. Paced total elapsed
+times include frame waits and do not show a corresponding speedup. These
+timings are specific to the synthetic fixture, browser and machine,
+not the reporter's hardware or an actual 50,000-image timeline.
+
+```sh
+python -m pip install playwright==1.62.0
+python -B scrub_browser_native.py Scrubber.svelte --chrome /path/to/chrome
+```
+
+The [six real-browser observations](observed-scrub-browser.json) include
+both count and timing evidence. CI checks counts and the independently
+predicted terminal target, not machine-dependent timings.

@@ -1,0 +1,32 @@
+name: Native browser scrub frames
+on:
+  push:
+    paths: ['scrub_browser*','scrub_frame_coalescer.mjs','test_scrub_browser_evidence.py','observed-scrub-browser.json','SCRUB-FRAME-REPLAY.md','.github/workflows/scrub-browser-native.yml']
+  pull_request:
+    paths: ['scrub_browser*','scrub_frame_coalescer.mjs','test_scrub_browser_evidence.py','observed-scrub-browser.json','SCRUB-FRAME-REPLAY.md','.github/workflows/scrub-browser-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -S -B -m unittest test_scrub_browser_evidence
+      - run: |
+          google-chrome --version
+          python -m pip install playwright==1.62.0
+          curl -fLsS --retry 2 --max-time 45 https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/web/src/lib/components/timeline/Scrubber.svelte -o upstream.svelte
+          python -B scrub_browser_native.py upstream.svelte --chrome "$(command -v google-chrome)" > actual-scrub-browser.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scrub-browser-evidence
+          path: actual-scrub-browser.json

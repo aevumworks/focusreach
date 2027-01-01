@@ -1,3 +1,5 @@
 
 /observed-filter-wrap.json -text
 /observed-filter-wrap-naive.json -text
+
+/observed-scrub-browser.json -text
